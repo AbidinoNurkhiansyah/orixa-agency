@@ -1,0 +1,8 @@
+feat(core): overhaul auth system and refactor UI architecture
+
+- feat(auth): implement NextAuth v5 check for Admin, Client, and Talent roles
+- feat(auth): replace standard middleware with [proxy.ts](cci:7://file:///c:/programming/nextjs-project/orixa-agency/proxy.ts:0:0-0:0) for advanced role protection
+- feat(auth): add secure admin login UI with password visibility toggle
+- refactor(admin): decompose monolithic dashboard into feature-based components
+- refactor(ui): atomize Sidebar component structure and add logout confirmation dialog
+- config(api): update API base URL to point to backend v1 service helpers
