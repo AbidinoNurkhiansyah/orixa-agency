@@ -55,8 +55,8 @@ export function LoginForm() {
         setIsLoading(false);
       } else {
         toast.success(`Welcome back, ${role === 'client' ? 'Partner' : 'Talent'}!`);
-        if (role === 'client') router.push('/client/dashboard');
-        if (role === 'talent') router.push('/talent/dashboard');
+        if (role === 'client') router.replace('/client/dashboard');
+        if (role === 'talent') router.replace('/talent/dashboard');
       }
     } catch (error) {
       toast.error('Terjadi kesalahan sistem.');

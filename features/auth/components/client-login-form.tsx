@@ -19,6 +19,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import logoImg from '@/assets/images/orixa-logo.png';
+import { signIn } from 'next-auth/react';
+import { toast } from 'sonner';
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Email tidak valid' }),
@@ -41,10 +43,25 @@ export function ClientLoginForm() {
 
   async function onSubmit(values: LoginFormValues) {
     setIsLoading(true);
-    setTimeout(() => {
+
+    try {
+      const result = await signIn('credentials', {
+        email: values.email,
+        password: values.password,
+        redirect: false,
+      });
+
+      if (result?.error) {
+        toast.error('Login Failed. Please check your email and password.');
+        setIsLoading(false);
+      } else {
+        toast.success('Welcome back to Orixa!');
+        router.replace('/client/dashboard');
+      }
+    } catch (error) {
+      toast.error('An error occurred during login.');
       setIsLoading(false);
-      router.push('/client/dashboard');
-    }, 1500);
+    }
   }
 
   return (

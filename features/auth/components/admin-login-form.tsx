@@ -57,7 +57,7 @@ export function AdminLoginForm() {
         setIsLoading(false);
       } else {
         toast.success('Login berhasil! Mengalihkan...');
-        router.push('/admin/dashboard');
+        router.replace('/admin/dashboard');
       }
     } catch (error) {
       toast.error('Terjadi kesalahan pada sistem.');
