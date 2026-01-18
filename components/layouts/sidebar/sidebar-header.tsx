@@ -7,13 +7,14 @@ import logoImg from '@/assets/images/orixa-logo.png';
 interface SidebarHeaderProps {
   isOpen: boolean;
   onToggle: () => void;
+  role: string;
 }
 
-export function SidebarHeader({ isOpen, onToggle }: SidebarHeaderProps) {
+export function SidebarHeader({ isOpen, onToggle, role }: SidebarHeaderProps) {
   return (
     <div className={cn(
       "flex items-center transition-[padding,margin] duration-300 ease-in-out", 
-      isOpen ? "flex-row justify-between px-6 mb-6 pt-6" : "flex-row justify-center mb-6 pt-6"
+      isOpen ? "flex-row justify-between px-5 mb-5 pt-5" : "flex-row justify-center mb-5 pt-5"
     )}>
       <div className={cn(
         "flex items-center gap-3 transition-all duration-300",
@@ -22,16 +23,21 @@ export function SidebarHeader({ isOpen, onToggle }: SidebarHeaderProps) {
         <Image 
           src={logoImg} 
           alt="Orixa Logo" 
-          width={32} 
-          height={32} 
+          width={36} 
+          height={36} 
           className="rounded-lg shadow-lg shadow-primary/20 shrink-0"
         />
-        <span className={cn(
-          "text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent tracking-tighter whitespace-nowrap transition-all duration-300",
-          isOpen ? "w-auto opacity-100 translate-x-0" : "w-0 opacity-0 -translate-x-4 overflow-hidden"
-        )}>
-          Orixa Digital Agency
-        </span>
+        <div className="flex flex-col">
+          <span className={cn(
+            "text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent tracking-tighter whitespace-nowrap transition-all duration-300",
+            isOpen ? "w-auto opacity-100 translate-x-0" : "w-0 opacity-0 -translate-x-4 overflow-hidden"
+          )}>
+            Orixa Digital Agency
+          </span>
+          <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
+            {role} Account
+          </span>
+        </div>
       </div>
       <Button 
         variant="ghost" 
