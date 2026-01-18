@@ -11,16 +11,25 @@ interface SidebarHeaderProps {
 
 export function SidebarHeader({ isOpen, onToggle }: SidebarHeaderProps) {
   return (
-    <div className="flex items-center justify-between mb-8 px-4 pt-6">
-      <div className={cn("flex items-center gap-3 overflow-hidden transition-all duration-300", !isOpen && "md:w-0 md:opacity-0")}>
+    <div className={cn(
+      "flex items-center transition-[padding,margin] duration-300 ease-in-out", 
+      isOpen ? "flex-row justify-between px-6 mb-6 pt-6" : "flex-row justify-center mb-6 pt-6"
+    )}>
+      <div className={cn(
+        "flex items-center gap-3 transition-all duration-300",
+        !isOpen && "hidden md:hidden"
+      )}>
         <Image 
           src={logoImg} 
           alt="Orixa Logo" 
           width={32} 
           height={32} 
-          className="rounded-lg shadow-lg shadow-primary/20"
+          className="rounded-lg shadow-lg shadow-primary/20 shrink-0"
         />
-        <span className="text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent tracking-tighter">
+        <span className={cn(
+          "text-sm font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent tracking-tighter whitespace-nowrap transition-all duration-300",
+          isOpen ? "w-auto opacity-100 translate-x-0" : "w-0 opacity-0 -translate-x-4 overflow-hidden"
+        )}>
           Orixa Digital Agency
         </span>
       </div>
@@ -28,9 +37,12 @@ export function SidebarHeader({ isOpen, onToggle }: SidebarHeaderProps) {
         variant="ghost" 
         size="icon" 
         onClick={onToggle}
-        className="text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-xl"
+        className={cn(
+          "text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-xl shrink-0 transition-all",
+          isOpen ? "w-9 h-9" : "w-12 h-12"
+        )}
       >
-        <Menu className="w-5 h-5" />
+        <Menu className={cn("transition-all", isOpen ? "w-5 h-5" : "w-6 h-6")} />
       </Button>
     </div>
   );
