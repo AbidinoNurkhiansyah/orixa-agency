@@ -144,16 +144,16 @@ export function AdminLoginForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-sm font-bold text-foreground">Admin Email</FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <FormControl>
                         <Input 
                           placeholder="admin@orixa.agency" 
                           {...field} 
                           className="pl-12 h-14 bg-background border-2 border-border focus:border-primary rounded-xl transition-all text-base"
                         />
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -164,28 +164,28 @@ export function AdminLoginForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-sm font-bold text-foreground">Secret Password</FormLabel>
-                    <FormControl>
-                          <div className="relative">
-                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                            <Input 
-                              type={showPassword ? 'text' : 'password'} 
-                              placeholder="••••••••" 
-                              {...field} 
-                              className="pl-12 pr-12 h-14 bg-background border-2 border-border focus:border-primary rounded-xl transition-all text-base [&::-ms-reveal]:hidden [&::-webkit-password-decoration]:hidden"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => setShowPassword(!showPassword)}
-                              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                              {showPassword ? (
-                                <Eye className="w-5 h-5" />
-                              ) : (
-                                <EyeOff className="w-5 h-5" />
-                              )}
-                            </button>
-                          </div>
-                    </FormControl>
+                    <div className="relative">
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <FormControl>
+                        <Input 
+                          type={showPassword ? 'text' : 'password'} 
+                          placeholder="••••••••" 
+                          {...field} 
+                          className="pl-12 pr-12 h-14 bg-background border-2 border-border focus:border-primary rounded-xl transition-all text-base [&::-ms-reveal]:hidden [&::-webkit-password-decoration]:hidden"
+                        />
+                      </FormControl>
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        {showPassword ? (
+                          <EyeOff className="w-5 h-5" />
+                        ) : (
+                          <Eye className="w-5 h-5" />
+                        )}
+                      </button>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}

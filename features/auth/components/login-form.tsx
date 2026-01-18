@@ -93,16 +93,16 @@ export function LoginForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-muted-foreground">Email Address</FormLabel>
-                        <FormControl>
                           <div className="relative">
                             <Mail className="absolute left-3 top-2.5 h-4 w-4 text-primary opacity-50" />
-                            <Input 
-                              placeholder="name@company.com" 
-                              {...field} 
-                              className="pl-10 h-12 bg-background/50 border-primary/5 focus:border-primary text-foreground placeholder:text-muted-foreground/50 transition-colors"
-                            />
+                            <FormControl>
+                              <Input 
+                                placeholder="name@company.com" 
+                                {...field} 
+                                className="pl-10 h-12 bg-background/50 border-primary/5 focus:border-primary text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                              />
+                            </FormControl>
                           </div>
-                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -113,17 +113,17 @@ export function LoginForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-muted-foreground">Password</FormLabel>
-                        <FormControl>
                           <div className="relative">
                             <Lock className="absolute left-3 top-2.5 h-4 w-4 text-primary opacity-50" />
-                            <Input 
-                              type="password" 
-                              placeholder="••••••••" 
-                              {...field} 
-                              className="pl-10 h-12 bg-background/50 border-primary/5 focus:border-primary text-foreground placeholder:text-muted-foreground/50 transition-colors"
-                            />
+                            <FormControl>
+                              <Input 
+                                type="password" 
+                                placeholder="••••••••" 
+                                {...field} 
+                                className="pl-10 h-12 bg-background/50 border-primary/5 focus:border-primary text-foreground placeholder:text-muted-foreground/50 transition-colors"
+                              />
+                            </FormControl>
                           </div>
-                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}

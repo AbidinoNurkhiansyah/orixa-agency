@@ -139,16 +139,16 @@ export function ClientLoginForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-sm font-bold text-foreground">Business Email</FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <div className="relative">
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <FormControl>
                         <Input 
                           placeholder="name@company.com" 
                           {...field} 
                           className="pl-12 h-14 bg-background border-2 border-border focus:border-primary rounded-xl transition-all text-base"
                         />
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -164,17 +164,17 @@ export function ClientLoginForm() {
                         Forgot password?
                       </Link>
                     </div>
-                    <FormControl>
-                      <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <div className="relative">
+                      <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                      <FormControl>
                         <Input 
                           type="password" 
                           placeholder="••••••••" 
                           {...field} 
                           className="pl-12 h-14 bg-background border-2 border-border focus:border-primary rounded-xl transition-all text-base"
                         />
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
