@@ -1,15 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import { signOut } from 'next-auth/react';
-import { toast } from 'sonner';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useUIStore } from '@/store';
 import { SidebarHeader } from './sidebar-header';
 import { SidebarNav } from './sidebar-nav';
-import { SidebarFooter } from './sidebar-footer';
-import { LogoutDialog } from './logout-dialog';
+
 import { type SidebarItem } from './sidebar.types';
 
 interface SidebarProps {
@@ -19,21 +15,7 @@ interface SidebarProps {
 
 export function Sidebar({ role, items }: SidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const { isSidebarOpen, toggleSidebar } = useUIStore();
-  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-
-  const handleLogout = async () => {
-    try {
-      await signOut({ 
-        redirect: false, 
-      });
-      toast.success('Berhasil keluar sistem. Sampai jumpa!');
-      router.push(role === 'admin' ? '/auth/admin' : '/auth/client');
-    } catch (error) {
-      toast.error('Gagal melakukan logout');
-    }
-  };
 
   return (
     <>
@@ -47,10 +29,10 @@ export function Sidebar({ role, items }: SidebarProps) {
 
       <aside 
         className={cn(
-          "fixed left-0 top-0 z-50 h-screen transition-all duration-300 border-r shadow-2xl overflow-hidden flex flex-col",
-          "bg-white/90 backdrop-blur-xl border-purple-100",
-          "dark:bg-[#0f0f16] dark:border-purple-900/20",
-          isSidebarOpen ? "w-64 translate-x-0" : "w-64 -translate-x-full md:translate-x-0 md:w-20"
+          "fixed left-4 top-4 z-50 h-[calc(100vh-2rem)] transition-[width,transform] duration-300 shadow-xl overflow-hidden flex flex-col rounded-2xl border",
+          "bg-white/80 backdrop-blur-xl border-white/20",
+          "dark:bg-[#12121a]/90 dark:border-white/5",
+          isSidebarOpen ? "w-64 translate-x-0" : "w-64 -translate-x-[110%] md:translate-x-0 md:w-20"
         )}
       >
         <SidebarHeader isOpen={isSidebarOpen} onToggle={toggleSidebar} />
@@ -61,18 +43,8 @@ export function Sidebar({ role, items }: SidebarProps) {
           isOpen={isSidebarOpen} 
         />
 
-        <SidebarFooter 
-          isOpen={isSidebarOpen} 
-          role={role} 
-          onLogout={() => setShowLogoutConfirm(true)} 
-        />
-      </aside>
 
-      <LogoutDialog 
-        isOpen={showLogoutConfirm} 
-        onClose={() => setShowLogoutConfirm(false)} 
-        onConfirm={handleLogout} 
-      />
+      </aside>
     </>
   );
 }
