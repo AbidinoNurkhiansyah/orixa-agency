@@ -8,7 +8,7 @@ import { PaymentTimelineCard } from '@/features/client/components/payment-timeli
 
 export default function ClientDashboard() {
   return (
-    <div className="space-y-8 animate-in fade-in duration-500">
+    <div className="space-y-5 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard Overview</h1>
@@ -18,7 +18,7 @@ export default function ClientDashboard() {
           <Button variant="outline" className="bg-white/5 border-white/10 hover:bg-white/10">
             Export Report
           </Button>
-          <Button className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20">
+          <Button className="text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20">
             <Plus className="w-4 h-4 mr-2" /> Ajukan Kerjasama
           </Button>
         </div>

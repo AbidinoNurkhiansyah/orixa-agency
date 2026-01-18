@@ -4,15 +4,15 @@ import { Briefcase, Clock, CheckCircle, CreditCard, TrendingUp } from 'lucide-re
 export function ClientStats() {
   const stats = [
     { title: 'Job Aktif', value: '12', icon: Briefcase, color: 'text-purple-400', bg: 'bg-purple-400/10' },
-    { title: 'Menunggu', value: '5', icon: Clock, color: 'text-blue-400', bg: 'bg-blue-400/10' },
+    { title: 'Draft', value: '5', icon: Clock, color: 'text-blue-400', bg: 'bg-blue-400/10' },
     { title: 'Selesai', value: '48', icon: CheckCircle, color: 'text-emerald-400', bg: 'bg-emerald-400/10' },
     { title: 'Pending Payment', value: 'Rp 4.5M', icon: CreditCard, color: 'text-amber-400', bg: 'bg-amber-400/10' },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {stats.map((stat) => (
-        <Card key={stat.title} className="bg-white/5 border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all cursor-pointer group">
+        <Card key={stat.title} className="gap-1 bg-white border-white/10 shadow-md backdrop-blur-sm hover:bg-white/5 transition-all cursor-pointer group">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-slate-400">{stat.title}</CardTitle>
             <div className={`p-2 rounded-lg ${stat.bg}`}>

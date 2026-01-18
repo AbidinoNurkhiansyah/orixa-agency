@@ -26,10 +26,10 @@ export function DashboardShell({ children, role, items }: DashboardShellProps) {
   const handleLogout = async () => {
     try {
       await signOut({ 
-        redirect: false, 
+        callbackUrl: role === 'admin' ? '/auth/admin' : '/auth/client',
+        redirect: true, 
       });
       toast.success('Berhasil keluar sistem. Sampai jumpa!');
-      router.push(role === 'admin' ? '/auth/admin' : '/auth/client');
     } catch (error) {
       toast.error('Gagal melakukan logout');
     }

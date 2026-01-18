@@ -12,7 +12,7 @@ export function DashboardHeader({ role, onLogout }: DashboardHeaderProps) {
   const { toggleSidebar } = useUIStore();
 
   return (
-    <header className="sticky top-4 z-30 w-full bg-white dark:bg-[#12121a] shadow-md rounded-2xl border border-white/20 dark:border-white/5">
+    <header className="sticky top-4 z-30 w-full bg-white dark:bg-[#12121a] shadow-md backdrop-blur-sm rounded-2xl border border-white/20 dark:border-white/5">
       <div className="flex h-16 items-center justify-between px-6">
         <Button 
           variant="ghost" 
