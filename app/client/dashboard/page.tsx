@@ -19,7 +19,7 @@ export default function ClientDashboard() {
             Export Report
           </Button>
           <Button className="text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20">
-            <Plus className="w-4 h-4 mr-2" /> Ajukan Kerjasama
+            <Plus className="w-4 h-4" /> Create New Job
           </Button>
         </div>
       </div>
