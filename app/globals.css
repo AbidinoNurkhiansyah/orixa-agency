@@ -96,4 +96,10 @@
   section {
     scroll-margin-top: 80px;
   }
+
+  /* Hide Edge and IE native password reveal button */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
 }
