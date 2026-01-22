@@ -14,7 +14,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Lock, Mail, ArrowRight, Briefcase, Users, Zap } from 'lucide-react';
+import { Lock, Mail, ArrowRight, Briefcase, Users, Zap, Eye, EyeOff } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -32,6 +32,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export function ClientLoginForm() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -56,7 +57,8 @@ export function ClientLoginForm() {
         setIsLoading(false);
       } else {
         toast.success('Welcome back to Orixa!');
-        router.replace('/client/dashboard');
+        setIsLoading(false);
+        router.push('/client/dashboard');
       }
     } catch (error) {
       toast.error('An error occurred during login.');
@@ -119,7 +121,7 @@ export function ClientLoginForm() {
       </div>
 
       {/* Right Panel - Form */}
-      <div className="flex items-center justify-center p-6 md:p-12 bg-[#FDFDFF] dark:bg-[#0B0E14] overflow-y-auto max-h-screen relative">
+      <div className="flex items-center justify-center p-6 md:p-12 bg-[#FDFDFF] dark:bg-[#0B0E14] max-h-screen relative">
 
         <div className="w-full max-w-md space-y-10 py-12">
           {/* Mobile Logo */}
@@ -127,7 +129,7 @@ export function ClientLoginForm() {
             <div className="p-3 bg-primary/10 rounded-2xl">
               <Image src={logoImg} alt="Orixa" width={40} height={40} />
             </div>
-            <span className="text-2xl font-black tracking-tighter">ORIXA<span className="text-primary">.</span></span>
+            <span className="text-2xl font-black tracking-tighter">Orixa Digital Agency<span className="text-primary">.</span></span>
           </div>
 
           <div className="space-y-4 text-center lg:text-left">
@@ -184,12 +186,23 @@ export function ClientLoginForm() {
                       </div>
                       <FormControl>
                         <Input 
-                          type="password" 
+                          type={showPassword ? "text" : "password"} 
                           placeholder="••••••••" 
                           {...field} 
-                          className="pl-12 h-14 bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/10 focus:border-primary/50 focus:ring-4 focus:ring-primary/5 rounded-2xl transition-all text-base font-medium shadow-sm"
+                          className="pl-12 pr-12 h-14 bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/10 focus:border-primary/50 focus:ring-4 focus:ring-primary/5 rounded-2xl transition-all text-base font-medium shadow-sm"
                         />
                       </FormControl>
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                      >
+                        {showPassword ? (
+                          <EyeOff className="h-5 w-5" />
+                        ) : (
+                          <Eye className="h-5 w-5" />
+                        )}
+                      </button>
                     </div>
                     <FormMessage className="text-[10px] font-bold ml-1" />
                   </FormItem>
