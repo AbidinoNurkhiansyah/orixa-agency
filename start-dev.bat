@@ -3,8 +3,8 @@ echo ========================================
 echo Starting Orixa Digital Agency
 echo ========================================
 echo.
-echo Backend (NestJS) will run on: http://localhost:5000
-echo Frontend (Next.js) will run on: http://localhost:3000
+echo Backend (NestJS) will run on: http://localhost:3000
+echo Frontend (Next.js) will run on: http://localhost:5000
 echo.
 echo ========================================
 
