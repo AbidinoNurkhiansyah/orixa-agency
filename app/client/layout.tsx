@@ -3,14 +3,12 @@
 import { DashboardShell } from '@/components/layouts/dashboard-shell';
 import { 
   LayoutDashboard, 
-  MessageSquare, 
   Briefcase, 
   CreditCard, 
 } from 'lucide-react';
 
 const clientItems = [
   { title: 'Dashboard', href: '/client/dashboard', icon: LayoutDashboard },
-  { title: 'Ajukan Kerja Sama', href: '/client/ajukan-kerjasama', icon: MessageSquare },
   { title: 'My Jobs', href: '/client/job-saya', icon: Briefcase },
   { title: 'Invoice & Payment', href: '/client/invoice-payment', icon: CreditCard },
 ];

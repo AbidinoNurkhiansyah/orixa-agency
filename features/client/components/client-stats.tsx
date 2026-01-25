@@ -58,6 +58,18 @@ export function ClientStats() {
     );
   }
 
+  if (error) {
+    console.error('❌ [ClientStats] Error:', error);
+    return (
+      <Card className="p-6 bg-rose-500/10 border-rose-500/20 text-rose-400">
+        <p className="font-semibold">Gagal memuat statistik kampanye.</p>
+        <p className="text-sm opacity-80">Pesan: {(error as Error).message}</p>
+      </Card>
+    );
+  }
+
+  console.log('📦 [ClientStats] Data:', data);
+
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {statsList.map((stat) => (

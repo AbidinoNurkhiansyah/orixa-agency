@@ -20,7 +20,7 @@ export function CreateJobDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl">
-          <Plus className="w-4 h-4" /> Ajukan Project Baru
+          <Plus className="w-4 h-4" /> Add Project
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px] rounded-[24px] border-none shadow-2xl p-0 overflow-hidden bg-white dark:bg-[#0f1117]">

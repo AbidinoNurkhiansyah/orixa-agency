@@ -20,4 +20,13 @@ export const jobService = {
         completedJobs: { value: number; trend: number };
         pendingPayment: { value: number; trend: number };
     }>('/client/jobs/stats'),
+    update: (id: number, data: Partial<Job>) =>
+        apiClient<Job>(`/client/jobs/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify(data),
+        }),
+    delete: (id: number) =>
+        apiClient<{ message: string }>(`/client/jobs/${id}`, {
+            method: 'DELETE',
+        }),
 };
