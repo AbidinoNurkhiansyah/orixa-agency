@@ -9,13 +9,21 @@ export const apiClient = async <T>(
     const session = await getSession() as any;
     const token = session?.accessToken;
 
+    console.log(`🔑 [API] Token present: ${!!token}`);
+
     const headers: HeadersInit = {
         'Content-Type': 'application/json',
         ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
         ...options.headers,
     };
 
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const baseUrl = API_BASE_URL.replace(/\/$/, '');
+    const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    const url = `${baseUrl}${cleanEndpoint}`;
+
+    console.log(`📡 [API] Fetching: ${url}`);
+
+    const response = await fetch(url, {
         ...options,
         headers,
     });
