@@ -33,7 +33,7 @@ export function Sidebar({ role, items }: SidebarProps) {
           "fixed left-4 top-4 z-50 h-[calc(100vh-2rem)] transition-[width,transform] duration-300 shadow-xl overflow-hidden flex flex-col rounded-2xl border",
           "bg-white/80 backdrop-blur-xl border-white/20",
           "dark:bg-[#12121a]/90 dark:border-white/5",
-          isSidebarOpen ? "w-64 translate-x-0" : "w-64 -translate-x-[110%] md:translate-x-0 md:w-20"
+          isSidebarOpen ? "w-64 translate-x-0 cursor-pointer" : "w-64 -translate-x-[110%] md:translate-x-0 md:w-20"
         )}
       >
         <SidebarHeader isOpen={isSidebarOpen} onToggle={toggleSidebar} role={role} />
