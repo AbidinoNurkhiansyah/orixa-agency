@@ -13,6 +13,9 @@ export interface Job {
     end_date?: string;
     created_at: string;
     updated_at: string;
+    contract?: any;
+    timelines?: JobTimeline[];
+    payments?: any[];
 }
 
 export interface JobTimeline {
