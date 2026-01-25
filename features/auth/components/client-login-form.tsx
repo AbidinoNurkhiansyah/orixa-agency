@@ -14,7 +14,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Lock, Mail, ArrowRight, Briefcase, Users, Zap, Eye, EyeOff } from 'lucide-react';
+import { Lock, Mail, Briefcase, Users, Zap, Eye, EyeOff } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';

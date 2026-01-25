@@ -63,11 +63,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 token.client_profile = (user as any).client_profile
                 token.talent_profile = (user as any).talent_profile
                 token.accessToken = (user as any).accessToken
-            } else {
-                token.role = null
-                token.client_profile = null
-                token.talent_profile = null
-                token.accessToken = null
             }
             return token
         },
