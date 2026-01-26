@@ -5,6 +5,8 @@ import { ReactNode, useState } from 'react';
 import { SessionProvider } from 'next-auth/react';
 import { ThemeProvider } from './theme-provider';
 
+// import { SessionTimeout } from '@/features/auth/components/session-timeout';
+
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
@@ -20,6 +22,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}
+          {/* <SessionTimeout /> */}
         </ThemeProvider>
       </QueryClientProvider>
     </SessionProvider>
