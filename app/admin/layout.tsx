@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 const adminItems = [
-  { title: 'Timeline (Pengaturan)', href: '/admin/dashboard', icon: LayoutDashboard },
+  { title: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
   { title: 'Semua Job', href: '/admin/semua-job', icon: Layers },
   { title: 'Kontrak', href: '/admin/kontrak', icon: FileText },
   { title: 'Payment Masuk', href: '/admin/payment-masuk', icon: Download },
