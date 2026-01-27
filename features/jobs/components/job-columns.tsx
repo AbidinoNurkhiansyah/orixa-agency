@@ -19,11 +19,14 @@ export const getJobColumns = (): ColumnDef<Job>[] => [
         No
       </span>
     ),
-    cell: ({ row }) => (
-      <span className="text-xs font-medium text-slate-500">
-        {row.index + 1}
-      </span>
-    ),
+    cell: ({ row, table }) => {
+      const index = table.getSortedRowModel().flatRows.findIndex(r => r.id === row.id);
+      return (
+        <span className="text-xs font-medium text-slate-500">
+          {index + 1}
+        </span>
+      );
+    },
   },
   {
     accessorKey: "title",
