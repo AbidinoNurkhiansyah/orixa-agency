@@ -12,8 +12,6 @@ export default function MyJobsPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <JobListTable jobs={jobs} isLoading={isLoading} error={error} />
-    </div>
+  <JobListTable jobs={jobs} isLoading={isLoading} error={error} />
   );
 }

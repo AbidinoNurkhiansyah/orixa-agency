@@ -80,7 +80,7 @@ export function ClientLoginForm() {
             <div className="p-2 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 group-hover:border-primary/50 transition-colors">
               <Image src={logoImg} alt="Orixa" width={32} height={32} className="group-hover:scale-110 transition-transform duration-500" />
             </div>
-            <span className="text-2xl font-black tracking-tighter">Orixa Digital Agency<span className="text-primary italic">.</span></span>
+            <span className="text-2xl font-black tracking-tighter">Orixa Digital Agency</span>
           </Link>
         </div>
 

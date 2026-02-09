@@ -22,6 +22,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Button } from '@/components/ui/button';
 import { JobFilters } from './job-filters';
 import { getJobColumns } from './job-columns';
@@ -31,9 +38,19 @@ interface JobListTableProps {
   jobs: Job[] | undefined;
   isLoading: boolean;
   error: any;
+  title?: string;
+  basePath?: string;
+  isAdmin?: boolean;
 }
 
-export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
+export const JobListTable = ({ 
+  jobs, 
+  isLoading, 
+  error, 
+  title = "Project Saya", 
+  basePath = "/client/job-saya",
+  isAdmin = false 
+}: JobListTableProps) => {
   const router = useRouter();
   const [sorting, setSorting] = React.useState<SortingState>([{ id: 'end_date', desc: false }])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
@@ -42,7 +59,7 @@ export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
   const [statusFilter, setStatusFilter] = React.useState<string>("ALL")
   const [searchQuery, setSearchQuery] = React.useState<string>("");
 
-  const columns = React.useMemo(() => getJobColumns(), []);
+  const columns = React.useMemo(() => getJobColumns(isAdmin), [isAdmin]);
 
   const table = useReactTable({
     data: jobs || [],
@@ -61,6 +78,11 @@ export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
       columnVisibility,
       rowSelection,
     },
+    initialState: {
+      pagination: {
+        pageSize: 10,
+      },
+    },
   })
 
   // Sync filters
@@ -76,7 +98,7 @@ export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
         <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        <p className="text-slate-500 font-bold animate-pulse text-sm uppercase tracking-widest">Memuat daftar project...</p>
+        <p className="text-slate-500 font-bold animate-pulse text-sm tracking-widest">Memuat daftar project...</p>
       </div>
     );
   }
@@ -95,12 +117,12 @@ export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
   }
 
   return (
-    <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-[24px] shadow-sm overflow-hidden p-1">
+    <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl shadow-sm overflow-hidden p-1">
       {/* Header */}
       <div className="p-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1 tracking-tighter">
-            Project Saya
+            {title}
           </h1>
           <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">
             Manajemen dan pantau perkembangan campaign Anda.
@@ -137,7 +159,7 @@ export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
               <TableRow
                 key={row.id}
                 data-state={row.getIsSelected() ? "selected" : undefined}
-                onClick={() => router.push(`/client/job-saya/${row.original.job_id}`)}
+                onClick={() => router.push(`${basePath}/${row.original.job_id}`)}
                 className="border-slate-50 dark:border-white/5 hover:bg-slate-50/50 dark:hover:bg-white/10 transition-colors cursor-pointer group"
               >
                 {row.getVisibleCells().map((cell) => (
@@ -165,34 +187,58 @@ export const JobListTable = ({ jobs, isLoading, error }: JobListTableProps) => {
         </TableBody>
       </Table>
 
-      <div className="p-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0">
+        <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 py-1 bg-slate-50 dark:bg-white/5 rounded-lg border border-slate-100 dark:border-white/5">
             Total: {table.getFilteredRowModel().rows.length} Projects
           </span>
+          
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-bold text-slate-500 hidden sm:block">Per Page</span>
+            <Select
+              value={`${table.getState().pagination.pageSize}`}
+              onValueChange={(value) => {
+                table.setPageSize(Number(value))
+              }}
+            >
+              <SelectTrigger className="h-8 w-[70px] text-[11px] font-bold border-slate-200 dark:border-white/10 dark:text-white rounded-lg">
+                <SelectValue placeholder={table.getState().pagination.pageSize} />
+              </SelectTrigger>
+              <SelectContent side="top" className="bg-white dark:bg-[#12121a] border-slate-200 dark:border-white/10">
+                {[10, 20, 30, 40, 50].map((pageSize) => (
+                  <SelectItem key={pageSize} value={`${pageSize}`} className="text-[11px] font-bold">
+                    {pageSize}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="text-[10px] font-bold dark:text-slate-500 mr-2 uppercase tracking-widest hidden sm:block">
+
+        <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+          <div className="text-[10px] font-bold dark:text-slate-500 mr-2 uppercase tracking-widest">
             Halaman {table.getState().pagination.pageIndex + 1} / {table.getPageCount() || 1}
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-            className="h-8 rounded-lg text-[11px] font-bold border-slate-200 dark:border-white/10 dark:text-white px-4 hover:bg-slate-50 transition-all"
-          >
-            Sebelumnya
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-            className="h-8 rounded-lg text-[11px] font-bold border-slate-200 dark:border-white/10 dark:text-white px-4 hover:bg-slate-50 transition-all"
-          >
-            Selanjutnya
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+              className="h-8 rounded-lg text-[11px] font-bold border-slate-200 dark:border-white/10 dark:text-white px-4 hover:bg-slate-50 transition-all"
+            >
+              Sebelumnya
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+              className="h-8 rounded-lg text-[11px] font-bold border-slate-200 dark:border-white/10 dark:text-white px-4 hover:bg-slate-50 transition-all"
+            >
+              Selanjutnya
+            </Button>
+          </div>
         </div>
       </div>
     </div>

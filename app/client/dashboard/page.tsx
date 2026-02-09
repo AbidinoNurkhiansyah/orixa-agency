@@ -2,10 +2,10 @@
 
 import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 import { ClientStats } from '@/features/client/components/client-stats';
 import { ActiveJobsCard } from '@/features/client/components/active-jobs-card';
 import { PaymentTimelineCard } from '@/features/client/components/payment-timeline-card';
-import { CreateJobDialog } from '@/features/jobs/components/create-job-dialog';
 
 export default function ClientDashboard() {
   return (
@@ -19,7 +19,11 @@ export default function ClientDashboard() {
           <Button variant="outline" className="bg-white/5 border-white/10 hover:bg-white/10 h-11 px-6 rounded-xl font-bold text-xs">
             Export Report
           </Button>
-          <CreateJobDialog />
+          <Button asChild className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl">
+            <Link href="/client/job-saya/create">
+              <Plus className="w-4 h-4 mr-2" /> Add Project
+            </Link>
+          </Button>
         </div>
       </div>
 

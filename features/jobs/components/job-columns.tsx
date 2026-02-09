@@ -9,9 +9,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { statusConfig } from '../constants/status-config';
 import { ActionCell } from './action-cell';
+import { cn } from '@/lib/utils';
 import type { Job } from '@/types';
 
-export const getJobColumns = (): ColumnDef<Job>[] => [
+export const getJobColumns = (isAdmin: boolean = false): ColumnDef<Job>[] => [
   {
     id: "index",
     header: () => (
@@ -19,11 +20,14 @@ export const getJobColumns = (): ColumnDef<Job>[] => [
         No
       </span>
     ),
-    cell: ({ row }) => (
-      <span className="text-xs font-medium text-slate-500">
-        {row.index + 1}
-      </span>
-    ),
+    cell: ({ row, table }) => {
+      const index = table.getSortedRowModel().flatRows.findIndex(r => r.id === row.id);
+      return (
+        <span className="text-xs font-medium text-slate-500">
+          {index + 1}
+        </span>
+      );
+    },
   },
   {
     accessorKey: "title",
@@ -44,9 +48,27 @@ export const getJobColumns = (): ColumnDef<Job>[] => [
         <div className="flex items-center gap-3 py-1">
            <div className="flex flex-col">
               <span className="font-bold text-slate-900 dark:text-white line-clamp-1">{job.title}</span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1 max-w-[200px]">{job.description}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1 max-w-[200px]">{job.campaign_about || job.description}</span>
            </div>
         </div>
+      )
+    },
+  },
+  {
+    accessorKey: "job_type",
+    header: () => <span className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Type</span>,
+    cell: ({ row }) => {
+      const job = row.original;
+      const isVisit = job.job_type === 'VISIT';
+      return (
+        <Badge className={cn(
+          "font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-lg shadow-none border",
+          isVisit 
+            ? "bg-blue-50 text-blue-600 border-blue-100 dark:bg-blue-500/10 dark:border-blue-500/20" 
+            : "bg-purple-50 text-purple-600 border-purple-100 dark:bg-purple-500/10 dark:border-purple-500/20"
+        )}>
+          {isVisit ? 'Visit' : 'Remote'}
+        </Badge>
       )
     },
   },
@@ -115,6 +137,6 @@ export const getJobColumns = (): ColumnDef<Job>[] => [
   {
     id: "actions",
     enableHiding: false,
-    cell: ({ row }) => <ActionCell job={row.original} />,
+    cell: ({ row }) => <ActionCell job={row.original} isAdmin={isAdmin} />,
   },
 ];

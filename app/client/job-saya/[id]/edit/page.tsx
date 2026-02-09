@@ -6,7 +6,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { jobService } from '@/services/job-service';
-import { EditJobForm } from '@/features/jobs/components/edit-job-form';
+import { CreateJobWizard } from '@/features/jobs/components/create-job-wizard';
 
 export default function EditJobPage() {
   const params = useParams();
@@ -57,9 +57,7 @@ export default function EditJobPage() {
           </Button>
         </div>
       ) : (
-        <div className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-[32px] shadow-sm overflow-hidden p-8">
-          <EditJobForm job={job} />
-        </div>
+        <CreateJobWizard isEdit={true} job={job} />
       )}
     </div>
   );
