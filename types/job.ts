@@ -7,8 +7,37 @@ export interface Job {
     status: JobStatus;
     client_id: number;
     admin_id: number;
-    dp_amount: number;
+    job_type: 'NON_VISIT' | 'VISIT';
+    social_media: string[];
     total_amount: number;
+    dp_amount: number;
+
+    // Periods
+    registration_start_date: string;
+    registration_end_date: string;
+    campaign_start_date: string;
+    campaign_end_date: string;
+    post_start_date: string;
+    post_end_date: string;
+
+    // Influencer Criteria
+    age_min?: number;
+    age_max?: number;
+    niche?: string;
+    gender_target?: 'MALE' | 'FEMALE' | 'ALL';
+    min_followers?: number;
+
+    // Details
+    campaign_about?: string;
+    sow?: string;
+    related_links?: { url: string }[];
+    caption_rules?: string;
+
+    // Visit Specifics
+    location?: string;
+    visit_time?: string;
+    talent_domicile?: string[];
+
     start_date?: string;
     end_date?: string;
     created_at: string;
@@ -16,6 +45,10 @@ export interface Job {
     contract?: any;
     timelines?: JobTimeline[];
     payments?: any[];
+    client?: {
+        username: string;
+        email: string;
+    };
 }
 
 export interface JobTimeline {
