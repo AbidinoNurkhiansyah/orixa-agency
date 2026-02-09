@@ -18,6 +18,7 @@ export default function AdminAllJobsPage() {
         error={error} 
         title="Admin Project Management"
         basePath="/admin/semua-job"
+        isAdmin={true}
       />
     </div>
   );

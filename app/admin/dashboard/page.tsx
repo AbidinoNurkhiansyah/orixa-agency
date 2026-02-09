@@ -1,7 +1,6 @@
 'use client';
 
 import { DashboardStats } from '@/features/admin/components/dashboard-stats';
-import { JobMonitoringCard } from '@/features/jobs/components/job-monitoring-card';
 import { JobsLineChart } from '@/features/admin/components/jobs-line-chart';
 import { UsersBarChart } from '@/features/admin/components/users-bar-chart';
 
