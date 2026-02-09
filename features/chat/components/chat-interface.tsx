@@ -18,12 +18,13 @@ import { ChatMessage } from '@/services/chat-service';
 
 interface ChatInterfaceProps {
   currentUserRole: 'ADMIN' | 'CLIENT';
+  currentUserId: number | undefined;
   otherPartyName: string;
   messages: ChatMessage[];
   onSendMessage: (msg: string) => void;
 }
 
-export function ChatInterface({ currentUserRole, otherPartyName, messages, onSendMessage }: ChatInterfaceProps) {
+export function ChatInterface({ currentUserRole, currentUserId, otherPartyName, messages, onSendMessage }: ChatInterfaceProps) {
   const [inputText, setInputText] = useState('');
 
   const handleSend = () => {
@@ -65,9 +66,8 @@ export function ChatInterface({ currentUserRole, otherPartyName, messages, onSen
       <ScrollArea className="flex-1 p-6">
         <div className="space-y-6">
           {messages.map((msg, i) => {
-            // Mock sender check - in real app use currentUser.id
-            const isMe = (currentUserRole === 'CLIENT' && msg.sender_id === 1) || 
-                         (currentUserRole === 'ADMIN' && msg.sender_id === 99);
+            // Dynamic sender check
+            const isMe = msg.sender_id === currentUserId;
             
             return (
               <div key={msg.chat_id} className={cn(
