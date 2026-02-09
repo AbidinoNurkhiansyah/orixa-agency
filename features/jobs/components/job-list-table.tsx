@@ -40,9 +40,17 @@ interface JobListTableProps {
   error: any;
   title?: string;
   basePath?: string;
+  isAdmin?: boolean;
 }
 
-export const JobListTable = ({ jobs, isLoading, error, title = "Project Saya", basePath = "/client/job-saya" }: JobListTableProps) => {
+export const JobListTable = ({ 
+  jobs, 
+  isLoading, 
+  error, 
+  title = "Project Saya", 
+  basePath = "/client/job-saya",
+  isAdmin = false 
+}: JobListTableProps) => {
   const router = useRouter();
   const [sorting, setSorting] = React.useState<SortingState>([{ id: 'end_date', desc: false }])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
@@ -51,7 +59,7 @@ export const JobListTable = ({ jobs, isLoading, error, title = "Project Saya", b
   const [statusFilter, setStatusFilter] = React.useState<string>("ALL")
   const [searchQuery, setSearchQuery] = React.useState<string>("");
 
-  const columns = React.useMemo(() => getJobColumns(), []);
+  const columns = React.useMemo(() => getJobColumns(isAdmin), [isAdmin]);
 
   const table = useReactTable({
     data: jobs || [],
