@@ -36,4 +36,8 @@ export const adminService = {
     getUsersMonthlyStats: async () => {
         return apiClient<MonthlyUserStats[]>('/dashboard/users-monthly');
     },
+
+    getJobById: async (id: number) => {
+        return apiClient<Job>(`/admin/jobs/${id}`);
+    },
 };
