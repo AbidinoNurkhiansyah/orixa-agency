@@ -21,6 +21,26 @@ const mockJob: Job = {
   end_date: '2026-06-30',
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
+  job_type: 'NON_VISIT',
+  social_media: ['TIKTOK', 'INSTAGRAM'],
+  registration_start_date: '2026-05-01',
+  registration_end_date: '2026-05-15',
+  campaign_start_date: '2026-06-01',
+  campaign_end_date: '2026-06-30',
+  post_start_date: '2026-06-15',
+  post_end_date: '2026-06-25',
+  gender_target: 'ALL',
+  niche: 'FASHION',
+  age_min: 18,
+  age_max: 35,
+  min_followers: 10000,
+  talent_domicile: ['Jakarta', 'Bandung'],
+  campaign_about: 'Summer collection awareness campaign',
+  sow: '1 TikTok Video, 1 IG Reel',
+  caption_rules: 'Must include #SummerVibes',
+  related_links: [{ url: 'https://example.com' }],
+  location: 'Online',
+  visit_time: ''
 };
 
 const mockTimeline: JobTimeline[] = [
