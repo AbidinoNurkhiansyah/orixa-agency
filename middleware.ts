@@ -1,52 +1,46 @@
+import { auth } from "./lib/auth"
+import { NextResponse } from "next/server"
 
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
-import { auth } from '@/lib/auth';
+export default auth((req) => {
+    const isLoggedIn = !!req.auth
+    const isOnDashboard = req.nextUrl.pathname.startsWith("/client") ||
+        req.nextUrl.pathname.startsWith("/talent") ||
+        req.nextUrl.pathname.startsWith("/admin")
+    const isOnLoginPage = req.nextUrl.pathname.startsWith("/auth/client") ||
+        req.nextUrl.pathname.startsWith("/auth/talent") ||
+        req.nextUrl.pathname.startsWith("/auth/admin")
 
-export async function middleware(request: NextRequest) {
-    const session = await auth();
-    const isLoggedIn = !!session?.user;
-    const { pathname } = request.nextUrl;
+    if (isOnLoginPage && isLoggedIn) {
+        const role = (req.auth?.user as any)?.role?.toLowerCase()
+        return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
+    }
 
-    // 1. Redirect Rules untuk User yang SUDAH Login
-    // Jika user sudah login dan mencoba akses halaman auth (login/register),
-    // kembalikan mereka ke dashboard sesuai role.
-    if (isLoggedIn && (pathname.startsWith('/auth') || pathname === '/' || pathname.startsWith('/register'))) {
-        const role = (session.user as any).role || 'CLIENT';
+    if (isOnDashboard && !isLoggedIn) {
+        if (req.nextUrl.pathname.startsWith("/admin")) {
+            return NextResponse.redirect(new URL("/auth/admin", req.nextUrl))
+        }
+        return NextResponse.redirect(new URL("/auth/client", req.nextUrl))
+    }
 
-        if (role === 'CLIENT') {
-            return NextResponse.redirect(new URL('/client/dashboard', request.url));
-        } else if (role === 'TALENT') {
-            return NextResponse.redirect(new URL('/talent/dashboard', request.url));
-        } else if (role === 'ADMIN') {
-            return NextResponse.redirect(new URL('/admin/dashboard', request.url));
+    // Role protection
+    if (isLoggedIn) {
+        const role = (req.auth?.user as any)?.role?.toLowerCase()
+        const path = req.nextUrl.pathname
+
+        if (path.startsWith("/admin") && role !== "admin") {
+            return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
+        }
+        if (path.startsWith("/client") && role !== "client") {
+            return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
+        }
+        if (path.startsWith("/talent") && role !== "talent") {
+            return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
         }
     }
 
-    // 2. Redirect Rules untuk User yang BELUM Login
-    // Jika user belum login dan mencoba akses halaman protected (dashboard),
-    // tendang ke halaman login.
-    if (!isLoggedIn) {
-        // Proteksi route dashboard
-        if (pathname.startsWith('/client') || pathname.startsWith('/talent') || pathname.startsWith('/admin')) {
-            return NextResponse.redirect(new URL('/auth/client', request.url));
-        }
-    }
+    return NextResponse.next()
+})
 
-    return NextResponse.next();
-}
-
-// Konfigurasi path mana saja yang akan dicek oleh middleware
 export const config = {
-    matcher: [
-        /*
-         * Match all request paths except for the ones starting with:
-         * - api (API routes)
-         * - _next/static (static files)
-         * - _next/image (image optimization files)
-         * - favicon.ico (favicon file)
-         * - public files (images, svg, etc)
-         */
-        '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:jpg|jpeg|gif|png|svg|ico|webp|js|css|woff|woff2|ttf|eot)).*)',
-    ],
-};
+    matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+}
