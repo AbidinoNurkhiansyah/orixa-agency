@@ -208,10 +208,14 @@ fix(deploy): Resolve Vercel build errors and update chat types
 - Fixed type errors and JSX structure in AdminMonitoringChatPage.
 - Added missing updated_at field to mock chat data.
 - Fixed Job properties in Admin Job Detail page mock data.
+- Fixed Job properties in Talent Job Detail page mock data.
+- Fixed ChatMessage updated_at and currentUserId in Client Chat page.
 - Forced deployment update to ensure all changes are picked up.
 
 Files Modified:
 - app/admin/monitoring-whatsapp/page.tsx
 - app/admin/semua-job/[id]/page.tsx
+- app/client/konsultasi/page.tsx
+- app/talent/job-saya/[id]/page.tsx
 - eslint.config.mjs
 - services/chat-service.ts

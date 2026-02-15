@@ -17,7 +17,8 @@ const mockMessages: ChatMessage[] = [
     receiver_id: 1, // Client
     message: "Halo! Saya Admin Orixa. Ada yang bisa kami bantu mengenai campaign Summer Collection Anda?",
     is_read: true,
-    created_at: new Date(Date.now() - 3600000).toISOString()
+    created_at: new Date(Date.now() - 3600000).toISOString(),
+    updated_at: new Date(Date.now() - 3600000).toISOString()
   },
   {
     chat_id: 2,
@@ -25,7 +26,8 @@ const mockMessages: ChatMessage[] = [
     receiver_id: 99,
     message: "Halo Min. Saya mau tanya, apakah bisa ganti talent di tengah jalan kalau kontraknya sudah jalan 50%?",
     is_read: true,
-    created_at: new Date(Date.now() - 1800000).toISOString()
+    created_at: new Date(Date.now() - 1800000).toISOString(),
+    updated_at: new Date(Date.now() - 1800000).toISOString()
   },
   {
     chat_id: 3,
@@ -33,7 +35,8 @@ const mockMessages: ChatMessage[] = [
     receiver_id: 1,
     message: "Bisa kak, namun akan ada biaya penalti sesuai klausul kontrak poin 3.5. Mau saya bantu hitungkan estimasinya?",
     is_read: false,
-    created_at: new Date(Date.now() - 600000).toISOString()
+    created_at: new Date(Date.now() - 600000).toISOString(),
+    updated_at: new Date(Date.now() - 600000).toISOString()
   }
 ];
 
@@ -47,7 +50,8 @@ export default function ClientChatPage() {
       receiver_id: 99,
       message: text,
       is_read: false,
-      created_at: new Date().toISOString()
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
     };
     setMessages([...messages, newMsg]);
   };
@@ -88,6 +92,7 @@ export default function ClientChatPage() {
       <div className="lg:col-span-8">
         <ChatInterface 
           currentUserRole="CLIENT"
+          currentUserId={1}
           otherPartyName="Orixa Admin Support"
           messages={messages}
           onSendMessage={handleSendMessage}
