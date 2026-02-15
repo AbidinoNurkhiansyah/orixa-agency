@@ -210,13 +210,16 @@ fix(deploy): Resolve Vercel build errors and update chat types
 - Fixed Job properties in Admin Job Detail page mock data.
 - Fixed Job properties in Talent Job Detail page mock data.
 - Fixed ChatMessage updated_at and currentUserId in Client Chat page.
-- Temporarily disabled typescript specific eslint config to resolve Vercel build crash.
+- Rewrote eslint.config.mjs to use FlatCompat (standard Next.js 15) to resolve config resolution issues.
+- Fixed Job properties in Admin Job Detail page mock data.
+- Fixed Job properties in Talent Job Detail page mock data.
+- Fixed ChatMessage updated_at and currentUserId in Client Chat page.
 - Forced deployment update to ensure all changes are picked up.
 
 Files Modified:
+- eslint.config.mjs
 - app/admin/monitoring-whatsapp/page.tsx
 - app/admin/semua-job/[id]/page.tsx
 - app/client/konsultasi/page.tsx
 - app/talent/job-saya/[id]/page.tsx
-- eslint.config.mjs
 - services/chat-service.ts
