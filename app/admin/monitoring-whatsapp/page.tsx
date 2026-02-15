@@ -24,7 +24,8 @@ export default function AdminMonitoringChatPage() {
       receiver_id: 1,
       message: "Halo! Saya Admin Orixa. Ada yang bisa kami bantu mengenai campaign Summer Collection Anda?",
       is_read: true,
-      created_at: new Date(Date.now() - 3600000).toISOString()
+      created_at: new Date(Date.now() - 3600000).toISOString(),
+      updated_at: new Date(Date.now() - 3600000).toISOString()
     },
     {
       chat_id: 2,
@@ -32,7 +33,8 @@ export default function AdminMonitoringChatPage() {
       receiver_id: 99,
       message: "Halo Min. Saya mau tanya, apakah bisa ganti talent di tengah jalan kalau kontraknya sudah jalan 50%?",
       is_read: true,
-      created_at: new Date(Date.now() - 1800000).toISOString()
+      created_at: new Date(Date.now() - 1800000).toISOString(),
+      updated_at: new Date(Date.now() - 1800000).toISOString()
     },
     {
       chat_id: 3,
@@ -40,7 +42,8 @@ export default function AdminMonitoringChatPage() {
       receiver_id: 1,
       message: "Bisa kak, namun akan ada biaya penalti sesuai klausul kontrak poin 3.5. Mau saya bantu hitungkan estimasinya?",
       is_read: false,
-      created_at: new Date(Date.now() - 600000).toISOString()
+      created_at: new Date(Date.now() - 600000).toISOString(),
+      updated_at: new Date(Date.now() - 600000).toISOString()
     }
   ]);
 
@@ -51,7 +54,8 @@ export default function AdminMonitoringChatPage() {
       receiver_id: activeSession.id,
       message: text,
       is_read: false,
-      created_at: new Date().toISOString()
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
     };
     setMessages([...messages, newMsg]);
   };
@@ -106,6 +110,7 @@ export default function AdminMonitoringChatPage() {
       <div className="flex-1">
          <ChatInterface 
            currentUserRole="ADMIN"
+           currentUserId={99}
            otherPartyName={activeSession.name}
            messages={messages}
            onSendMessage={handleSendMessage}
