@@ -4,7 +4,9 @@ export interface ChatMessage {
     chat_id: number;
     job_id?: number | null;
     sender_id: number;
+    receiver_id?: number;
     message: string;
+    is_read?: boolean;
     created_at: string;
     updated_at: string;
 }
