@@ -11,7 +11,7 @@ export interface RegisterClientData {
 
 export const authService = {
     registerClient: async (data: RegisterClientData) => {
-        return apiClient('/auth/register-client', {
+        return apiClient('/auth/register/client', {
             method: 'POST',
             body: JSON.stringify(data),
         });
