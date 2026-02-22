@@ -77,7 +77,7 @@ export function StepTargeting() {
                             key={niche.niche_id}
                             onClick={() => toggleNiche(niche.name)}
                             className={cn(
-                              "group cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 transition-all duration-200 select-none text-sm font-bold",
+                              "group cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 select-none text-sm font-bold",
                               isSelected 
                                 ? "bg-primary border-primary text-white shadow-md shadow-primary/20" 
                                 : "bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-primary/50 hover:text-primary"
@@ -134,7 +134,7 @@ export function StepTargeting() {
                     <Input 
                       type="text" 
                       placeholder="cth: 10.000" 
-                      className="h-12 pl-14 bg-white dark:bg-black/20 border-2 border-slate-100 dark:border-white/5 rounded-xl font-mono font-bold text-base focus:border-primary transition-all" 
+                      className="h-12 pl-14 bg-white dark:bg-black/20 border-2 border-slate-100 dark:border-white/5 rounded-xl font-mono font-bold text-base focus:border-primary" 
                       value={field.value ? Number(field.value).toLocaleString('id-ID') : ''}
                       onChange={(e) => {
                         const val = e.target.value.replace(/[^0-9]/g, '');
