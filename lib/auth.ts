@@ -13,8 +13,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 if (!credentials?.email || !credentials?.password) return null;
 
                 try {
-                    // Force port 3000 for backend
-                    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3000/api/v1'}/auth/login`;
+                    // Force port 8000 for Laravel backend, remove /v1 as Laravel default is /api
+                    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000/api'}/auth/login`;
                     console.log('🔐 [AUTH] Attempting login to:', apiUrl);
                     console.log('📧 [AUTH] Email:', credentials.email);
 
@@ -41,7 +41,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                     // Mapping backend response to NextAuth user object
                     return {
-                        id: data.user.id,
+                        id: String(data.user.user_id), // Laravel uses user_id
                         name: data.user.username,
                         email: data.user.email,
                         role: data.user.role,
