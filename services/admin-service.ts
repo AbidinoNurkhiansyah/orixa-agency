@@ -40,4 +40,10 @@ export const adminService = {
     getJobById: async (id: number) => {
         return apiClient<Job>(`/admin/jobs/${id}`);
     },
+    updateStatus: async (id: number, status: string) => {
+        return apiClient<Job>(`/admin/jobs/${id}/status`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status }),
+        });
+    },
 };
