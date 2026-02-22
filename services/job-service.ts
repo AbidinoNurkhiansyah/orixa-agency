@@ -9,17 +9,15 @@ export const jobService = {
             method: 'POST',
             body: JSON.stringify(data),
         }),
-    updateStatus: (id: number, status: string) =>
-        apiClient<Job>(`/client/jobs/${id}/status`, {
-            method: 'PATCH',
-            body: JSON.stringify({ status }),
-        }),
     getStats: () => apiClient<{
         activeJobs: { value: number; trend: number };
         draftJobs: { value: number; trend: number };
         completedJobs: { value: number; trend: number };
         pendingPayment: { value: number; trend: number };
     }>('/client/jobs/stats'),
+    // Note: Use adminService for status updates
+    // updateStatus: (id: number, status: string) => ...
+
     update: (id: number, data: Partial<Job>) =>
         apiClient<Job>(`/client/jobs/${id}`, {
             method: 'PATCH',
