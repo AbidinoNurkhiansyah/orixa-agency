@@ -10,7 +10,7 @@ interface JobSidebarProps {
 }
 
 export function JobSidebar({ job, role }: JobSidebarProps) {
-  const isVisit = job.job_type === 'VISIT';
+  const isVisit = job.job_type === 'VISIT' || job.job_type === 'HYBRID';
 
   return (
     <div className="lg:col-span-4 space-y-6">
@@ -26,8 +26,8 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
           </div>
           
           <div className="space-y-6">
-            <SidebarStat label="Lokasi Visit" value={job.location || 'TBA'} icon={MapPin} />
-            <SidebarStat label="Jadwal Visit" value={job.visit_time || 'TBA'} icon={Timer} />
+            <SidebarStat label="Lokasi Visit" value={job.location?.length ? job.location.join(', ') : 'TBA'} icon={MapPin} />
+            <SidebarStat label="Jadwal Visit" value={job.visit_time?.length ? job.visit_time.join(', ') : 'TBA'} icon={Timer} />
             
             <div className="pt-2">
               <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 leading-none mb-3">Domisili Talent</p>
@@ -55,9 +55,30 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
         
         <div className="space-y-6">
           <SidebarStat label="Main Niche" value={job.niche || 'General'} icon={Briefcase} />
-          <SidebarStat label="Gender Target" value={job.gender_target || 'All'} icon={Users} />
-          <SidebarStat label="Min. Followers" value={`${(job.min_followers || 0).toLocaleString()}+`} icon={Globe} />
+          <SidebarStat 
+            label="Gender Target" 
+            value={
+              { MALE: 'Pria', FEMALE_HIJAB: 'Wanita Hijab', FEMALE_NON_HIJAB: 'Wanita Non-Hijab', ALL: 'Bebas' }[job.gender_target || 'ALL'] || 'Bebas'
+            } 
+            icon={Users} 
+          />
           <SidebarStat label="Age Range" value={job.age_min ? `${job.age_min} - ${job.age_max} Yr` : 'Open'} icon={User} />
+          
+          <div className="pt-2">
+             <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Tier Required</p>
+             <div className="space-y-2">
+                {job.influencer_categories && job.influencer_categories.length > 0 ? (
+                  job.influencer_categories.map((cat, i) => (
+                    <div key={i} className="flex justify-between items-center p-2 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10">
+                       <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{cat.name}</span>
+                       <Badge variant="outline" className="text-[10px] font-mono border-primary/20 text-primary">x{cat.count}</Badge>
+                    </div>
+                  ))
+                ) : (
+                  <span className="text-xs font-bold text-slate-400 italic">Target Followers: {(job.min_followers || 0).toLocaleString()}+</span>
+                )}
+             </div>
+          </div>
         </div>
       </div>
 
