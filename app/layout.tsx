@@ -26,6 +26,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${nunito.variable} font-sans antialiased bg-background text-foreground`}
+        suppressHydrationWarning
       >
         <Providers>
           {children}
