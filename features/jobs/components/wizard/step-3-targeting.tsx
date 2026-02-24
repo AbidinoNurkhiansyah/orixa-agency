@@ -1,5 +1,6 @@
 'use client';
 
+import React, { useState } from 'react';
 import { useFormContext } from "react-hook-form";
 import {
   FormControl,
@@ -11,13 +12,20 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Users, MapPin, Clock, UserCircle2, Users2 } from "lucide-react";
+import { Users, MapPin, Clock, UserCircle2, Users2, Star } from "lucide-react";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 import { cn } from "@/lib/utils";
 
 import { useQuery } from '@tanstack/react-query';
 import { nicheService } from '@/services/niche-service';
 import { Loader2 } from 'lucide-react';
+
+const INFLUENCER_CATEGORIES = [
+  { id: 'Nano Influencer', label: 'Nano Influencer', desc: '1.000 – 10.000' },
+  { id: 'Micro Influencer', label: 'Micro Influencer', desc: '10.000 – 100.000' },
+  { id: 'Macro Influencer', label: 'Macro Influencer', desc: '100.000 – 1.000.000' },
+  { id: 'Mega Influencer', label: 'Mega Influencer', desc: '1.000.000+' }
+];
 
 export function StepTargeting() {
   const form = useFormContext<JobFormValues>();
@@ -38,6 +46,29 @@ export function StepTargeting() {
     }
   };
 
+  const [tempLoc, setTempLoc] = useState('');
+  const [tempTime, setTempTime] = useState('');
+
+  const handleAddVisit = () => {
+    if (!tempLoc || !tempTime) return;
+    const currentLocs = form.getValues('location') || [];
+    const currentTimes = form.getValues('visit_time') || [];
+    
+    form.setValue('location', [...currentLocs, tempLoc]);
+    form.setValue('visit_time', [...currentTimes, tempTime.replace('T', ' ')]);
+    
+    setTempLoc('');
+    setTempTime('');
+  };
+
+  const handleRemoveVisit = (index: number) => {
+    const currentLocs = form.getValues('location') || [];
+    const currentTimes = form.getValues('visit_time') || [];
+    
+    form.setValue('location', currentLocs.filter((_, i) => i !== index));
+    form.setValue('visit_time', currentTimes.filter((_, i) => i !== index));
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-right-8 duration-500">
       <div className="space-y-2">
@@ -52,7 +83,7 @@ export function StepTargeting() {
 
       {/* Influencer Criteria */}
       <div className="p-6 md:p-8 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-4">
-        <h4 className="text-sm font-black uppercase tracking-widest text-slate-400">Demografi Talent</h4>
+        <h4 className="text-sm font-black uppercase tracking-widest text-slate-400">Persona Talent</h4>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
            <FormField
@@ -122,30 +153,106 @@ export function StepTargeting() {
 
            <FormField
             control={form.control}
-            name="min_followers"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="text-xs font-bold uppercase tracking-wide text-slate-500">Min. Followers</FormLabel>
-                <FormControl>
-                  <div className="relative group">
-                    <div className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-slate-100 dark:bg-white/10 rounded-lg text-slate-500 font-bold text-lg pointer-events-none">
-                      ≥
+            name="influencer_categories"
+            render={({ field }) => {
+              const selectedCategories = field.value || [];
+
+              const toggleCategory = (catName: string) => {
+                const isSelected = selectedCategories.some((c) => c.name === catName);
+                if (isSelected) {
+                  field.onChange(selectedCategories.filter((c) => c.name !== catName));
+                } else {
+                  field.onChange([...selectedCategories, { name: catName, count: 1, fee: 0 }]);
+                }
+              };
+
+              const updateCategory = (catName: string, updates: any) => {
+                field.onChange(
+                  selectedCategories.map((c) => (c.name === catName ? { ...c, ...updates } : c))
+                );
+              };
+
+              return (
+                <FormItem className="md:col-span-2">
+                  <FormLabel className="text-xs font-bold uppercase tracking-wide text-slate-500">Kategori Influencer</FormLabel>
+                  <FormControl>
+                    <div className="space-y-4">
+                      {/* Selection Buttons */}
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
+                        {INFLUENCER_CATEGORIES.map((cat) => {
+                          const isSelected = selectedCategories.some((c) => c.name === cat.id);
+                          return (
+                            <div
+                              key={cat.id}
+                              onClick={() => toggleCategory(cat.id)}
+                              className={cn(
+                                "group cursor-pointer flex flex-col items-center justify-center gap-1 p-2 sm:p-4 rounded-xl border-2 transition-all duration-200 select-none text-center",
+                                isSelected 
+                                  ? "bg-primary border-primary text-white shadow-lg shadow-primary/20" 
+                                  : "bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-primary/50 hover:text-primary"
+                              )}
+                            >
+                              <Star className={cn("w-4 h-4 sm:w-5 sm:h-5 mb-1", isSelected ? "text-white fill-white" : "text-slate-400 group-hover:text-primary")} />
+                              <span className="text-[10px] sm:text-xs font-bold leading-tight">{cat.label}</span>
+                              <span className={cn("text-[8px] sm:text-[9px] font-medium leading-none opacity-80", isSelected ? "text-white" : "text-slate-400")}>{cat.desc} Folls</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Inputs for Selected Categories */}
+                      {selectedCategories.length > 0 && (
+                        <div className="space-y-3 mt-4">
+                          <p className="text-xs font-bold text-slate-500 mb-2">Detail Talent per Kategori</p>
+                          {selectedCategories.map((selected) => (
+                            <div key={selected.name} className="flex flex-col sm:flex-row gap-3 items-center p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 animate-in fade-in slide-in-from-top-2">
+                              <span className="font-bold text-sm w-full sm:w-1/3 text-slate-700 dark:text-slate-300">{selected.name}</span>
+                              
+                              <div className="flex-1 w-full relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Jml:</span>
+                                <Input 
+                                  type="number" 
+                                  className="h-10 pl-10 bg-white dark:bg-black/20" 
+                                  placeholder="Berapa orang?"
+                                  value={selected.count || ''}
+                                  onChange={(e) => updateCategory(selected.name, { count: Number(e.target.value) })}
+                                />
+                              </div>
+
+                              <div className="flex-1 w-full relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                                <Input 
+                                  type="text" 
+                                  className="h-10 pl-8 bg-white dark:bg-black/20 font-mono" 
+                                  placeholder="Fee per talent"
+                                  value={selected.fee ? selected.fee.toLocaleString('id-ID') : ''}
+                                  onChange={(e) => {
+                                      const val = e.target.value.replace(/[^0-9]/g, '');
+                                      updateCategory(selected.name, { fee: val ? Number(val) : 0 });
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {selectedCategories.length > 0 && (
+                        <div className="flex justify-between items-center p-4 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-xl mt-4">
+                          <div>
+                             <p className="text-xs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Total Budget Talent</p>
+                             <p className="text-[10px] text-emerald-500/80 font-medium">Otomatis terhitung dari (Jml × Fee)</p>
+                          </div>
+                          <div className="text-xl font-black font-mono text-emerald-700 dark:text-emerald-300">
+                             Rp {selectedCategories.reduce((acc, curr) => acc + ((curr.count || 0) * (curr.fee || 0)), 0).toLocaleString('id-ID')}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                    <Input 
-                      type="text" 
-                      placeholder="cth: 10.000" 
-                      className="h-12 pl-14 bg-white dark:bg-black/20 border-2 border-slate-100 dark:border-white/5 rounded-xl font-mono font-bold text-base focus:border-primary" 
-                      value={field.value ? Number(field.value).toLocaleString('id-ID') : ''}
-                      onChange={(e) => {
-                        const val = e.target.value.replace(/[^0-9]/g, '');
-                        field.onChange(val ? Number(val) : 0);
-                      }}
-                    />
-                  </div>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              );
+            }}
           />
 
           <FormField
@@ -154,11 +261,12 @@ export function StepTargeting() {
             render={({ field }) => (
               <FormItem className="md:col-span-2">
                 <FormLabel className="text-xs font-bold uppercase tracking-wide text-slate-500">Target Gender</FormLabel>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
                   {[
                     { value: 'MALE', label: 'PRIA', icon: UserCircle2 },
-                    { value: 'FEMALE', label: 'WANITA', icon: UserCircle2 },
-                    { value: 'ALL', label: 'SEMUA', icon: Users2 }
+                    { value: 'FEMALE_HIJAB', label: 'WANITA HIJAB', icon: UserCircle2 },
+                    { value: 'FEMALE_NON_HIJAB', label: 'WANITA NON-HIJAB', icon: UserCircle2 },
+                    { value: 'ALL', label: 'BEBAS', icon: Users2 }
                   ].map((g) => {
                     const Icon = g.icon;
                     const isActive = field.value === g.value;
@@ -190,8 +298,8 @@ export function StepTargeting() {
 
        {/* Visit Info (Conditional) */}
        {/* Visit Info (Conditional) */}
-       {jobType === 'VISIT' && (
-        <div className="p-6 md:p-8 rounded-[32px] bg-blue-50/50 dark:bg-blue-500/10 border-2 border-blue-100 dark:border-blue-500/10 space-y-6 animate-in zoom-in-95">
+       {(jobType === 'VISIT' || jobType === 'HYBRID') && (
+        <div className="p-6 md:p-8 rounded-2xl bg-blue-50/50 dark:bg-blue-500/10 border-2 border-blue-100 dark:border-blue-500/10 space-y-6 animate-in zoom-in-95">
            <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg text-blue-600 dark:text-blue-400">
                 <MapPin className="w-5 h-5" />
@@ -203,36 +311,66 @@ export function StepTargeting() {
                 <FormField
                   control={form.control}
                   name="location"
-                  render={({ field }) => (
-                    <FormItem className="md:col-span-2">
-                    <FormLabel className="text-xs font-bold text-blue-700/70 dark:text-blue-300/70 italic">Lokasi Lengkap Pelaksanaan</FormLabel>
-                    <FormControl>
-                        <Input placeholder="cth: Orixa Studio, Jl. Sudirman No. 1, Jakarta Selatan" className="h-14 bg-white dark:bg-black/20 border-blue-200 dark:border-blue-500/20 rounded-xl focus:border-blue-500 transition-all font-medium" {...field} />
-                    </FormControl>
-                    <FormMessage className="text-xs font-bold text-rose-500" />
-                    </FormItem>
-                  )}
-                />
+                  render={() => {
+                    const locations = form.watch('location') || [];
+                    const times = form.watch('visit_time') || [];
 
-                <FormField
-                  control={form.control}
-                  name="visit_time"
-                  render={({ field }) => (
-                    <FormItem>
-                    <FormLabel className="text-xs font-bold text-blue-700/70 dark:text-blue-300/70 italic">Jam Mulai Visit</FormLabel>
-                    <FormControl>
-                        <div className="relative">
-                            <Clock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-blue-400" />
-                            <Input 
-                              type="time"
-                              className="h-12 pl-12 bg-white dark:bg-black/20 border-blue-200 dark:border-blue-500/20 rounded-xl focus:border-blue-500" 
-                              {...field} 
-                            />
-                        </div>
-                    </FormControl>
-                    <FormMessage className="text-xs font-bold text-rose-500" />
-                    </FormItem>
-                  )}
+                    return (
+                        <FormItem className="md:col-span-2">
+                            <FormLabel className="text-xs font-bold text-blue-700/70 dark:text-blue-300/70 italic">
+                                Jadwal & Lokasi Visit
+                            </FormLabel>
+                            <p className="text-[10px] text-blue-600/60 dark:text-blue-400/60 italic mb-2 leading-tight">
+                                Tambahkan lokasi beserta waktu visit secara bersamaan agar jelas keterkaitannya.
+                            </p>
+                            <FormControl>
+                                <div className="space-y-3 bg-white dark:bg-black/20 p-3 sm:p-4 rounded-xl border-2 border-blue-200 dark:border-blue-500/20">
+                                    {/* Mapped Pairs */}
+                                    {locations.map((loc, i) => (
+                                        <div key={i} className="flex justify-between items-center p-3 sm:p-4 bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 rounded-xl animate-in fade-in zoom-in-95 duration-200">
+                                            <div className="space-y-1">
+                                                <div className="flex items-center gap-2 text-sm font-bold text-blue-900 dark:text-blue-100 leading-tight">
+                                                    <MapPin className="w-4 h-4 text-blue-500 shrink-0" /> <span className="line-clamp-2">{loc}</span>
+                                                </div>
+                                                <div className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400">
+                                                    <Clock className="w-4 h-4 text-blue-500 shrink-0" /> <span>{times[i] || 'Waktu tidak ditentukan'}</span>
+                                                </div>
+                                            </div>
+                                            <button type="button" onClick={() => handleRemoveVisit(i)} className="ml-3 p-2 text-xs font-bold text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 rounded-lg transition-colors shrink-0">
+                                                Hapus
+                                            </button>
+                                        </div>
+                                    ))}
+
+                                    {/* Pair Input Maker */}
+                                    <div className="flex flex-col sm:flex-row gap-2 mt-4 pt-4 border-t border-blue-100 dark:border-blue-500/20">
+                                        <Input 
+                                            placeholder="Ketik detail lokasi (cth: Orixa Studio...)" 
+                                            value={tempLoc}
+                                            onChange={(e) => setTempLoc(e.target.value)}
+                                            className="flex-1 bg-white dark:bg-black/40 h-11 border-blue-200 focus-visible:ring-blue-500"
+                                        />
+                                        <Input 
+                                            type="datetime-local" 
+                                            value={tempTime}
+                                            onChange={(e) => setTempTime(e.target.value)}
+                                            className="sm:w-[200px] bg-white dark:bg-black/40 text-slate-700 dark:text-slate-200 h-11 border-blue-200 focus-visible:ring-blue-500"
+                                        />
+                                        <Button 
+                                            type="button" 
+                                            onClick={handleAddVisit}
+                                            disabled={!tempLoc || !tempTime}
+                                            className="bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto h-11"
+                                        >
+                                            Tambah
+                                        </Button>
+                                    </div>
+                                </div>
+                            </FormControl>
+                            <FormMessage className="text-xs font-bold text-rose-500" />
+                        </FormItem>
+                    )
+                  }}
                 />
 
                 <FormField
