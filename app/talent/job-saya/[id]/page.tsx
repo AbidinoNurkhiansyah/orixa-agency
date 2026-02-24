@@ -37,8 +37,8 @@ const mockJob: Job = {
   sow: '1 TikTok Video, 1 IG Reel',
   caption_rules: 'Must include #SummerVibes',
   related_links: [{ url: 'https://example.com' }],
-  location: 'Online',
-  visit_time: ''
+  location: ['Online'],
+  visit_time: []
 };
 
 const mockTimeline: JobTimeline[] = [
