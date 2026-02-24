@@ -10,7 +10,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { FileText, Plus, Trash2, Link as LinkIcon, Info, ClipboardList, PenTool } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { FileText, Plus, Trash2, Link as LinkIcon, Info, ClipboardList, PenTool, Gift } from "lucide-react";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 import { cn } from "@/lib/utils";
 
@@ -120,6 +121,61 @@ export function StepDetails() {
                   <FormMessage className="text-xs font-bold text-rose-500" />
                 </FormItem>
               )}
+            />
+          </div>
+
+          {/* Benefits Section */}
+          <div className="p-6 md:p-8 rounded-2xl bg-emerald-50/50 dark:bg-emerald-500/5 border border-emerald-100 dark:border-emerald-500/10 space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-emerald-500/10 rounded-xl text-emerald-600 dark:text-emerald-400">
+                <Gift className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-black uppercase tracking-widest text-slate-900 dark:text-white">Benefit Campaign</h4>
+                <p className="text-[10px] font-bold text-slate-400">Keuntungan tambahan untuk talent selain Fee (Ketik & pisahkan dengan koma atau Enter)</p>
+              </div>
+            </div>
+
+            <FormField
+              control={form.control}
+              name="benefits"
+              render={({ field }) => {
+                const benfs = field.value || [];
+                return (
+                  <FormItem>
+                    <FormControl>
+                      <div className="min-h-14 p-2 bg-white dark:bg-black/20 border-2 border-emerald-200 dark:border-emerald-500/20 rounded-xl flex flex-wrap gap-2 items-center transition-all focus-within:border-emerald-500">
+                        {benfs.map((b, i) => (
+                          <Badge key={i} className="bg-emerald-500 hover:bg-emerald-600 text-white border-transparent px-3 py-1.5 rounded-lg flex items-center gap-1 animate-in zoom-in-50 text-xs font-bold shadow-sm">
+                            {b}
+                            <button type="button" onClick={() => field.onChange(benfs.filter((_, idx) => idx !== i))} className="hover:text-amber-200 ml-1.5 shrink-0 transition-colors">
+                              ×
+                            </button>
+                          </Badge>
+                        ))}
+                        <input 
+                          type="text" 
+                          placeholder={benfs.length === 0 ? "cth: Produk Skincare Senilai 500k, Invitation Acara VIP..." : ""}
+                          className="flex-1 min-w-[200px] h-10 bg-transparent border-none outline-none text-sm font-medium px-3 text-slate-700 dark:text-slate-200"
+                          onKeyDown={(e) => {
+                            if (e.key === ',' || e.key === 'Enter') {
+                              e.preventDefault();
+                              const val = e.currentTarget.value.trim().replace(/,$/, '');
+                              if (val && !benfs.includes(val)) {
+                                field.onChange([...benfs, val]);
+                                e.currentTarget.value = '';
+                              }
+                            } else if (e.key === 'Backspace' && !e.currentTarget.value && benfs.length > 0) {
+                              field.onChange(benfs.slice(0, -1));
+                            }
+                          }}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage className="text-xs font-bold text-rose-500" />
+                  </FormItem>
+                );
+              }}
             />
           </div>
         </div>
