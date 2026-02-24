@@ -7,7 +7,7 @@ export interface Job {
     status: JobStatus;
     client_id: number;
     admin_id: number;
-    job_type: 'NON_VISIT' | 'VISIT';
+    job_type: 'NON_VISIT' | 'VISIT' | 'HYBRID';
     social_media: string[];
     total_amount: number;
     dp_amount: number;
@@ -24,18 +24,20 @@ export interface Job {
     age_min?: number;
     age_max?: number;
     niche?: string;
-    gender_target?: 'MALE' | 'FEMALE' | 'ALL';
+    gender_target?: 'MALE' | 'FEMALE_HIJAB' | 'FEMALE_NON_HIJAB' | 'ALL';
     min_followers?: number;
+    influencer_categories?: { name: string; count: number; fee: number }[];
 
     // Details
     campaign_about?: string;
     sow?: string;
+    benefits?: string[];
     related_links?: { url: string }[];
     caption_rules?: string;
 
-    // Visit Specifics
-    location?: string;
-    visit_time?: string;
+    // Visit & Hybrid Specifics
+    location?: string[];
+    visit_time?: string[];
     talent_domicile?: string[];
 
     start_date?: string;
