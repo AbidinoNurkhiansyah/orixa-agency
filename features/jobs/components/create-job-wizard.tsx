@@ -64,14 +64,15 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
       age_min: job?.age_min ? Number(job.age_min) : 18,
       age_max: job?.age_max ? Number(job.age_max) : 35,
       niche: job?.niche || "",
-      gender_target: job?.gender_target || "ALL",
-      min_followers: job?.min_followers ? Number(job.min_followers) : 0,
+      gender_target: (job?.gender_target === 'FEMALE' as any ? 'ALL' : job?.gender_target) || "ALL",
+      influencer_categories: job?.influencer_categories || [],
       campaign_about: job?.campaign_about || job?.description || "",
       sow: job?.sow || "",
+      benefits: (job?.benefits as any) || [],
       related_links: (job?.related_links as any) || [],
       caption_rules: job?.caption_rules || "",
-      location: job?.location || "",
-      visit_time: job?.visit_time || "",
+      location: (job?.location as any) || [],
+      visit_time: (job?.visit_time as any) || [],
       talent_domicile: (job?.talent_domicile as any) || [],
     },
   });
@@ -81,19 +82,19 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
     
     switch (step) {
       case 1:
-        fieldsToValidate = ['title', 'social_media', 'total_amount', 'job_type'];
+        fieldsToValidate = ['title', 'social_media', 'job_type'];
         break;
       case 2:
         fieldsToValidate = ['registration_start_date', 'registration_end_date', 'campaign_start_date', 'campaign_end_date', 'post_start_date', 'post_end_date'];
         break;
       case 3:
-        fieldsToValidate = ['niche', 'age_min', 'age_max', 'min_followers', 'gender_target'];
-        if (form.getValues('job_type') === 'VISIT') {
+        fieldsToValidate = ['niche', 'age_min', 'age_max', 'influencer_categories', 'gender_target'];
+        if (form.getValues('job_type') === 'VISIT' || form.getValues('job_type') === 'HYBRID') {
             fieldsToValidate.push('location', 'visit_time', 'talent_domicile');
         }
         break;
       case 4:
-         fieldsToValidate = ['campaign_about', 'sow', 'caption_rules'];
+         fieldsToValidate = ['campaign_about', 'sow', 'benefits', 'caption_rules'];
          break;
     }
 
@@ -115,7 +116,13 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
   };
 
   const onSubmit = (values: JobFormValues) => {
-    setTempValues(values);
+    // Calculcate total amount from selected influencer categories dynamically
+    const calculatedTotal = (values.influencer_categories || []).reduce(
+      (acc, curr) => acc + ((curr.count || 0) * (curr.fee || 0)), 
+      0
+    );
+    
+    setTempValues({ ...values, total_amount: calculatedTotal });
     setIsConfirmOpen(true);
   };
 
