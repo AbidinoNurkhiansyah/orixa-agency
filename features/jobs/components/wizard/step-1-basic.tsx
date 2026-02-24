@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Megaphone, MapPin, Globe, DollarSign, Instagram, Video, Youtube } from "lucide-react";
+import { Megaphone, MapPin, Globe, DollarSign, Instagram, Video, Youtube, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 
@@ -24,6 +24,7 @@ const SOCIAL_PLATFORMS = [
   { id: 'tiktok_story', label: 'TikTok Story', icon: Video },
   { id: 'youtube_short', label: 'YouTube Short', icon: Youtube },
   { id: 'youtube_video', label: 'YouTube Video', icon: Youtube },
+  { id: 'shopee_video', label: 'Shopee Video', icon: ShoppingBag },
 ];
 
 export function StepBasicInfo() {
@@ -57,13 +58,13 @@ export function StepBasicInfo() {
         render={({ field }) => (
           <FormItem className="space-y-4">
             <FormLabel className="text-xs font-black tracking-widest uppercase opacity-70">Pilih Tipe Campaign</FormLabel>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
               <Button
                 type="button"
                 variant={field.value === 'NON_VISIT' ? 'default' : 'outline'}
                 onClick={() => form.setValue('job_type', 'NON_VISIT')}
                 className={cn(
-                  "h-24 rounded-2xl font-bold transition-all relative overflow-hidden group border-2",
+                  "h-24 rounded-2xl font-bold transition-all relative overflow-hidden group border-2 cursor-pointer",
                   field.value === 'NON_VISIT' 
                     ? "border-primary shadow-lg shadow-primary/25 scale-[1.02] bg-primary hover:bg-primary" 
                     : "border-slate-200 dark:border-white/10 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-white/5"
@@ -71,7 +72,7 @@ export function StepBasicInfo() {
               >
                  <div className="flex flex-col items-center gap-2 relative z-10">
                     <Megaphone className={cn("w-6 h-6 transition-colors", field.value === 'NON_VISIT' ? "text-white dark:text-white" : "text-slate-400 group-hover:text-primary")} />
-                    <span className={cn("text-sm", field.value === 'NON_VISIT' ? "text-white dark:text-white" : "text-slate-700 dark:text-slate-300")}>Non-Visit (Remote)</span>
+                    <span className={cn("text-[10px] sm:text-xs text-center leading-tight", field.value === 'NON_VISIT' ? "text-white dark:text-white" : "text-slate-700 dark:text-slate-300")}>Non-Visit</span>
                  </div>
               </Button>
               <Button
@@ -79,7 +80,7 @@ export function StepBasicInfo() {
                 variant={field.value === 'VISIT' ? 'default' : 'outline'}
                 onClick={() => form.setValue('job_type', 'VISIT')}
                 className={cn(
-                  "h-24 rounded-2xl font-bold transition-all relative overflow-hidden group border-2",
+                  "h-24 rounded-2xl font-bold transition-all relative overflow-hidden group border-2 cursor-pointer",
                   field.value === 'VISIT' 
                     ? "border-primary shadow-lg shadow-primary/25 scale-[1.02] bg-primary hover:bg-primary" 
                     : "border-slate-200 dark:border-white/10 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-white/5"
@@ -87,7 +88,23 @@ export function StepBasicInfo() {
               >
                 <div className="flex flex-col items-center gap-2 relative z-10">
                     <MapPin className={cn("w-6 h-6 transition-colors", field.value === 'VISIT' ? "text-white dark:text-white" : "text-slate-400 group-hover:text-primary")} />
-                    <span className={cn("text-sm", field.value === 'VISIT' ? "text-white dark:text-white" : "text-slate-700 dark:text-slate-300")}>Visit (Datang ke Lokasi)</span>
+                    <span className={cn("text-[10px] sm:text-xs text-center leading-tight", field.value === 'VISIT' ? "text-white dark:text-white" : "text-slate-700 dark:text-slate-300")}>Visit</span>
+                 </div>
+              </Button>
+              <Button
+                type="button"
+                variant={field.value === 'HYBRID' ? 'default' : 'outline'}
+                onClick={() => form.setValue('job_type', 'HYBRID')}
+                className={cn(
+                  "h-24 rounded-2xl font-bold transition-all relative overflow-hidden group border-2 cursor-pointer",
+                  field.value === 'HYBRID' 
+                    ? "border-primary shadow-lg shadow-primary/25 scale-[1.02] bg-primary hover:bg-primary" 
+                    : "border-slate-200 dark:border-white/10 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-white/5"
+                )}
+              >
+                <div className="flex flex-col items-center gap-2 relative z-10">
+                    <MapPin className={cn("w-6 h-6 transition-colors", field.value === 'HYBRID' ? "text-white dark:text-white" : "text-slate-400 group-hover:text-primary")} />
+                    <span className={cn("text-[10px] sm:text-xs text-center leading-tight", field.value === 'HYBRID' ? "text-white dark:text-white" : "text-slate-700 dark:text-slate-300")}>Hybrid</span>
                  </div>
               </Button>
             </div>
@@ -129,13 +146,13 @@ export function StepBasicInfo() {
         )}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {/* Title */}
         <FormField
             control={form.control}
             name="title"
             render={({ field }) => (
-              <FormItem className="md:col-span-2 space-y-3">
+              <FormItem className="space-y-3">
                 <FormLabel className="text-xs font-black tracking-widest uppercase opacity-70">Judul Project</FormLabel>
                 <FormControl>
                   <Input 
@@ -144,42 +161,6 @@ export function StepBasicInfo() {
                     {...field} 
                   />
                 </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-        {/* Budget */}
-        <FormField
-            control={form.control}
-            name="total_amount"
-            render={({ field }) => (
-              <FormItem className="md:col-span-2 space-y-3">
-                <FormLabel className="text-xs font-black tracking-widest uppercase opacity-70">Estimasi Budget (Rp)</FormLabel>
-                <FormControl>
-                  <div className="relative group">
-                    <div className="absolute left-6 top-1/2 -translate-y-1/2 p-2 bg-slate-100 dark:bg-white/10 rounded-lg">
-                        <DollarSign className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    </div>
-                    <Input 
-                      type="text"
-                      className="h-16 bg-white dark:bg-white/5 border-2 border-slate-200 dark:border-white/10 rounded-2xl pl-20 pr-6 font-mono text-xl font-bold focus:border-emerald-500 transition-all"
-                      value={field.value ? Number(field.value).toLocaleString('id-ID') : ''}
-                      onChange={(e) => {
-                        const val = e.target.value.replace(/[^0-9]/g, '');
-                        field.onChange(val ? Number(val) : 0);
-                      }}
-                    />
-                    <div className="absolute right-6 top-1/2 -translate-y-1/2">
-                      <Badge variant="outline" className="bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20 font-bold uppercase text-[10px] tracking-wider py-1">
-                        DP 50% Required
-                      </Badge>
-                    </div>
-                  </div>
-                </FormControl>
-                <FormDescription className="text-xs text-slate-400 font-medium ml-1">
-                    *Budget ini adalah total nilai kontrak untuk campaign ini.
-                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
