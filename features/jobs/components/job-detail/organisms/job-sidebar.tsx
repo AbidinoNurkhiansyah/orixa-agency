@@ -10,7 +10,7 @@ interface JobSidebarProps {
 }
 
 export function JobSidebar({ job, role }: JobSidebarProps) {
-  const isVisit = job.job_type === 'VISIT' || job.job_type === 'HYBRID';
+  const isVisit = job.job_type === 'VISIT';
 
   return (
     <div className="lg:col-span-4 space-y-6">

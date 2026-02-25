@@ -89,7 +89,7 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
         break;
       case 3:
         fieldsToValidate = ['niche', 'age_min', 'age_max', 'influencer_categories', 'gender_target'];
-        if (form.getValues('job_type') === 'VISIT' || form.getValues('job_type') === 'HYBRID') {
+        if (form.getValues('job_type') === 'VISIT') {
             fieldsToValidate.push('location', 'visit_time', 'talent_domicile');
         }
         break;
