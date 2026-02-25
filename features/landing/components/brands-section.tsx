@@ -115,11 +115,11 @@ export function BrandsSection() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <Link href="/auth/client">
-                <Button variant="outline" className="h-14 px-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 font-bold uppercase tracking-widest text-[10px] shadow-sm">
+              <Button variant="outline" className="h-14 px-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 font-bold uppercase tracking-widest text-[10px] shadow-sm" asChild>
+                <Link href="/auth/client">
                    Hubungi Kami Sekarang
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </motion.div>
           </div>
         </div>

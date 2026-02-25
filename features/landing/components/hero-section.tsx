@@ -106,18 +106,19 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
-          <Link href="/auth/client">
-            <Button
-              size="lg"
-              className="bg-primary hover:bg-primary/90 text-white h-16 px-10 rounded-2xl text-lg font-black shadow-2xl shadow-primary/40 group relative overflow-hidden"
-            >
+          <Button
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-white h-16 px-10 rounded-2xl text-lg font-black shadow-2xl shadow-primary/40 group relative overflow-hidden"
+            asChild
+          >
+            <Link href="/auth/client">
               <span className="relative z-10 flex items-center gap-3">
                 Mulai Sekarang{" "}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <div className="flex items-center gap-4 bg-background/60 dark:bg-white/5 backdrop-blur-xl border border-primary/5 p-3 rounded-[24px] shadow-2xl shadow-primary/5">
             <div className="flex -space-x-3">
               {[1, 2, 3, 4].map((i) => (

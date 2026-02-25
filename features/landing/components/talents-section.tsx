@@ -61,11 +61,11 @@ export function TalentsSection() {
                  whileTap={{ scale: 0.98 }}
                  className="flex justify-center lg:justify-start pt-2"
                >
-                  <Link href="/auth/talent" className="w-full sm:w-auto">
-                    <Button className="h-14 px-10 w-full sm:w-auto rounded-full bg-primary hover:bg-primary/90 text-white shadow-2xl shadow-primary/30 font-bold uppercase tracking-widest text-[10px]">
+                  <Button asChild className="h-14 px-10 w-full sm:w-auto rounded-full bg-primary hover:bg-primary/90 text-white shadow-2xl shadow-primary/30 font-bold uppercase tracking-widest text-[10px]">
+                    <Link href="/auth/talent" className="w-full sm:w-auto">
                         Join As Talent Sekarang
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                </motion.div>
             </motion.div>
 

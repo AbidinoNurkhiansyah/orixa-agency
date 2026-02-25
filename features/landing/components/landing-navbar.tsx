@@ -86,19 +86,23 @@ export function LandingNavbar() {
         <div className="flex items-center gap-2 md:gap-4 order-3">
           {/* Desktop Auth */}
           <div className="hidden sm:flex items-center gap-2">
-            <Link href="/auth/client">
-              <Button
-                variant="ghost"
-                className="rounded-full px-6 hover:bg-primary/10 hover:text-primary font-medium uppercase tracking-widest text-[10px] cursor-pointer"
-              >
+            <Button
+              variant="ghost"
+              className="rounded-full px-6 hover:bg-primary/10 hover:text-primary font-medium uppercase tracking-widest text-[10px] cursor-pointer"
+              asChild
+            >
+              <Link href="/auth/client">
                 Client Login
-              </Button>
-            </Link>
-            <Link href="/auth/talent">
-              <Button className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 shadow-xl shadow-primary/30 font-medium uppercase tracking-widest text-[10px] h-12 cursor-pointer">
+              </Link>
+            </Button>
+            <Button 
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 shadow-xl shadow-primary/30 font-medium uppercase tracking-widest text-[10px] h-12 cursor-pointer"
+              asChild
+            >
+              <Link href="/auth/talent">
                 Talent Login
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           <ThemeToggle />
@@ -127,19 +131,23 @@ export function LandingNavbar() {
               ))}
               <div className="h-px bg-primary/10 my-2" />
               <div className="grid grid-cols-1 gap-4">
-                <Link href="/auth/client" onClick={() => setIsOpen(false)}>
-                  <Button
-                    variant="outline"
-                    className="w-full h-14 rounded-2xl border-primary/20 text-primary font-bold uppercase tracking-widest text-xs"
-                  >
+                <Button
+                  variant="outline"
+                  className="w-full h-14 rounded-2xl border-primary/20 text-primary font-bold uppercase tracking-widest text-xs"
+                  asChild
+                >
+                  <Link href="/auth/client" onClick={() => setIsOpen(false)}>
                     Client Login
-                  </Button>
-                </Link>
-                <Link href="/auth/talent" onClick={() => setIsOpen(false)}>
-                  <Button className="w-full h-14 bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 font-bold uppercase tracking-widest text-xs">
+                  </Link>
+                </Button>
+                <Button 
+                  className="w-full h-14 bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 font-bold uppercase tracking-widest text-xs"
+                  asChild
+                >
+                  <Link href="/auth/talent" onClick={() => setIsOpen(false)}>
                     Talent Login
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
             </div>
           </motion.div>
