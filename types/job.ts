@@ -7,7 +7,7 @@ export interface Job {
     status: JobStatus;
     client_id: number;
     admin_id: number;
-    job_type: 'NON_VISIT' | 'VISIT' | 'HYBRID';
+    job_type: 'NON_VISIT' | 'VISIT';
     social_media: string[];
     total_amount: number;
     dp_amount: number;

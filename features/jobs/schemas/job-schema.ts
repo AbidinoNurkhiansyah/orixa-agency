@@ -1,7 +1,7 @@
 import * as z from 'zod';
 
 export const jobSchema = z.object({
-    job_type: z.enum(['NON_VISIT', 'VISIT', 'HYBRID']),
+    job_type: z.enum(['NON_VISIT', 'VISIT']),
     title: z.string().min(5, 'Judul minimal 5 karakter'),
     social_media: z.array(z.string()).min(1, 'Pilih minimal satu platform sosmed'),
     total_amount: z.number().optional(),
@@ -42,7 +42,7 @@ export const jobSchema = z.object({
     visit_time: z.array(z.string()).optional(),
     talent_domicile: z.array(z.string()).optional(),
 }).superRefine((data, ctx) => {
-    if (data.job_type === 'VISIT' || data.job_type === 'HYBRID') {
+    if (data.job_type === 'VISIT') {
         if (!data.location || data.location.length === 0) {
             ctx.addIssue({
                 code: z.ZodIssueCode.custom,
@@ -68,7 +68,7 @@ export const jobSchema = z.object({
 });
 
 export interface JobFormValues {
-    job_type: 'NON_VISIT' | 'VISIT' | 'HYBRID';
+    job_type: 'NON_VISIT' | 'VISIT';
     title: string;
     social_media: string[];
     total_amount?: number;
