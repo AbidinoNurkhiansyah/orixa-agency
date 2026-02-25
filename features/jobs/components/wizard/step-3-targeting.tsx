@@ -1,6 +1,5 @@
 'use client';
 
-import React, { useState } from 'react';
 import { useFormContext } from "react-hook-form";
 import {
   FormControl,
@@ -12,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Users, MapPin, Clock, UserCircle2, Users2, Star } from "lucide-react";
+import { Users, UserCircle2, Users2, Star } from "lucide-react";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +28,6 @@ const INFLUENCER_CATEGORIES = [
 
 export function StepTargeting() {
   const form = useFormContext<JobFormValues>();
-  const jobType = form.watch('job_type');
 
   const { data: niches, isLoading: isLoadingNiches } = useQuery({
     queryKey: ['niches'],
@@ -44,29 +42,6 @@ export function StepTargeting() {
     } else {
       form.setValue('niche', [...currentNiches, nicheValue].join(', '));
     }
-  };
-
-  const [tempLoc, setTempLoc] = useState('');
-  const [tempTime, setTempTime] = useState('');
-
-  const handleAddVisit = () => {
-    if (!tempLoc || !tempTime) return;
-    const currentLocs = form.getValues('location') || [];
-    const currentTimes = form.getValues('visit_time') || [];
-    
-    form.setValue('location', [...currentLocs, tempLoc]);
-    form.setValue('visit_time', [...currentTimes, tempTime.replace('T', ' ')]);
-    
-    setTempLoc('');
-    setTempTime('');
-  };
-
-  const handleRemoveVisit = (index: number) => {
-    const currentLocs = form.getValues('location') || [];
-    const currentTimes = form.getValues('visit_time') || [];
-    
-    form.setValue('location', currentLocs.filter((_, i) => i !== index));
-    form.setValue('visit_time', currentTimes.filter((_, i) => i !== index));
   };
 
   return (
@@ -295,128 +270,6 @@ export function StepTargeting() {
           />
         </div>
       </div>
-
-       {/* Visit Info (Conditional) */}
-       {/* Visit Info (Conditional) */}
-       {(jobType === 'VISIT' || jobType === 'HYBRID') && (
-        <div className="p-6 md:p-8 rounded-2xl bg-blue-50/50 dark:bg-blue-500/10 border-2 border-blue-100 dark:border-blue-500/10 space-y-6 animate-in zoom-in-95">
-           <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-100 dark:bg-blue-500/20 rounded-lg text-blue-600 dark:text-blue-400">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <h4 className="text-sm font-black uppercase tracking-widest text-blue-900 dark:text-blue-200">Informasi Visit</h4>
-           </div>
-           
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="location"
-                  render={() => {
-                    const locations = form.watch('location') || [];
-                    const times = form.watch('visit_time') || [];
-
-                    return (
-                        <FormItem className="md:col-span-2">
-                            <FormLabel className="text-xs font-bold text-blue-700/70 dark:text-blue-300/70 italic">
-                                Jadwal & Lokasi Visit
-                            </FormLabel>
-                            <p className="text-[10px] text-blue-600/60 dark:text-blue-400/60 italic mb-2 leading-tight">
-                                Tambahkan lokasi beserta waktu visit secara bersamaan agar jelas keterkaitannya.
-                            </p>
-                            <FormControl>
-                                <div className="space-y-3 bg-white dark:bg-black/20 p-3 sm:p-4 rounded-xl border-2 border-blue-200 dark:border-blue-500/20">
-                                    {/* Mapped Pairs */}
-                                    {locations.map((loc, i) => (
-                                        <div key={i} className="flex justify-between items-center p-3 sm:p-4 bg-blue-50 dark:bg-blue-500/10 border border-blue-100 dark:border-blue-500/20 rounded-xl animate-in fade-in zoom-in-95 duration-200">
-                                            <div className="space-y-1">
-                                                <div className="flex items-center gap-2 text-sm font-bold text-blue-900 dark:text-blue-100 leading-tight">
-                                                    <MapPin className="w-4 h-4 text-blue-500 shrink-0" /> <span className="line-clamp-2">{loc}</span>
-                                                </div>
-                                                <div className="flex items-center gap-2 text-xs font-medium text-blue-600 dark:text-blue-400">
-                                                    <Clock className="w-4 h-4 text-blue-500 shrink-0" /> <span>{times[i] || 'Waktu tidak ditentukan'}</span>
-                                                </div>
-                                            </div>
-                                            <button type="button" onClick={() => handleRemoveVisit(i)} className="ml-3 p-2 text-xs font-bold text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-500/20 rounded-lg transition-colors shrink-0">
-                                                Hapus
-                                            </button>
-                                        </div>
-                                    ))}
-
-                                    {/* Pair Input Maker */}
-                                    <div className="flex flex-col sm:flex-row gap-2 mt-4 pt-4 border-t border-blue-100 dark:border-blue-500/20">
-                                        <Input 
-                                            placeholder="Ketik detail lokasi (cth: Orixa Studio...)" 
-                                            value={tempLoc}
-                                            onChange={(e) => setTempLoc(e.target.value)}
-                                            className="flex-1 bg-white dark:bg-black/40 h-11 border-blue-200 focus-visible:ring-blue-500"
-                                        />
-                                        <Input 
-                                            type="datetime-local" 
-                                            value={tempTime}
-                                            onChange={(e) => setTempTime(e.target.value)}
-                                            className="sm:w-[200px] bg-white dark:bg-black/40 text-slate-700 dark:text-slate-200 h-11 border-blue-200 focus-visible:ring-blue-500"
-                                        />
-                                        <Button 
-                                            type="button" 
-                                            onClick={handleAddVisit}
-                                            disabled={!tempLoc || !tempTime}
-                                            className="bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto h-11"
-                                        >
-                                            Tambah
-                                        </Button>
-                                    </div>
-                                </div>
-                            </FormControl>
-                            <FormMessage className="text-xs font-bold text-rose-500" />
-                        </FormItem>
-                    )
-                  }}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="talent_domicile"
-                  render={({ field }) => {
-                    const doms = field.value || [];
-                    return (
-                    <FormItem>
-                    <FormLabel className="text-xs font-bold text-blue-700/70 dark:text-blue-300/70 italic">Domisili Talent (Ketik & pisahkan dengan koma)</FormLabel>
-                    <FormControl>
-                        <div className="min-h-12 p-2 bg-white dark:bg-black/20 border-2 border-blue-200 dark:border-blue-500/20 rounded-xl flex flex-wrap gap-2 items-center transition-all focus-within:border-blue-500">
-                            {doms.map((dom, i) => (
-                              <Badge key={i} className="bg-blue-500 hover:bg-blue-600 text-white border-transparent px-2 py-1 rounded-lg flex items-center gap-1 animate-in zoom-in-50">
-                                {dom}
-                                <button type="button" onClick={() => field.onChange(doms.filter((_, idx) => idx !== i))} className="hover:text-amber-200">
-                                  <Clock className="w-3 h-3 rotate-45" /> {/* Use rotate for 'X' look or just simple X */}
-                                </button>
-                              </Badge>
-                            ))}
-                            <input 
-                              type="text" 
-                              placeholder={doms.length === 0 ? "cth: Jakarta, Bandung..." : ""}
-                              className="flex-1 min-w-[120px] bg-transparent border-none outline-none text-sm font-medium px-2"
-                              onKeyDown={(e) => {
-                                if (e.key === ',' || e.key === 'Enter') {
-                                  e.preventDefault();
-                                  const val = e.currentTarget.value.trim().replace(/,$/, '');
-                                  if (val && !doms.includes(val)) {
-                                    field.onChange([...doms, val]);
-                                    e.currentTarget.value = '';
-                                  }
-                                } else if (e.key === 'Backspace' && !e.currentTarget.value && doms.length > 0) {
-                                  field.onChange(doms.slice(0, -1));
-                                }
-                              }}
-                            />
-                        </div>
-                    </FormControl>
-                    <FormMessage className="text-xs font-bold text-rose-500" />
-                    </FormItem>
-                  )}}
-                />
-           </div>
-        </div>
-       )}
     </div>
   );
 }
