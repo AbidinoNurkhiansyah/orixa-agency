@@ -9,8 +9,9 @@ export default auth((req) => {
     const isOnLoginPage = req.nextUrl.pathname.startsWith("/auth/client") ||
         req.nextUrl.pathname.startsWith("/auth/talent") ||
         req.nextUrl.pathname.startsWith("/auth/admin")
+    const isOnLandingPage = req.nextUrl.pathname === "/"
 
-    if (isOnLoginPage && isLoggedIn) {
+    if ((isOnLoginPage || isOnLandingPage) && isLoggedIn) {
         const role = (req.auth?.user as any)?.role?.toLowerCase()
         return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
     }
