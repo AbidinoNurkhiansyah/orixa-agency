@@ -2,22 +2,34 @@ import { apiClient } from './api-client';
 import { JobTimeline } from '@/types';
 
 export const timelineService = {
-    getByJobId: (jobId: number) => apiClient<JobTimeline[]>(`/jobs/${jobId}/timeline`),
+    // Get timelines for a job (admin)
+    getByJobId: (jobId: number) =>
+        apiClient<JobTimeline[]>(`/admin/jobs/${jobId}/timelines`),
 
-    createTask: (jobId: number, data: Partial<JobTimeline>) =>
-        apiClient<JobTimeline>(`/jobs/${jobId}/timeline`, {
+    // Create a new timeline task (admin)
+    create: (jobId: number, data: Partial<JobTimeline>) =>
+        apiClient<JobTimeline>(`/admin/jobs/${jobId}/timelines`, {
             method: 'POST',
             body: JSON.stringify(data),
         }),
 
-    updateTask: (taskId: number, data: { status?: string; title?: string; description?: string; due_date?: string }) =>
-        apiClient<JobTimeline>(`/timeline/${taskId}`, {
-            method: 'PATCH',
+    // Update timeline task (admin)
+    update: (id: number, data: Partial<JobTimeline>) =>
+        apiClient<JobTimeline>(`/admin/timelines/${id}`, {
+            method: 'PUT',
             body: JSON.stringify(data),
         }),
 
-    deleteTask: (taskId: number) =>
-        apiClient<{ success: boolean }>(`/timeline/${taskId}`, {
+    // Update timeline status (admin & talent)
+    updateStatus: (id: number, status: JobTimeline['status']) =>
+        apiClient<JobTimeline>(`/timelines/${id}/status`, {
+            method: 'PATCH',
+            body: JSON.stringify({ status }),
+        }),
+
+    // Delete timeline task (admin)
+    delete: (id: number) =>
+        apiClient<{ message: string }>(`/admin/timelines/${id}`, {
             method: 'DELETE',
         }),
 };
