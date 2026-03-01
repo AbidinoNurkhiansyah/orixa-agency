@@ -1,25 +1,35 @@
-'use client';
+"use client";
 
-import { Plus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { ClientStats } from '@/features/client/components/client-stats';
-import { ActiveJobsCard } from '@/features/client/components/active-jobs-card';
-import { PaymentTimelineCard } from '@/features/client/components/payment-timeline-card';
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { ClientStats } from "@/features/client/components/client-stats";
+import { JobStatusChart } from "@/features/client/components/job-status-chart";
+import { PaymentBreakdownChart } from "@/features/client/components/payment-breakdown-chart";
 
 export default function ClientDashboard() {
   return (
     <div className="space-y-5 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard Overview</h1>
-          <p className="text-slate-400 mt-1">Selamat datang kembali. Berikut adalah ringkasan kampanye Anda.</p>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Dashboard Overview
+          </h1>
+          <p className="text-slate-400 mt-1">
+            Selamat datang kembali. Berikut adalah ringkasan kampanye Anda.
+          </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="bg-white/5 border-white/10 hover:bg-white/10 h-11 px-6 rounded-xl font-bold text-xs">
+          <Button
+            variant="outline"
+            className="bg-white/5 border-white/10 hover:bg-white/10 h-11 px-6 rounded-xl font-bold text-xs"
+          >
             Export Report
           </Button>
-          <Button asChild className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl">
+          <Button
+            asChild
+            className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl"
+          >
             <Link href="/client/job-saya/create">
               <Plus className="w-4 h-4 mr-2" /> Add Project
             </Link>
@@ -30,8 +40,8 @@ export default function ClientDashboard() {
       <ClientStats />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <ActiveJobsCard />
-        <PaymentTimelineCard />
+        <JobStatusChart />
+        <PaymentBreakdownChart />
       </div>
     </div>
   );
