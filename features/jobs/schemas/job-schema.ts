@@ -22,7 +22,7 @@ export const jobSchema = z.object({
     age_min: z.number().min(0).optional(),
     age_max: z.number().min(0).optional(),
     niche: z.string().min(1, 'Niche wajib diisi'),
-    gender_target: z.enum(['MALE', 'FEMALE_HIJAB', 'FEMALE_NON_HIJAB', 'ALL']),
+    gender_target: z.enum(['MALE', 'FEMALE', 'FEMALE_HIJAB', 'FEMALE_NON_HIJAB', 'ALL']),
     min_followers: z.number().min(0, 'Followers minimal 0').optional(),
     influencer_categories: z.array(z.object({
         name: z.string(),
@@ -81,7 +81,7 @@ export interface JobFormValues {
     age_min?: number;
     age_max?: number;
     niche: string;
-    gender_target: 'MALE' | 'FEMALE_HIJAB' | 'FEMALE_NON_HIJAB' | 'ALL';
+    gender_target: 'MALE' | 'FEMALE' | 'FEMALE_HIJAB' | 'FEMALE_NON_HIJAB' | 'ALL';
     min_followers?: number;
     influencer_categories?: { name: string; count: number; fee: number }[];
     campaign_about: string;

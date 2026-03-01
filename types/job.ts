@@ -24,7 +24,7 @@ export interface Job {
     age_min?: number;
     age_max?: number;
     niche?: string;
-    gender_target?: 'MALE' | 'FEMALE_HIJAB' | 'FEMALE_NON_HIJAB' | 'ALL';
+    gender_target?: 'MALE' | 'FEMALE' | 'FEMALE_HIJAB' | 'FEMALE_NON_HIJAB' | 'ALL';
     min_followers?: number;
     influencer_categories?: { name: string; count: number; fee: number }[];
 
