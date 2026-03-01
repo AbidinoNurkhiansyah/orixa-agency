@@ -271,3 +271,34 @@ COMMIT 20: Update TSConfig
 --------------------------------------------------------------------------------
 git add tsconfig.json
 git commit -m "chore(config): update typescript configurations"
+
+--------------------------------------------------------------------------------
+COMMIT 21: Client Dashboard Data Visualization
+--------------------------------------------------------------------------------
+git add app/client/dashboard/page.tsx components/ui/chart.tsx features/client/components/job-status-chart.tsx features/client/components/payment-breakdown-chart.tsx
+git commit -m "feat(client-dashboard): add status bar chart and payment breakdown donut chart"
+
+--------------------------------------------------------------------------------
+COMMIT 22: Job Form & Schema Updates
+--------------------------------------------------------------------------------
+git add app/client/job-saya/[id]/edit/page.tsx features/jobs/components/wizard/step-3-targeting.tsx features/jobs/schemas/job-schema.ts types/job.ts
+git commit -m "feat(jobs): update edit job page, targeting wizard step, job schema rules, and types"
+
+--------------------------------------------------------------------------------
+COMMIT 23: Timeline Components & Services
+--------------------------------------------------------------------------------
+git add features/jobs/components/timeline/timeline-base.tsx services/timeline-service.ts
+git commit -m "feat(timeline): update timeline base component and timeline service methods"
+
+--------------------------------------------------------------------------------
+COMMIT 24: Status Configuration, Filters & Dependencies
+--------------------------------------------------------------------------------
+git add features/jobs/components/job-filters.tsx features/jobs/constants/status-config.tsx package-lock.json
+git commit -m "fix(jobs): sync status labels and add colored indicators in job filters"
+
+--------------------------------------------------------------------------------
+COMMIT 25: UI Layout & Job Components Polish
+--------------------------------------------------------------------------------
+git add app/client/job-saya/page.tsx components/layouts/dashboard-shell.tsx features/jobs/components/job-list-table.tsx features/jobs/components/job-detail/organisms/job-sidebar.tsx features/jobs/components/job-detail/organisms/job-timeline-section.tsx commit.txt
+git commit -m "style(ui): polish dashboard shell layout, job list table, and job detail organisms"
+git push -u origin dev

@@ -1,51 +1,102 @@
-import { JobTimeline } from '@/types';
-import { Timer } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { TimelineBase } from '../../timeline/timeline-base';
+"use client";
+
+import { JobTimeline } from "@/types";
+import { TimelineBase } from "../../timeline/timeline-base";
+import { timelineService } from "@/services/timeline-service";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 
 interface JobTimelineSectionProps {
   timeline: JobTimeline[];
-  role: 'ADMIN' | 'TALENT' | 'CLIENT';
+  role: "ADMIN" | "TALENT" | "CLIENT";
+  jobId?: number;
 }
 
-export function JobTimelineSection({ timeline, role }: JobTimelineSectionProps) {
-  const doneCount = timeline.filter(t => t.status === 'DONE').length;
+export function JobTimelineSection({
+  timeline,
+  role,
+  jobId,
+}: JobTimelineSectionProps) {
+  const doneCount = timeline.filter((t) => t.status === "DONE").length;
+  const revisionCount = timeline.filter((t) => t.status === "REVISION").length;
   const progress = Math.round((doneCount / (timeline.length || 1)) * 100);
+  const queryClient = useQueryClient();
+
+  const updateStatusMutation = useMutation({
+    mutationFn: ({
+      id,
+      status,
+    }: {
+      id: number;
+      status: JobTimeline["status"];
+    }) => timelineService.updateStatus(id, status),
+    onSuccess: () => {
+      toast.success("Status timeline berhasil diupdate!");
+      queryClient.invalidateQueries({ queryKey: ["client-job"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-job"] });
+    },
+    onError: () => {
+      toast.error("Gagal mengupdate status timeline.");
+    },
+  });
+
+  const handleUpdateStatus = (
+    taskId: number,
+    status: JobTimeline["status"],
+  ) => {
+    updateStatusMutation.mutate({ id: taskId, status });
+  };
 
   return (
-    <section className="border-t border-slate-100 dark:border-white/5 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-         <div className="space-y-2">
+    <div className="space-y-6">
+      {/* Progress summary */}
+      {timeline.length > 0 && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-white/5">
+          <div className="flex items-center gap-6">
+            {/* Progress bar */}
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-white flex items-center justify-center text-white dark:text-black shadow-xl">
-                <Timer className="w-6 h-6" />
+              <div className="w-32 h-2 bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-emerald-500 rounded-full transition-all duration-700"
+                  style={{ width: `${progress}%` }}
+                />
               </div>
-              <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white uppercase italic">Project Timeline</h2>
-            </div>
-            <p className="text-slate-500 font-medium max-w-xl">Lacak koordinasi dan jadwal eksekusi konten Anda secara detail.</p>
-         </div>
-         
-         <div className="bg-slate-100 dark:bg-white/5 p-2 rounded-2xl flex items-center gap-4">
-            <div className="px-4">
-              <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">Progress</span>
-              <span className="text-lg font-black text-slate-900 dark:text-white">
+              <span className="text-sm font-bold text-slate-700 dark:text-slate-300 tabular-nums">
                 {progress}%
               </span>
             </div>
-            <div className="h-10 w-px bg-slate-200 dark:bg-white/10" />
-            <Badge className="h-10 px-6 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-black font-black uppercase text-[11px] tracking-widest border-none">
-               {doneCount} / {timeline.length} Task Done
-            </Badge>
-         </div>
-      </div>
 
-      <div className="bg-white dark:bg-white/5 rounded-2xl border border-slate-200 dark:border-white/10 p-6 md:p-12 shadow-2xl shadow-slate-200/50 dark:shadow-none">
-         <TimelineBase 
-           items={timeline} 
-           role={role} 
-           onUpdateStatus={(id, status) => console.log('Update Status:', id, status)}
-         />
-      </div>
-    </section>
+            {/* Counters */}
+            <div className="flex items-center gap-3 text-xs font-medium text-slate-400">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                {doneCount} selesai
+              </span>
+              {revisionCount > 0 && (
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  {revisionCount} revisi
+                </span>
+              )}
+              <span className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600" />
+                {timeline.length - doneCount - revisionCount} pending
+              </span>
+            </div>
+          </div>
+
+          <span className="text-xs font-semibold text-slate-400">
+            {doneCount} dari {timeline.length} task
+          </span>
+        </div>
+      )}
+
+      {/* Timeline */}
+      <TimelineBase
+        items={timeline}
+        role={role}
+        onUpdateStatus={handleUpdateStatus}
+      />
+    </div>
   );
 }
