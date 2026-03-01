@@ -1,39 +1,77 @@
-'use client';
+"use client";
 
-import { Job, JobTimeline } from '@/types';
-import { JobHero } from './job-detail/organisms/job-hero';
-import { JobMetricsBar } from './job-detail/organisms/job-metrics-bar';
-import { JobMainContent } from './job-detail/organisms/job-main-content';
-import { JobSidebar } from './job-detail/organisms/job-sidebar';
-import { JobTimelineSection } from './job-detail/organisms/job-timeline-section';
+import { Job, JobTimeline } from "@/types";
+import { JobHero } from "./job-detail/organisms/job-hero";
+import { JobMetricsBar } from "./job-detail/organisms/job-metrics-bar";
+import { JobMainContent } from "./job-detail/organisms/job-main-content";
+import { JobSidebar } from "./job-detail/organisms/job-sidebar";
+import { JobTimelineSection } from "./job-detail/organisms/job-timeline-section";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ClipboardList, Timer, CheckCircle2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 interface JobDetailViewProps {
   job: Job;
   timeline: JobTimeline[];
-  role: 'ADMIN' | 'TALENT' | 'CLIENT';
+  role: "ADMIN" | "TALENT" | "CLIENT";
 }
 
 export function JobDetailView({ job, timeline, role }: JobDetailViewProps) {
+  const doneCount = timeline.filter((t) => t.status === "DONE").length;
+  const hasTimeline = timeline.length > 0;
+
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-1000 pb-20">
-      
+    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-1000 overflow-x-clip">
       {/* 1. Immersive Hero Header */}
       <JobHero job={job} />
 
       {/* 2. Key Metrics Bar */}
       <JobMetricsBar job={job} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* 3. Main Content (Left) */}
-        <JobMainContent job={job} />
+      {/* 3. Tabbed Content */}
+      <Tabs defaultValue="detail" className="w-full">
+        <TabsList className="w-full md:w-auto h-auto bg-slate-100 dark:bg-white/5 p-1.5 rounded-2xl gap-1 border border-slate-200 dark:border-white/10">
+          <TabsTrigger
+            value="detail"
+            className="rounded-xl px-6 py-3 font-bold text-sm data-[state=active]:bg-white dark:data-[state=active]:bg-white/10 data-[state=active]:shadow-sm transition-all cursor-pointer gap-2"
+          >
+            <ClipboardList className="w-4 h-4" />
+            Detail Project
+          </TabsTrigger>
+          <TabsTrigger
+            value="timeline"
+            className="rounded-xl px-6 py-3 font-bold text-sm data-[state=active]:bg-white dark:data-[state=active]:bg-white/10 data-[state=active]:shadow-sm transition-all cursor-pointer gap-2"
+          >
+            <Timer className="w-4 h-4" />
+            Timeline
+            {hasTimeline && (
+              <Badge
+                variant="secondary"
+                className="ml-1 h-5 min-w-5 px-1.5 rounded-full text-[10px] font-black bg-primary/10 text-primary border-none"
+              >
+                {doneCount}/{timeline.length}
+              </Badge>
+            )}
+          </TabsTrigger>
+        </TabsList>
 
-        {/* 4. Sidebar (Right) */}
-        <JobSidebar job={job} role={role} />
-      </div>
+        <TabsContent value="detail" className="mt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Main Content (Left) */}
+            <JobMainContent job={job} />
+            {/* Sidebar (Right) */}
+            <JobSidebar job={job} role={role} />
+          </div>
+        </TabsContent>
 
-      {/* 5. Timeline Section */}
-      <JobTimelineSection timeline={timeline} role={role} />
-      
+        <TabsContent value="timeline" className="mt-8">
+          <JobTimelineSection
+            timeline={timeline}
+            role={role}
+            jobId={job.job_id}
+          />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
