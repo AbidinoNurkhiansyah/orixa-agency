@@ -1,12 +1,11 @@
-import * as React from 'react';
-import { 
-  Clock, 
-  CheckCircle2, 
-  AlertCircle, 
-  FileText, 
+import {
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+  FileText,
   CreditCard,
-  Briefcase 
-} from 'lucide-react';
+  Briefcase,
+} from "lucide-react";
 
 export function StatusRocketIcon(props: any) {
   return (
@@ -31,13 +30,48 @@ export function StatusRocketIcon(props: any) {
   );
 }
 
-export const statusConfig: Record<string, { label: string; color: string; icon: any }> = {
-  DRAFT: { label: 'DRAFT', color: 'bg-slate-500/10 text-slate-500 border-slate-500/20', icon: Clock },
-  CONTRACT_SIGNED: { label: 'KONTRAK', color: 'bg-blue-500/10 text-blue-500 border-blue-500/20', icon: FileText },
-  DP_RECEIVED: { label: 'DP DITERIMA', color: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/20', icon: CreditCard },
-  ACTIVE: { label: 'AKTIF', color: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20', icon: Briefcase },
-  RUNNING: { label: 'SEDANG BERJALAN', color: 'bg-amber-500/10 text-amber-500 border-amber-500/20', icon: StatusRocketIcon },
-  PAID: { label: 'LUNAS', color: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20', icon: CheckCircle2 },
-  COMPLETED: { label: 'SELESAI', color: 'bg-primary/10 text-primary border-primary/20', icon: CheckCircle2 },
-  CANCELLED: { label: 'DIBATALKAN', color: 'bg-red-500/10 text-red-500 border-red-500/20', icon: AlertCircle },
+export const statusConfig: Record<
+  string,
+  { label: string; color: string; icon: any }
+> = {
+  DRAFT: {
+    label: "Draft",
+    color: "bg-slate-500/10 text-slate-500 border-slate-500/20",
+    icon: Clock,
+  },
+  CONTRACT_SIGNED: {
+    label: "Contract Signed",
+    color: "bg-blue-500/10 text-blue-500 border-blue-500/20",
+    icon: FileText,
+  },
+  DP_RECEIVED: {
+    label: "DP Received",
+    color: "bg-indigo-500/10 text-indigo-500 border-indigo-500/20",
+    icon: CreditCard,
+  },
+  ACTIVE: {
+    label: "Active",
+    color: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
+    icon: Briefcase,
+  },
+  RUNNING: {
+    label: "Running",
+    color: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+    icon: StatusRocketIcon,
+  },
+  PAID: {
+    label: "Full Payment",
+    color: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20",
+    icon: CheckCircle2,
+  },
+  COMPLETED: {
+    label: "Completed",
+    color: "bg-primary/10 text-primary border-primary/20",
+    icon: CheckCircle2,
+  },
+  CANCELLED: {
+    label: "Cancelled",
+    color: "bg-red-500/10 text-red-500 border-red-500/20",
+    icon: AlertCircle,
+  },
 };

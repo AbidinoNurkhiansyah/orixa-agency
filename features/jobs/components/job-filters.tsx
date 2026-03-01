@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import * as React from 'react';
-import { Search, Filter } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import * as React from "react";
+import { Search, Filter } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import Link from 'next/link';
-import { Plus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+} from "@/components/ui/select";
+import Link from "next/link";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface JobFiltersProps {
   statusFilter: string;
@@ -48,21 +48,40 @@ export const JobFilters = ({
             </span>
           </SelectTrigger>
           <SelectContent className="rounded-xl bg-white dark:bg-[#12121a] border-slate-100 dark:border-white/10 shadow-xl">
-            <SelectItem value="ALL" className="hover:text-white">All Projects</SelectItem>
-            <SelectItem value="DRAFT" className="hover:text-white">Draft</SelectItem>
-            <SelectItem value="CONTRACT_SIGNED" className="hover:text-white">Contract Signed</SelectItem>
-            <SelectItem value="DP_RECEIVED" className="hover:text-white">DP Received</SelectItem>
-            <SelectItem value="ACTIVE" className="hover:text-white">Active</SelectItem>
-            <SelectItem value="RUNNING" className="hover:text-white">Running</SelectItem>
-            <SelectItem value="PAID" className="hover:text-white">Full Payment</SelectItem>
-            <SelectItem value="COMPLETED" className="hover:text-white">Completed</SelectItem>
+            <SelectItem value="ALL" className="hover:text-white">
+              All Projects
+            </SelectItem>
+            <SelectItem value="DRAFT" className="hover:text-white">
+              Draft
+            </SelectItem>
+            <SelectItem value="CONTRACT_SIGNED" className="hover:text-white">
+              Contract Signed
+            </SelectItem>
+            <SelectItem value="DP_RECEIVED" className="hover:text-white">
+              DP Received
+            </SelectItem>
+            <SelectItem value="ACTIVE" className="hover:text-white">
+              Active
+            </SelectItem>
+            <SelectItem value="RUNNING" className="hover:text-white">
+              Running
+            </SelectItem>
+            <SelectItem value="PAID" className="hover:text-white">
+              Full Payment
+            </SelectItem>
+            <SelectItem value="COMPLETED" className="hover:text-white">
+              Completed
+            </SelectItem>
           </SelectContent>
         </Select>
       </div>
-      
-      <Button asChild className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl">
+
+      <Button
+        asChild
+        className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl"
+      >
         <Link href="/client/job-saya/create">
-            <Plus className="w-4 h-4 mr-2" /> Add Project
+          <Plus className="w-4 h-4 mr-2" /> Add Project
         </Link>
       </Button>
     </div>
