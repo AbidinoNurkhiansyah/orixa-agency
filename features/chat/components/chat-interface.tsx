@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 import { ChatMessage } from '@/services/chat-service';
 
 interface ChatInterfaceProps {
-  currentUserRole: 'ADMIN' | 'CLIENT';
+  currentUserRole: 'ADMIN' | 'AGENCY';
   currentUserId: number | undefined;
   otherPartyName: string;
   messages: ChatMessage[];

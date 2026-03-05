@@ -20,7 +20,7 @@ import { id as idLocale } from "date-fns/locale";
 
 interface TimelineBaseProps {
   items: JobTimeline[];
-  role: "ADMIN" | "TALENT" | "CLIENT";
+  role: "ADMIN" | "TALENT" | "AGENCY";
   onUpdateStatus?: (taskId: number, newStatus: JobTimeline["status"]) => void;
   onEdit?: (task: JobTimeline) => void;
 }
@@ -191,7 +191,7 @@ export function TimelineBase({
               })
             : "Tanpa deadline"}
         </div>
-        {role !== "CLIENT" && !done && (
+        {role !== "AGENCY" && !done && (
           <div className="flex items-center gap-2 pt-1">
             {role === "ADMIN" && (
               <Button

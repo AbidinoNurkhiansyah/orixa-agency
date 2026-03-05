@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 interface JobSidebarProps {
   job: Job;
-  role: "ADMIN" | "TALENT" | "CLIENT";
+  role: "ADMIN" | "TALENT" | "AGENCY";
 }
 
 export function JobSidebar({ job, role }: JobSidebarProps) {

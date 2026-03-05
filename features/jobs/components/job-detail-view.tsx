@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 interface JobDetailViewProps {
   job: Job;
   timeline: JobTimeline[];
-  role: "ADMIN" | "TALENT" | "CLIENT";
+  role: "ADMIN" | "TALENT" | "AGENCY";
 }
 
 export function JobDetailView({ job, timeline, role }: JobDetailViewProps) {

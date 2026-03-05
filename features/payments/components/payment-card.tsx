@@ -18,7 +18,7 @@ import { format } from 'date-fns';
 
 interface PaymentCardProps {
   payment: Payment;
-  role: 'ADMIN' | 'CLIENT' | 'TALENT';
+  role: 'ADMIN' | 'AGENCY' | 'TALENT';
   jobTitle?: string;
   onAction?: (payment: Payment) => void;
 }
@@ -71,7 +71,7 @@ export function PaymentCard({ payment, role, jobTitle, onAction }: PaymentCardPr
                   Rp {payment.amount.toLocaleString()}
                </div>
                <div className="flex items-center gap-2">
-                 {payment.status === 'PENDING' && role === 'CLIENT' && (
+                 {payment.status === 'PENDING' && role === 'AGENCY' && (
                    <Button onClick={() => onAction?.(payment)} className="bg-primary hover:bg-primary/90 text-white rounded-full h-9 px-6 text-xs font-bold shadow-lg shadow-primary/20">
                       Bayar Sekarang
                    </Button>

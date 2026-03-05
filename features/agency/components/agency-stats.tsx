@@ -3,9 +3,9 @@ import { Briefcase, Clock, CheckCircle, CreditCard, Loader2, TrendingUp, Trendin
 import { useQuery } from '@tanstack/react-query';
 import { jobService } from '@/services/job-service';
 
-export function ClientStats() {
+export function AgencyStats() {
   const { data, isLoading, error } = useQuery({
-    queryKey: ['client-stats'],
+    queryKey: ['agency-stats'],
     queryFn: () => jobService.getStats(),
   });
 
@@ -59,7 +59,7 @@ export function ClientStats() {
   }
 
   if (error) {
-    console.error('❌ [ClientStats] Error:', error);
+    console.error('❌ [AgencyStats] Error:', error);
     return (
       <Card className="p-6 bg-rose-500/10 border-rose-500/20 text-rose-400">
         <p className="font-semibold">Gagal memuat statistik kampanye.</p>
@@ -68,7 +68,7 @@ export function ClientStats() {
     );
   }
 
-  console.log('📦 [ClientStats] Data:', data);
+  console.log('📦 [AgencyStats] Data:', data);
 
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

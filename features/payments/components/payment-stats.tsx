@@ -14,13 +14,13 @@ interface PaymentStatsProps {
   totalPending: number;
   totalPaid: number;
   totalVolume: number;
-  role: 'ADMIN' | 'CLIENT' | 'TALENT';
+  role: 'ADMIN' | 'AGENCY' | 'TALENT';
 }
 
 export function PaymentStats({ totalPending, totalPaid, totalVolume, role }: PaymentStatsProps) {
   const stats = [
     {
-      title: role === 'ADMIN' ? 'Total Volume' : role === 'CLIENT' ? 'Total Investasi' : 'Total Pendapatan',
+      title: role === 'ADMIN' ? 'Total Volume' : role === 'AGENCY' ? 'Total Investasi' : 'Total Pendapatan',
       value: `Rp ${totalVolume.toLocaleString()}`,
       icon: Wallet,
       color: 'text-primary',

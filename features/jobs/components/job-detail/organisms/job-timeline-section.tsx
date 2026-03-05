@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 interface JobTimelineSectionProps {
   timeline: JobTimeline[];
-  role: "ADMIN" | "TALENT" | "CLIENT";
+  role: "ADMIN" | "TALENT" | "AGENCY";
   jobId?: number;
 }
 

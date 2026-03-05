@@ -46,4 +46,29 @@ export const adminService = {
             body: JSON.stringify({ status }),
         });
     },
+
+    // User/Agency management
+    getAgencies: async () => {
+        return apiClient<any[]>('/admin/agencies');
+    },
+    getAgencyById: async (id: number) => {
+        return apiClient<any>(`/admin/agencies/${id}`);
+    },
+    createAgency: async (data: any) => {
+        return apiClient<any>('/admin/agencies', {
+            method: 'POST',
+            body: JSON.stringify(data),
+        });
+    },
+    updateAgency: async (id: number, data: any) => {
+        return apiClient<any>(`/admin/agencies/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(data),
+        });
+    },
+    deleteAgency: async (id: number) => {
+        return apiClient<any>(`/admin/agencies/${id}`, {
+            method: 'DELETE',
+        });
+    },
 };
