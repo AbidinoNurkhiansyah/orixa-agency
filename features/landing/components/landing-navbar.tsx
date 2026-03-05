@@ -24,7 +24,7 @@ export function LandingNavbar() {
 
   const navLinks = [
     { title: "Home", href: "/#home" },
-    { title: "For Brands", href: "/#client" },
+    { title: "For Agencies", href: "/#agency" },
     { title: "For Talents", href: "/#talent" },
   ];
 
@@ -91,8 +91,8 @@ export function LandingNavbar() {
               className="rounded-full px-6 hover:bg-primary/10 hover:text-primary font-medium uppercase tracking-widest text-[10px] cursor-pointer"
               asChild
             >
-              <Link href="/auth/client">
-                Client Login
+              <Link href="/auth/agency">
+                Agency Login
               </Link>
             </Button>
             <Button 
@@ -136,8 +136,8 @@ export function LandingNavbar() {
                   className="w-full h-14 rounded-2xl border-primary/20 text-primary font-bold uppercase tracking-widest text-xs"
                   asChild
                 >
-                  <Link href="/auth/client" onClick={() => setIsOpen(false)}>
-                    Client Login
+                  <Link href="/auth/agency" onClick={() => setIsOpen(false)}>
+                    Agency Login
                   </Link>
                 </Button>
                 <Button 

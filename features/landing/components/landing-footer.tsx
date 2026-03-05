@@ -25,7 +25,7 @@ export function LandingFooter() {
       { name: "Media Kit", href: "#" },
     ],
     solutions: [
-      { name: "For Brands", href: "/#client" },
+      { name: "For Agencies", href: "/#agency" },
       { name: "For Talents", href: "/#talent" },
       { name: "Orixa Manager", href: "#" },
       { name: "Campaign Analytics", href: "#" },
@@ -72,7 +72,7 @@ export function LandingFooter() {
               </span>
             </Link>
             <p className="text-foreground/50 max-w-sm leading-relaxed font-medium text-sm">
-              Connecting world-class brands with top-tier digital creators. We
+              Connecting world-class agencies with top-tier digital creators. We
               simplify campaign management and scale your influence to new
               heights.
             </p>

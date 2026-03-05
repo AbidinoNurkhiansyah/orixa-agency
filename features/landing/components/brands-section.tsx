@@ -9,7 +9,7 @@ import { Badge, FeatureItem } from "./shared-components";
 export function BrandsSection() {
   return (
     <section id="how-it-works" className="relative min-h-screen flex items-center justify-center bg-[#FDFDFF] dark:bg-transparent overflow-hidden py-16">
-      <div id="client" className="scroll-mt-20" />
+      <div id="agency" className="scroll-mt-20" />
       
       {/* Decorative Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
@@ -27,10 +27,10 @@ export function BrandsSection() {
 
       <div className="max-w-[1920px] mx-auto px-6 md:px-[130px] w-full relative z-10">
         <div className="text-center mb-12 space-y-3">
-           <Badge label="For Brands" />
+           <Badge label="For Agencies" />
            <h2 className="text-2xl md:text-3xl font-black tracking-tighter text-foreground leading-[1.1]">
-            Skalakan Brand Anda <br /> 
-            Dengan <span className="text-primary italic underline decoration-primary/20 underline-offset-8">Talent Pilihan</span>
+            Kelola Campaign <br /> 
+            Dengan <span className="text-primary italic underline decoration-primary/20 underline-offset-8">Sistem Terintegrasi</span>
           </h2>
            <p className="text-foreground/70 max-w-2xl mx-auto font-medium text-sm md:text-base">Tumbuh lebih cepat dengan kolaborasi yang tepat dan data yang akurat.</p>
         </div>
@@ -115,9 +115,9 @@ export function BrandsSection() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <Button variant="outline" className="h-14 px-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 font-bold uppercase tracking-widest text-[10px] shadow-sm" asChild>
-                <Link href="/auth/client">
-                   Hubungi Kami Sekarang
+              <Button variant="outline" className="h-14 px-10 rounded-full border-primary/20 text-primary hover:bg-primary/10 font-bold uppercase tracking-widest text-[10px] shadow-sm cursor-pointer" asChild>
+                <Link href="/auth/agency">
+                   Masuk ke Partner Portal
                 </Link>
               </Button>
             </motion.div>

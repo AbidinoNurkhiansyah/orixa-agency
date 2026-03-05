@@ -50,7 +50,7 @@ export function TalentsSection() {
               className="space-y-8 md:space-y-10 order-2 lg:order-1"
             >
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-                  <FeatureCard icon={Zap} title="Instant Jobs" desc="Dapatkan tawaran langsung dari brand ternama secara eksklusif." />
+                  <FeatureCard icon={Zap} title="Instant Jobs" desc="Dapatkan tawaran langsung dari Agency Partner dan Brand ternama secara eksklusif." />
                   <FeatureCard icon={Shield} title="Legal Protection" desc="Kontrak digital yang melindungi hak-hak Anda sepenuhnya." />
                   <FeatureCard icon={Lock} title="Guaranteed Payout" desc="Sistem pembayaran aman yang divalidasi oleh platform kami." />
                   <FeatureCard icon={LayoutDashboard} title="Self Management" desc="Pantau performa dan kampanye Anda dalam satu dashboard." />
