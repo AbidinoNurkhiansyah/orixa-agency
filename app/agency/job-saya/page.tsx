@@ -11,7 +11,7 @@ export default function MyJobsPage() {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["client-jobs"],
+    queryKey: ["agency-jobs"],
     queryFn: () => jobService.getAll(),
   });
 

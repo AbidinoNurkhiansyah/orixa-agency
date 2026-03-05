@@ -48,7 +48,7 @@ const mockPayments: (Payment & { jobTitle: string })[] = [
   }
 ];
 
-export default function ClientPaymentPage() {
+export default function AgencyPaymentPage() {
   const [payments, setPayments] = useState(mockPayments);
 
   return (
@@ -67,7 +67,7 @@ export default function ClientPaymentPage() {
         totalPending={30000000} 
         totalPaid={40000000} 
         totalVolume={70000000} 
-        role="CLIENT" 
+        role="AGENCY" 
       />
 
       <section className="space-y-6">
@@ -91,7 +91,7 @@ export default function ClientPaymentPage() {
               <PaymentCard 
                 key={p.payment_id} 
                 payment={p} 
-                role="CLIENT"
+                role="AGENCY"
                 jobTitle={p.jobTitle}
                 onAction={(pay) => alert(`Redirecting to Payment Gateway for Rp ${pay.amount}`)}
               />

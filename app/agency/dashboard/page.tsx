@@ -3,11 +3,11 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ClientStats } from "@/features/client/components/client-stats";
-import { JobStatusChart } from "@/features/client/components/job-status-chart";
-import { PaymentBreakdownChart } from "@/features/client/components/payment-breakdown-chart";
+import { AgencyStats } from "@/features/agency/components/agency-stats";
+import { JobStatusChart } from "@/features/agency/components/job-status-chart";
+import { PaymentBreakdownChart } from "@/features/agency/components/payment-breakdown-chart";
 
-export default function ClientDashboard() {
+export default function AgencyDashboard() {
   return (
     <div className="space-y-5 animate-in fade-in duration-500">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -30,14 +30,14 @@ export default function ClientDashboard() {
             asChild
             className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl"
           >
-            <Link href="/client/job-saya/create">
+            <Link href="/agency/job-saya/create">
               <Plus className="w-4 h-4 mr-2" /> Add Project
             </Link>
           </Button>
         </div>
       </div>
 
-      <ClientStats />
+      <AgencyStats />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <JobStatusChart />

@@ -9,7 +9,7 @@ export default function CreateJobPage() {
     <div className="w-full py-8 space-y-8 transition-all duration-300">
       {/* Header */}
       <div className="flex items-center gap-4">
-        <Link href="/client/job-saya" className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
+        <Link href="/agency/job-saya" className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
              <ArrowLeft className="w-5 h-5 text-slate-500 dark:text-white" />
         </Link>
         <div>

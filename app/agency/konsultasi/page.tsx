@@ -40,7 +40,7 @@ const mockMessages: ChatMessage[] = [
   }
 ];
 
-export default function ClientChatPage() {
+export default function AgencyChatPage() {
   const [messages, setMessages] = useState(mockMessages);
 
   const handleSendMessage = (text: string) => {
@@ -91,7 +91,7 @@ export default function ClientChatPage() {
       {/* Chat Interface */}
       <div className="lg:col-span-8">
         <ChatInterface 
-          currentUserRole="CLIENT"
+          currentUserRole="AGENCY"
           currentUserId={1}
           otherPartyName="Orixa Admin Support"
           messages={messages}

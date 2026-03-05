@@ -38,7 +38,7 @@ export default function JobDetailPage() {
         <AlertCircle className="w-12 h-12 text-red-500 mb-4" />
         <h2 className="text-2xl font-black text-slate-900 dark:text-white">Oops! Project Tidak Ditemukan</h2>
         <p className="text-slate-500 mt-2 mb-6">Mungkin data telah dihapus atau URL tidak valid.</p>
-        <Button onClick={() => router.push('/client/job-saya')} variant="outline" className="rounded-xl font-bold cursor-pointer">
+        <Button onClick={() => router.push('/agency/job-saya')} variant="outline" className="rounded-xl font-bold cursor-pointer">
            Kembali ke Daftar Project
         </Button>
       </div>
@@ -66,7 +66,7 @@ export default function JobDetailPage() {
       <JobDetailView 
         job={job} 
         timeline={job.timelines || []} 
-        role="CLIENT" 
+        role="AGENCY" 
       />
     </div>
   );
