@@ -14,7 +14,7 @@ import { ReactNode } from "react";
 
 interface DashboardShellProps {
   children: ReactNode;
-  role: "admin" | "client" | "talent";
+  role: "admin" | "client" | "talent" | "agency" | "pic";
   items: SidebarItem[];
 }
 
@@ -25,8 +25,12 @@ export function DashboardShell({ children, role, items }: DashboardShellProps) {
 
   const handleLogout = async () => {
     try {
+      let callbackUrl = "/auth/client";
+      if (role === "admin") callbackUrl = "/auth/admin";
+      if (role === "agency" || role === "pic") callbackUrl = "/auth/agency";
+
       await signOut({
-        callbackUrl: role === "admin" ? "/auth/admin" : "/auth/client",
+        callbackUrl,
         redirect: true,
       });
       toast.success("Berhasil keluar sistem. Sampai jumpa!");

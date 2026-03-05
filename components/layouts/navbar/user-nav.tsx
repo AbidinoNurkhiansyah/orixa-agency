@@ -15,7 +15,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 
 interface UserNavProps {
-  role: 'admin' | 'client' | 'talent';
+  role: 'admin' | 'client' | 'talent' | 'agency' | 'pic';
   onLogout: () => void;
 }
 
@@ -57,7 +57,7 @@ export function UserNav({ role, onLogout }: UserNavProps) {
 
           <div className="px-6 pb-6 pt-6">
             <div className="text-center mb-5">
-              <DialogTitle className="text-xl md:text-2xl font-black tracking-tight text-slate-800 dark:text-white">Detail Profil {role === 'client' ? 'Client' : role}</DialogTitle>
+              <DialogTitle className="text-xl md:text-2xl font-black tracking-tight text-slate-800 dark:text-white">Detail Profil {role === 'client' || role === 'agency' ? 'Agency' : (role === 'pic' ? 'PIC' : role)}</DialogTitle>
               <DialogDescription className="text-slate-500 dark:text-slate-400 font-medium text-[11px] mt-0.5">
                 Informasi akun Anda di Orixa Digital Agency
               </DialogDescription>
@@ -95,7 +95,7 @@ export function UserNav({ role, onLogout }: UserNavProps) {
                 </div>
               </div>
 
-              {role === 'client' && (user as any)?.client_profile && (
+              { (role === 'client' || role === 'agency') && (user as any)?.client_profile && (
                 <>
                   <div className="flex items-center gap-3 p-3 rounded-[20px] bg-white dark:bg-[#1a1c23] border border-slate-100 dark:border-white/5 shadow-sm">
                     <div className="h-9 w-9 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center border border-slate-100 dark:border-white/10 flex-shrink-0">

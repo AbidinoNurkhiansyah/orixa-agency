@@ -9,7 +9,7 @@ import { SidebarNav } from './sidebar-nav';
 import { type SidebarItem } from './sidebar.types';
 
 interface SidebarProps {
-  role: 'client' | 'talent' | 'admin';
+  role: 'client' | 'talent' | 'admin' | 'agency' | 'pic';
   items: SidebarItem[];
 }
 

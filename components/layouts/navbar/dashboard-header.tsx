@@ -4,7 +4,7 @@ import { useUIStore } from '@/store';
 import { UserNav } from './user-nav';
 
 interface DashboardHeaderProps {
-  role: 'admin' | 'client' | 'talent';
+  role: 'admin' | 'client' | 'talent' | 'agency' | 'pic';
   onLogout: () => void;
 }
 
