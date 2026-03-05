@@ -1,7 +1,6 @@
 import { apiClient } from "./api-client";
 
-export interface RegisterClientData {
-    username: string;
+export interface RegisterAgencyData {
     email: string;
     password: string;
     company_name: string;
@@ -10,8 +9,8 @@ export interface RegisterClientData {
 }
 
 export const authService = {
-    registerClient: async (data: RegisterClientData) => {
-        return apiClient('/auth/register/client', {
+    registerAgency: async (data: RegisterAgencyData) => {
+        return apiClient('/auth/register/agency', {
             method: 'POST',
             body: JSON.stringify(data),
         });

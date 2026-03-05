@@ -29,7 +29,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-export function ClientLoginForm() {
+export function AgencyLoginForm() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -58,7 +58,7 @@ export function ClientLoginForm() {
       } else {
         toast.success('Welcome back to Orixa!');
         setIsLoading(false);
-        router.push('/client/dashboard');
+        router.push('/agency/dashboard');
       }
     } catch (error) {
       toast.error('An error occurred during login.');
@@ -135,7 +135,7 @@ export function ClientLoginForm() {
           <div className="space-y-4 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 text-[10px] font-black uppercase tracking-[0.2em]">
               <Briefcase className="w-3.5 h-3.5" />
-              Client Partner Portal
+              Agency Partner Portal
             </div>
             <div className="space-y-2">
               <h2 className="text-4xl font-black tracking-tighter text-slate-900 dark:text-white">Success Starts Here.</h2>
@@ -227,7 +227,7 @@ export function ClientLoginForm() {
           <div className="pt-6 text-center">
             <p className="text-sm text-slate-500 font-medium">
               Don't have an account?{' '}
-              <Link href="/register/client" className="text-primary font-black hover:underline underline-offset-4">
+              <Link href="/register/agency" className="text-primary font-black hover:underline underline-offset-4">
                 Register Now
               </Link>
             </p>

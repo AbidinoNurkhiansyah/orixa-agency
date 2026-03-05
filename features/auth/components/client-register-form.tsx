@@ -24,7 +24,6 @@ import { authService } from '@/services/auth-service';
 
 const registerSchema = z.object({
   companyName: z.string().min(2, { message: 'Nama perusahaan minimal 2 karakter' }),
-  fullName: z.string().min(2, { message: 'Nama lengkap minimal 2 karakter' }),
   email: z.string().email({ message: 'Email tidak valid, harus menyertakan "@"' }),
   password: z.string()
     .min(6, { message: 'Password minimal 6 karakter' })
@@ -44,7 +43,7 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-export function ClientRegisterForm() {
+export function AgencyRegisterForm() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -54,7 +53,6 @@ export function ClientRegisterForm() {
     resolver: zodResolver(registerSchema),
     defaultValues: {
       companyName: '',
-      fullName: '',
       email: '',
       password: '',
       confirmPassword: '',
@@ -67,8 +65,7 @@ export function ClientRegisterForm() {
     setIsLoading(true);
 
     try {
-      await authService.registerClient({
-        username: values.fullName,
+      await authService.registerAgency({
         email: values.email,
         password: values.password,
         company_name: values.companyName,
@@ -77,7 +74,7 @@ export function ClientRegisterForm() {
       });
       
       toast.success('Registration successful! Please login.');
-      router.push('/auth/client');
+      router.push('/auth/agency');
     } catch (error: any) {
       toast.error(error.message || 'An error occurred during registration.');
       setIsLoading(false);
@@ -98,7 +95,7 @@ export function ClientRegisterForm() {
             <div className="p-2 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 group-hover:border-primary/50 transition-colors">
               <Image src={logoImg} alt="Orixa" width={32} height={32} className="group-hover:scale-110 transition-transform duration-500" />
             </div>
-            <span className="text-2xl font-black tracking-tighter">Orixa Digital Agency<span className="text-primary italic">.</span></span>
+            <span className="text-2xl font-black tracking-tighter">Orixa Digital Agency</span>
           </Link>
         </div>
 
@@ -147,13 +144,13 @@ export function ClientRegisterForm() {
             <div className="p-3 bg-primary/10 rounded-2xl">
               <Image src={logoImg} alt="Orixa" width={40} height={40} />
             </div>
-            <span className="text-xl font-black tracking-tighter">Orixa Digital Agency<span className="text-primary">.</span></span>
+            <span className="text-xl font-black tracking-tighter">Orixa Digital Agency</span>
           </div>
 
           <div className="space-y-2 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 text-[10px] font-black uppercase tracking-[0.2em]">
               <Briefcase className="w-3.5 h-3.5" />
-              Client Partner Registration
+              Agency Partner Registration
             </div>
             <div className="space-y-1">
               <h2 className="text-3xl font-black tracking-tighter text-slate-900 dark:text-white">Join the Network.</h2>
@@ -164,42 +161,20 @@ export function ClientRegisterForm() {
           </div>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
               <FormField
                 control={form.control}
                 name="companyName"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider ml-1">Company Name</FormLabel>
+                    <FormLabel className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider ml-1">Agency Name</FormLabel>
                     <div className="relative group">
                       <div className="absolute left-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-primary">
                         <Building2 className="h-5 w-5 text-slate-400" />
                       </div>
                       <FormControl>
                         <Input 
-                          placeholder="Your Company Name" required autoComplete="off"
-                          {...field} 
-                          className="pl-12 h-11 bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/10 focus:border-primary/50 focus:ring-4 focus:ring-primary/5 rounded-2xl transition-all text-sm font-medium shadow-sm"
-                        />
-                      </FormControl>
-                    </div>
-                    <FormMessage className="text-[10px] font-bold ml-1" />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem className="space-y-1.5">
-                    <FormLabel className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider ml-1">Full Name</FormLabel>
-                    <div className="relative group">
-                      <div className="absolute left-4 top-1/2 -translate-y-1/2 transition-colors group-focus-within:text-primary">
-                        <User className="h-5 w-5 text-slate-400" />
-                      </div>
-                      <FormControl>
-                        <Input 
-                          placeholder="Your Professional Name" required autoComplete="off"
+                          placeholder="Agency Name" required autoComplete="off"
                           {...field} 
                           className="pl-12 h-11 bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/10 focus:border-primary/50 focus:ring-4 focus:ring-primary/5 rounded-2xl transition-all text-sm font-medium shadow-sm"
                         />
@@ -354,7 +329,7 @@ export function ClientRegisterForm() {
                 />
               </div>
               
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <Button 
                   type="submit" 
                   disabled={isLoading}
@@ -372,7 +347,7 @@ export function ClientRegisterForm() {
                 <div className="text-center">
                   <p className="text-sm text-slate-500 font-medium">
                     Already have an account?{' '}
-                    <Link href="/auth/client" className="text-primary font-black hover:underline underline-offset-4">
+                    <Link href="/auth/agency" className="text-primary font-black hover:underline underline-offset-4">
                       Login Now
                     </Link>
                   </p>
