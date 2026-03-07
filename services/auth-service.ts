@@ -1,11 +1,17 @@
 import { apiClient } from "./api-client";
 
 export interface RegisterAgencyData {
+    username: string;
     email: string;
     password: string;
+    password_confirmation: string;
     company_name: string;
-    phone: string;
+    brand_name?: string;
     address: string;
+    description?: string;
+    pic_name: string;
+    phone: string;
+    pic_role?: string;
 }
 
 export const authService = {
