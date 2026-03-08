@@ -2,10 +2,13 @@ import { apiClient } from './api-client';
 import { Job } from '@/types';
 
 export const jobService = {
-    getAll: () => apiClient<Job[]>('/client/jobs'),
-    getById: (id: number) => apiClient<Job>(`/client/jobs/${id}`),
+    getAll: async () => {
+        const response = await apiClient<Job[] | { data: Job[] }>('/agency/jobs');
+        return Array.isArray(response) ? response : response.data;
+    },
+    getById: (id: number) => apiClient<Job>(`/agency/jobs/${id}`),
     create: (data: Partial<Job>) =>
-        apiClient<Job>('/client/jobs', {
+        apiClient<Job>('/agency/jobs', {
             method: 'POST',
             body: JSON.stringify(data),
         }),
@@ -14,17 +17,15 @@ export const jobService = {
         draftJobs: { value: number; trend: number };
         completedJobs: { value: number; trend: number };
         pendingPayment: { value: number; trend: number };
-    }>('/client/jobs/stats'),
-    // Note: Use adminService for status updates
-    // updateStatus: (id: number, status: string) => ...
+    }>('/agency/jobs/stats'),
 
     update: (id: number, data: Partial<Job>) =>
-        apiClient<Job>(`/client/jobs/${id}`, {
+        apiClient<Job>(`/agency/jobs/${id}`, {
             method: 'PATCH',
             body: JSON.stringify(data),
         }),
     delete: (id: number) =>
-        apiClient<{ message: string }>(`/client/jobs/${id}`, {
+        apiClient<{ message: string }>(`/agency/jobs/${id}`, {
             method: 'DELETE',
         }),
 };

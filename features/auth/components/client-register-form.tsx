@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
@@ -20,7 +19,12 @@ import Image from "next/image";
 import logoImg from "@/assets/images/orixa-logo.png";
 import { toast } from "sonner";
 import { authService } from "@/services/auth-service";
-import { registerSchema, RegisterFormValues } from "./agency-register/schema";
+import {
+  registerSchema,
+  step1Schema,
+  step2Schema,
+  RegisterFormValues,
+} from "./agency-register/schema";
 import { BrandingPanel } from "./agency-register/branding-panel";
 import { StepIndicator } from "./agency-register/step-indicator";
 import { StepAccount } from "./agency-register/steps/step-account";
@@ -33,7 +37,6 @@ export function AgencyRegisterForm() {
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
     defaultValues: {
       username: "",
       email: "",
@@ -47,19 +50,40 @@ export function AgencyRegisterForm() {
       phone: "",
       picRole: "",
     },
-    mode: "onChange",
   });
 
   const nextStep = async () => {
-    const fields =
-      step === 1
-        ? ["username", "email", "password", "confirmPassword"]
-        : ["companyName", "address"];
+    const values = form.getValues();
+    const stepSchema = step === 1 ? step1Schema : step2Schema;
+    const result = stepSchema.safeParse(values);
 
-    if (await form.trigger(fields as any)) setStep((prev) => prev + 1);
+    if (result.success) {
+      // Clear all errors before moving to next step
+      form.clearErrors();
+      setStep((prev) => prev + 1);
+    } else {
+      // Set errors only for current step fields
+      const errors = result.error.issues;
+      errors.forEach((issue) => {
+        const fieldName = issue.path.join(".") as keyof RegisterFormValues;
+        form.setError(fieldName, { message: issue.message });
+      });
+    }
   };
 
-  async function onSubmit(values: RegisterFormValues) {
+  async function onSubmit() {
+    const values = form.getValues();
+
+    // Validate all fields with the full schema before submitting
+    const result = registerSchema.safeParse(values);
+    if (!result.success) {
+      result.error.issues.forEach((issue) => {
+        const fieldName = issue.path.join(".") as keyof RegisterFormValues;
+        form.setError(fieldName, { message: issue.message });
+      });
+      return;
+    }
+
     setIsLoading(true);
     try {
       await authService.registerAgency({
@@ -114,7 +138,13 @@ export function AgencyRegisterForm() {
           </div>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                onSubmit();
+              }}
+              className="space-y-4"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={step}

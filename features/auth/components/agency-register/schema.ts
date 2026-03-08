@@ -1,6 +1,7 @@
 import * as z from 'zod';
 
-export const registerSchema = z.object({
+// Base object schema (tanpa refine) - digunakan untuk per-step validation
+const baseSchema = z.object({
   // Step 1: Account
   username: z.string().min(3, { message: 'Username minimal 3 karakter' }).regex(/^[a-zA-Z0-9_-]+$/, { message: 'Username hanya boleh huruf, angka, dash, dan underscore' }),
   email: z.string().email({ message: 'Email tidak valid' }),
@@ -24,7 +25,21 @@ export const registerSchema = z.object({
     .max(15, { message: 'Nomor telepon maksimal 15 digit' })
     .regex(/^[0-9]+$/, { message: 'Nomor telepon hanya boleh berisi angka' }),
   picRole: z.string().optional(),
-}).refine((data) => data.password === data.confirmPassword, {
+});
+
+// Per-step schemas for step navigation validation
+export const step1Schema = baseSchema
+  .pick({ username: true, email: true, password: true, confirmPassword: true })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Password tidak cocok",
+    path: ["confirmPassword"],
+  });
+
+export const step2Schema = baseSchema
+  .pick({ companyName: true, brandName: true, address: true, description: true });
+
+// Full schema with refine - used by the form resolver
+export const registerSchema = baseSchema.refine((data) => data.password === data.confirmPassword, {
   message: "Password tidak cocok",
   path: ["confirmPassword"],
 });
