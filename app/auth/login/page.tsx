@@ -1,4 +1,4 @@
-import { LoginForm } from '@/features/auth/components/login-form';
+import { LoginForm } from '@/features/auth/login-form';
 import { Sparkles } from 'lucide-react';
 
 export default function LoginPage() {

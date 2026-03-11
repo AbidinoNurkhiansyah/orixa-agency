@@ -1,4 +1,4 @@
-import { TalentLoginForm } from '@/features/auth/components/talent-login-form';
+import { TalentLoginForm } from '@/features/auth/talent-login-form';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import Link from 'next/link';
 import Image from 'next/image';
