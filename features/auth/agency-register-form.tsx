@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
@@ -20,9 +21,8 @@ import logoImg from "@/assets/images/orixa-logo.png";
 import { toast } from "sonner";
 import { authService } from "@/services/auth-service";
 import {
+  baseSchema,
   registerSchema,
-  step1Schema,
-  step2Schema,
   RegisterFormValues,
 } from "./agency-register/schema";
 import { BrandingPanel } from "./agency-register/branding-panel";
@@ -37,6 +37,8 @@ export function AgencyRegisterForm() {
   const [isLoading, setIsLoading] = useState(false);
 
   const form = useForm<RegisterFormValues>({
+    resolver: zodResolver(baseSchema),
+    mode: "onSubmit",
     defaultValues: {
       username: "",
       email: "",
@@ -50,41 +52,38 @@ export function AgencyRegisterForm() {
       picName: "",
       phone: "",
       picRole: "",
+      termsAccepted: false,
     },
   });
 
-  // Clear errors whenever step changes — runs AFTER Controller fields mount
-  const prevStepRef = useRef(step);
+  // Clear errors manually when step transitions so we start clean
   useEffect(() => {
-    if (prevStepRef.current !== step) {
-      form.clearErrors();
-      prevStepRef.current = step;
-    }
+    form.clearErrors();
   }, [step, form]);
 
   const nextStep = async () => {
-    const values = form.getValues();
-    const stepSchema = step === 1 ? step1Schema : step2Schema;
-    const result = stepSchema.safeParse(values);
+    // Define which fields to validate per step
+    const stepFields: Record<number, (keyof RegisterFormValues)[]> = {
+      1: ["username", "email", "password", "confirmPassword"],
+      2: ["companyName", "brandName", "instagramLink", "address", "description"],
+    };
 
-    if (result.success) {
-      // Full reset of form state (errors, touched, dirty, isSubmitted)
-      // while keeping user-entered values intact
-      form.reset(values, {
-        keepValues: true,
-        keepDefaultValues: true,
-      });
+    const fields = stepFields[step];
+    if (!fields) return;
+
+    const isValid = await form.trigger(fields);
+
+    // Additional check: password match (not covered by baseSchema)
+    if (step === 1) {
+      const { password, confirmPassword } = form.getValues();
+      if (password !== confirmPassword) {
+        form.setError("confirmPassword", { message: "Password tidak cocok" });
+        return;
+      }
+    }
+
+    if (isValid) {
       setStep((prev) => prev + 1);
-    } else {
-      // Reset first, then set only current step's errors
-      form.reset(values, {
-        keepValues: true,
-        keepDefaultValues: true,
-      });
-      result.error.issues.forEach((issue) => {
-        const fieldName = issue.path.join(".") as keyof RegisterFormValues;
-        form.setError(fieldName, { message: issue.message });
-      });
     }
   };
 

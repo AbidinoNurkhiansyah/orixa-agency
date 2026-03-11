@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useRef } from "react";
 import {
   FormControl,
   FormField,
@@ -11,10 +11,28 @@ import {
 import { Input } from "@/components/ui/input";
 import { User, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { StepProps } from "./types";
+import { authService } from "@/services/auth-service";
 
 export function StepAccount({ form }: StepProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const debounceTimers = useRef<Record<string, NodeJS.Timeout>>({});
+
+  const handleChange = useCallback(
+    (fieldName: string, fieldOnChange: (...event: any[]) => void) =>
+      (e: React.ChangeEvent<HTMLInputElement>) => {
+        fieldOnChange(e);
+        if (debounceTimers.current[fieldName]) {
+          clearTimeout(debounceTimers.current[fieldName]);
+        }
+        form.clearErrors(fieldName as any);
+        debounceTimers.current[fieldName] = setTimeout(() => {
+          form.trigger(fieldName as any);
+        }, 800);
+      },
+    [form]
+  );
 
   return (
     <>
@@ -32,6 +50,7 @@ export function StepAccount({ form }: StepProps) {
                 <Input
                   placeholder="unique_username"
                   {...field}
+                  onChange={handleChange(field.name, field.onChange)}
                   className="pl-10 h-10 rounded-xl text-xs"
                 />
               </FormControl>
@@ -55,6 +74,28 @@ export function StepAccount({ form }: StepProps) {
                   placeholder="agency@example.com"
                   type="email"
                   {...field}
+                  onChange={(e) => {
+                    field.onChange(e);
+                    const val = e.target.value;
+                    if (debounceTimers.current.email_api) {
+                      clearTimeout(debounceTimers.current.email_api);
+                    }
+                    form.clearErrors("email");
+                    debounceTimers.current.email_api = setTimeout(async () => {
+                      const isValid = await form.trigger("email");
+                      if (isValid && val.length >= 6) {
+                        try {
+                          const res = await authService.checkEmailUnique(val);
+                          if (!res.isUnique) {
+                            form.setError("email", {
+                              type: "manual",
+                              message: "Email ini sudah terdaftar",
+                            });
+                          }
+                        } catch (err) {}
+                      }
+                    }, 800);
+                  }}
                   className="pl-10 h-10 rounded-xl text-xs"
                 />
               </FormControl>
@@ -78,6 +119,21 @@ export function StepAccount({ form }: StepProps) {
                   <Input
                     type={showPassword ? "text" : "password"}
                     {...field}
+                    onChange={(e) => {
+                      field.onChange(e);
+                      setTimeout(async () => {
+                        await form.trigger("password");
+                        if (form.getValues("confirmPassword")) {
+                          const isConfirmValid = await form.trigger("confirmPassword");
+                          if (isConfirmValid && e.target.value !== form.getValues("confirmPassword")) {
+                            form.setError("confirmPassword", {
+                              type: "manual",
+                              message: "Password tidak cocok",
+                            });
+                          }
+                        }
+                      }, 0);
+                    }}
                     className="px-10 h-10 rounded-xl text-xs"
                   />
                 </FormControl>
@@ -111,6 +167,18 @@ export function StepAccount({ form }: StepProps) {
                   <Input
                     type={showConfirmPassword ? "text" : "password"}
                     {...field}
+                    onChange={(e) => {
+                      field.onChange(e);
+                      setTimeout(async () => {
+                        const isValid = await form.trigger("confirmPassword");
+                        if (isValid && e.target.value !== form.getValues("password")) {
+                          form.setError("confirmPassword", {
+                            type: "manual",
+                            message: "Password tidak cocok",
+                          });
+                        }
+                      }, 0);
+                    }}
                     className="px-10 h-10 rounded-xl text-xs"
                   />
                 </FormControl>
