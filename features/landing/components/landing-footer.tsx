@@ -25,6 +25,7 @@ export function LandingFooter() {
       { name: "Media Kit", href: "#" },
     ],
     solutions: [
+      { name: "For Brands", href: "/#brand" },
       { name: "For Agencies", href: "/#agency" },
       { name: "For Talents", href: "/#talent" },
       { name: "Orixa Manager", href: "#" },

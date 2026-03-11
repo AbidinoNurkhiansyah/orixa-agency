@@ -80,7 +80,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-3xl md:text-6xl font-black tracking-tight mb-8 leading-[1] max-w-4xl mx-auto text-foreground"
         >
-          Kembangkan <span className="text-primary italic">Agency Anda</span>
+          Kembangkan <span className="text-primary italic">Agency & Brand</span>
           <br />
           Lewat Influencer{" "}
           <span className="text-primary bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-secondary-foreground text-transparent md:text-transparent">
@@ -94,7 +94,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-base md:text-xl text-foreground/70 max-w-2xl mx-auto mb-10 leading-relaxed font-semibold px-4"
         >
-          Satu platform untuk mengelola ribuan konten dan kolaborasi. Dirancang khusus untuk Agency yang ingin efisiensi tanpa batas.
+          Satu platform untuk mengelola ribuan konten dan kolaborasi. Dirancang khusus untuk Brand & Agency yang menginginkan efisiensi tanpa batas.
         </motion.p>
 
         <motion.div
@@ -108,9 +108,9 @@ export function HeroSection() {
             className="bg-primary hover:bg-primary/90 text-white h-16 px-10 rounded-2xl text-lg font-black shadow-2xl shadow-primary/40 group relative overflow-hidden cursor-pointer"
             asChild
           >
-            <Link href="/register/agency">
+            <Link href="/auth/client/register">
               <span className="relative z-10 flex items-center gap-3">
-                Daftar Agency Sekarang{" "}
+                Daftar Sekarang{" "}
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />

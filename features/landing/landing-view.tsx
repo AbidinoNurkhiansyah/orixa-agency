@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { LandingNavbar } from './components/landing-navbar';
 import { HeroSection } from './components/hero-section';
+import { ClientsSection } from './components/clients-section';
 import { BrandsSection } from './components/brands-section';
 import { TalentsSection } from './components/talents-section';
 import { LandingFooter } from './components/landing-footer';
@@ -24,6 +25,7 @@ export function LandingView() {
       
       <main>
         <HeroSection />
+        <ClientsSection />
         <BrandsSection />
         <TalentsSection />
         {/* <FooterCTA /> */}
