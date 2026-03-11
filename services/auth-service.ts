@@ -28,4 +28,16 @@ export const authService = {
             body: JSON.stringify(data),
         });
     },
+    checkPhoneUnique: async (phone: string): Promise<{ isUnique: boolean }> => {
+        return apiClient('/auth/check-phone', {
+            method: 'POST',
+            body: JSON.stringify({ phone }),
+        });
+    },
+    checkEmailUnique: async (email: string): Promise<{ isUnique: boolean }> => {
+        return apiClient('/auth/check-email', {
+            method: 'POST',
+            body: JSON.stringify({ email }),
+        });
+    },
 };
