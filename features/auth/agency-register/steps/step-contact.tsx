@@ -72,6 +72,7 @@ export function StepContact({ form }: StepProps) {
                 <Input
                   placeholder="Manager, Director, etc."
                   {...field}
+                  value={field.value || ""}
                   className="pl-10 h-10 rounded-xl text-xs"
                 />
               </FormControl>

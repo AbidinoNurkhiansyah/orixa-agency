@@ -1,304 +1,78 @@
---------------------------------------------------------------------------------
-COMMIT 1: Dashboard Analytics & Charts
---------------------------------------------------------------------------------
-feat(dashboard): Implement monthly statistics charts and update stats components
 
-- Added `JobsLineChart` and `UsersBarChart` using Recharts for monthly data visualization.
-- Created `CustomChartTooltip` for theme-aware tooltips (light/dark mode).
-- Updated `DashboardStats` component structure and loading states.
-- Replaced mock data service calls with real API endpoints in `admin-service.ts`:
-  - `/dashboard/stats`
-  - `/dashboard/jobs-monthly`
-  - `/dashboard/users-monthly`
-- Updated dashboard layout to include new chart components.
-
-Files:
-- app/admin/dashboard/page.tsx
-- features/admin/components/dashboard-stats.tsx
-- features/admin/components/jobs-line-chart.tsx (new)
-- features/admin/components/users-bar-chart.tsx (new)
-- features/admin/components/custom-chart-tooltip.tsx (new)
-- services/admin-service.ts
-- package.json
-
---------------------------------------------------------------------------------
-COMMIT 2: Admin Job Management Integration
---------------------------------------------------------------------------------
-feat(jobs): Add "All Jobs" admin page and switch to real API
-
-- Created `/admin/semua-job` page to list all jobs from the database.
-- Integrated `adminService.getAllJobs` consuming `/admin/jobs` endpoint.
-- Fixed Sidebar navigation link for "All Jobs".
-- Refactored `JobListTable` to be reusable for Admin view (accepts title & basePath).
-
-Files:
-- app/admin/layout.tsx
-- app/admin/semua-job/page.tsx (new)
-- services/admin-service.ts
-- features/jobs/components/job-list-table.tsx
-
---------------------------------------------------------------------------------
-COMMIT 3: Table UX Improvements
---------------------------------------------------------------------------------
-fix(table): Enhance table pagination and indexing logic
-
-- Added "Rows per page" selector (10, 20, 30, 40, 50) using `Select` component.
-- Fixed row indexing issues: numbers are now continuous across pages and remain consistent during sorting/filtering.
-- Styled pagination controls to match platform theme properly.
-
-Files:
-- features/jobs/components/job-list-table.tsx
-- features/jobs/components/job-columns.tsx
-
---------------------------------------------------------------------------------
-COMMIT 4: Create Job Wizard Implementation
---------------------------------------------------------------------------------
-feat(jobs): Implement multi-step job creation wizard
-
-- Created new job creation wizard with 4 steps (Basic Info, Timeline, Targeting, Details).
-- Implemented wizard step components for better UX.
-- Added new route `/client/job-saya/create` for job creation.
-- Integrated with backend API for niche options and job creation.
-- Removed old create/edit job dialog and form components.
-
-Files Added:
-- app/client/job-saya/create/page.tsx
-- features/jobs/components/create-job-wizard.tsx
-- features/jobs/components/wizard/step-1-basic.tsx
-- features/jobs/components/wizard/step-2-timeline.tsx
-- features/jobs/components/wizard/step-3-targeting.tsx
-- features/jobs/components/wizard/step-4-details.tsx
-- services/niche-service.ts
-
-Files Deleted:
-- features/jobs/components/create-job-dialog.tsx
-- features/jobs/components/create-job-form.tsx
-- features/jobs/components/edit-job-form.tsx
-- features/jobs/components/job-form-fields.tsx
-- features/jobs/components/job-monitoring-card.tsx
-
-Files Modified:
-- app/client/job-saya/page.tsx
-- features/jobs/components/action-cell.tsx
-
---------------------------------------------------------------------------------
-COMMIT 5: Job Detail View Refactoring with Atomic Design
---------------------------------------------------------------------------------
-refactor(jobs): Refactor job detail view using Atomic Design pattern
-
-- Restructured job detail view into atomic components for better maintainability.
-- Created reusable molecules and organisms:
-  - Molecules: `MetricCard`, `SectionWrapper`, `SidebarStat`
-  - Organisms: `JobHero`, `JobMainContent`, `JobMetricsBar`, `JobSidebar`, `JobTimelineSection`
-- Improved component organization and separation of concerns.
-- Enhanced UI consistency across job detail pages.
-
-Files Added:
-- features/jobs/components/job-detail/molecules/metric-card.tsx
-- features/jobs/components/job-detail/molecules/section-wrapper.tsx
-- features/jobs/components/job-detail/molecules/sidebar-stat.tsx
-- features/jobs/components/job-detail/organisms/job-hero.tsx
-- features/jobs/components/job-detail/organisms/job-main-content.tsx
-- features/jobs/components/job-detail/organisms/job-metrics-bar.tsx
-- features/jobs/components/job-detail/organisms/job-sidebar.tsx
-- features/jobs/components/job-detail/organisms/job-timeline-section.tsx
-
-Files Modified:
-- features/jobs/components/job-detail-view.tsx
-- app/client/job-saya/[id]/page.tsx
-
---------------------------------------------------------------------------------
-COMMIT 6: Job Edit Page Implementation
---------------------------------------------------------------------------------
-feat(jobs): Add job edit page with wizard interface
-
-- Created edit page for existing jobs using the wizard component.
-- Implemented data fetching and pre-population of form fields.
-- Added proper routing and navigation for job editing.
-- Integrated with backend API for job updates.
-
-Files Added:
-- app/client/job-saya/[id]/edit/page.tsx
-
-Files Modified:
-- features/jobs/components/create-job-wizard.tsx (support edit mode)
-- features/jobs/components/action-cell.tsx (add edit navigation)
-
---------------------------------------------------------------------------------
-COMMIT 7: Admin Chat Management Feature
---------------------------------------------------------------------------------
-feat(admin): Add chat management interface for admins
-
-- Created admin chat list page to view all conversations.
-- Implemented chat detail page for admins to monitor conversations.
-- Added routing for admin chat features.
-- Integrated with chat service API.
-
-Files Added:
-- app/admin/chats/[id]/page.tsx
-- app/admin/semua-job/[id]/chat/page.tsx
-
-Files Modified:
-- app/admin/dashboard/page.tsx
-- app/admin/semua-job/page.tsx
-
---------------------------------------------------------------------------------
-COMMIT 8: Chat Interface Improvements
---------------------------------------------------------------------------------
-feat(chat): Enhance chat interface and real-time messaging
-
-- Improved chat UI/UX with better message display.
-- Added real-time message updates and notifications.
-- Enhanced chat service with better error handling.
-- Improved message formatting and timestamp display.
-
-Files Modified:
-- features/chat/components/chat-interface.tsx
-- services/chat-service.ts
-
---------------------------------------------------------------------------------
-COMMIT 9: Client Dashboard Updates
---------------------------------------------------------------------------------
-feat(dashboard): Update client dashboard with job statistics
-
-- Enhanced client dashboard with job overview and statistics.
-- Added quick access to job management features.
-- Improved dashboard layout and responsiveness.
-
-Files Modified:
-- app/client/dashboard/page.tsx
-
---------------------------------------------------------------------------------
-COMMIT 10: Authentication & Job Schema Updates
---------------------------------------------------------------------------------
-fix(auth): Update login form and job validation schema
-
-- Updated client login form with improved validation.
-- Enhanced job schema with additional validation rules.
-- Fixed job type definitions and interfaces.
-- Improved job filters component functionality.
-
-Files Modified:
-- features/auth/components/client-login-form.tsx
-- features/jobs/schemas/job-schema.ts
-- types/job.ts
-- features/jobs/components/job-filters.tsx
-- features/jobs/components/job-columns.tsx
-- features/jobs/components/job-confirm-dialog.tsx
-
---------------------------------------------------------------------------------
-COMMIT 11: Admin Service Enhancements
---------------------------------------------------------------------------------
-feat(admin): Enhance admin service with additional endpoints
-
-- Added new admin API endpoints for better data management.
-- Improved error handling in admin service.
-- Enhanced data fetching and caching strategies.
-
-Files Modified:
-- services/admin-service.ts
-
---------------------------------------------------------------------------------
-COMMIT 12: Deployment Fixes & Chat Updates
---------------------------------------------------------------------------------
-fix(deploy): Resolve Vercel build errors and update chat types
-
-- Fixed ESLint configuration import path for Vercel deployment compatibility (core-web-vitals and titanium).
-- Updated ChatMessage interface to support receiver_id and is_read fields.
-- Fixed type errors and JSX structure in AdminMonitoringChatPage.
-- Added missing updated_at field to mock chat data.
-- Fixed Job properties in Admin Job Detail page mock data.
-- Fixed Job properties in Talent Job Detail page mock data.
-- Fixed ChatMessage updated_at and currentUserId in Client Chat page.
-- Rewrote eslint.config.mjs to use FlatCompat (standard Next.js 15) to resolve config resolution issues.
-- Fixed Job properties in Admin Job Detail page mock data.
-- Fixed Job properties in Talent Job Detail page mock data.
-- Fixed ChatMessage updated_at and currentUserId in Client Chat page.
-- Forced deployment update to ensure all changes are picked up.
-
-Files Modified:
-- eslint.config.mjs
-- app/admin/monitoring-whatsapp/page.tsx
-- app/admin/semua-job/[id]/page.tsx
-- app/client/konsultasi/page.tsx
-- app/talent/job-saya/[id]/page.tsx
-- services/chat-service.ts
-
---------------------------------------------------------------------------------
-COMMIT 13: Update Wizard Step 2 Timeline
---------------------------------------------------------------------------------
-git add features/jobs/components/wizard/step-2-timeline.tsx
-git commit -m "refactor(jobs): update timeline wizard step"
-
---------------------------------------------------------------------------------
-COMMIT 14: Update Wizard Step 3 Targeting
---------------------------------------------------------------------------------
-git add features/jobs/components/wizard/step-3-targeting.tsx
-git commit -m "refactor(jobs): update targeting wizard step"
-
---------------------------------------------------------------------------------
-COMMIT 15: Update Auth Library
---------------------------------------------------------------------------------
-git add lib/auth.ts
-git commit -m "refactor(auth): update auth library module"
-
---------------------------------------------------------------------------------
-COMMIT 16: Update Admin Service
---------------------------------------------------------------------------------
-git add services/admin-service.ts
-git commit -m "refactor(services): update admin service endpoints"
-
---------------------------------------------------------------------------------
-COMMIT 17: Update API Client
---------------------------------------------------------------------------------
-git add services/api-client.ts
-git commit -m "refactor(services): update base API client configuration"
-
---------------------------------------------------------------------------------
-COMMIT 18: Update Auth Service
---------------------------------------------------------------------------------
-git add services/auth-service.ts
-git commit -m "refactor(services): update auth service methods"
-
---------------------------------------------------------------------------------
-COMMIT 19: Update Job Service
---------------------------------------------------------------------------------
-git add services/job-service.ts
-git commit -m "refactor(services): update job service methods"
-
---------------------------------------------------------------------------------
-COMMIT 20: Update TSConfig
---------------------------------------------------------------------------------
-git add tsconfig.json
-git commit -m "chore(config): update typescript configurations"
-
---------------------------------------------------------------------------------
-COMMIT 21: Client Dashboard Data Visualization
---------------------------------------------------------------------------------
-git add app/client/dashboard/page.tsx components/ui/chart.tsx features/client/components/job-status-chart.tsx features/client/components/payment-breakdown-chart.tsx
-git commit -m "feat(client-dashboard): add status bar chart and payment breakdown donut chart"
-
---------------------------------------------------------------------------------
-COMMIT 22: Job Form & Schema Updates
---------------------------------------------------------------------------------
-git add app/client/job-saya/[id]/edit/page.tsx features/jobs/components/wizard/step-3-targeting.tsx features/jobs/schemas/job-schema.ts types/job.ts
-git commit -m "feat(jobs): update edit job page, targeting wizard step, job schema rules, and types"
-
---------------------------------------------------------------------------------
-COMMIT 23: Timeline Components & Services
---------------------------------------------------------------------------------
-git add features/jobs/components/timeline/timeline-base.tsx services/timeline-service.ts
-git commit -m "feat(timeline): update timeline base component and timeline service methods"
-
---------------------------------------------------------------------------------
-COMMIT 24: Status Configuration, Filters & Dependencies
---------------------------------------------------------------------------------
-git add features/jobs/components/job-filters.tsx features/jobs/constants/status-config.tsx package-lock.json
-git commit -m "fix(jobs): sync status labels and add colored indicators in job filters"
 
 --------------------------------------------------------------------------------
 COMMIT 25: UI Layout & Job Components Polish
 --------------------------------------------------------------------------------
 git add app/client/job-saya/page.tsx components/layouts/dashboard-shell.tsx features/jobs/components/job-list-table.tsx features/jobs/components/job-detail/organisms/job-sidebar.tsx features/jobs/components/job-detail/organisms/job-timeline-section.tsx commit.txt
 git commit -m "style(ui): polish dashboard shell layout, job list table, and job detail organisms"
-git push -u origin dev
+
+--------------------------------------------------------------------------------
+COMMIT 26: Role-based UI Refactoring for Agency & PIC
+--------------------------------------------------------------------------------
+git add components/layouts/dashboard-shell.tsx components/layouts/navbar/dashboard-header.tsx components/layouts/navbar/user-nav.tsx components/layouts/sidebar/index.tsx types/user.ts
+git commit -m "refactor(ui): support AGENCY and PIC roles in dashboard components and types"
+
+--------------------------------------------------------------------------------
+COMMIT 27: Agency Directory & Route Migration
+--------------------------------------------------------------------------------
+git rm -r app/client app/auth/client app/register/client
+git add app/agency app/auth/agency app/register/agency
+git commit -m "refactor(routes): migrate client routes to agency prefix"
+
+--------------------------------------------------------------------------------
+COMMIT 28: Agency Branding on Landing Page
+--------------------------------------------------------------------------------
+git add features/landing/components/landing-navbar.tsx features/landing/components/hero-section.tsx features/landing/components/brands-section.tsx features/landing/components/landing-footer.tsx features/landing/components/talents-section.tsx
+git commit -m "style(landing): update terminology to Agency Partner and refresh CTAs"
+
+--------------------------------------------------------------------------------
+COMMIT 29: Agency Auth Flow & Registration Cleanup
+--------------------------------------------------------------------------------
+git add features/auth/components/client-login-form.tsx features/auth/components/client-register-form.tsx services/auth-service.ts services/agency-service.ts
+git commit -m "refactor(auth): rename forms to Agency and remove fullname from registration"
+
+--------------------------------------------------------------------------------
+COMMIT 30: Agency Features Migration & Cleanup
+--------------------------------------------------------------------------------
+git rm -r features/client
+git add features/agency features/chat/components/chat-interface.tsx features/jobs/components features/payments/components services/admin-service.ts
+git commit -m "refactor(features): migrate client components to agency and update shared logic"
+
+--------------------------------------------------------------------------------
+COMMIT 31: Finalize Agency Refactoring & Update Log
+--------------------------------------------------------------------------------
+git add commit.txt
+git commit -m "docs: update commit log for agency refactoring changes"
+git push -u origin main
+
+--------------------------------------------------------------------------------
+COMMIT 32: Reorganize Auth Components Structure
+--------------------------------------------------------------------------------
+git rm -r features/auth/components
+git add features/auth/admin-login-form.tsx features/auth/agency-login-form.tsx features/auth/agency-register-form.tsx features/auth/agency-register/ features/auth/login-form.tsx features/auth/session-timeout.tsx features/auth/talent-login-form.tsx features/auth/talent-register-form.tsx commit.txt
+git commit -m "refactor(auth): flatten auth feature structure and reorganize forms"
+
+--------------------------------------------------------------------------------
+COMMIT 33: Restore Client Authentication and Routes
+--------------------------------------------------------------------------------
+git add app/auth/client/ app/client/ features/auth/client-login-form.tsx features/auth/client-register-form.tsx features/auth/client-register/ commit.txt
+git commit -m "feat(client): restore client auth flow, components, and dashboard routes"
+
+--------------------------------------------------------------------------------
+COMMIT 34: Update Auth Pages to Use New Components
+--------------------------------------------------------------------------------
+git add app/auth/admin/page.tsx app/auth/agency/page.tsx app/auth/login/page.tsx app/auth/talent/page.tsx app/register/agency/page.tsx app/register/talent/page.tsx commit.txt
+git commit -m "refactor(auth): update page directories to import from flattened auth features"
+
+--------------------------------------------------------------------------------
+COMMIT 35: Landing Page & Client Section Updates
+--------------------------------------------------------------------------------
+git add features/landing/components/hero-section.tsx features/landing/components/landing-footer.tsx features/landing/components/landing-navbar.tsx features/landing/landing-view.tsx features/landing/components/clients-section.tsx commit.txt
+git commit -m "feat(landing): update landing components and integrate new clients section"
+
+--------------------------------------------------------------------------------
+COMMIT 36: Core Service, Types, and Middleware Refinements
+--------------------------------------------------------------------------------
+git add middleware.ts prd.md services/auth-service.ts types/user.ts commit.txt
+git commit -m "chore(core): update middleware, types, auth service definitions, and PRD"
+

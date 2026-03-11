@@ -15,6 +15,8 @@ const baseSchema = z.object({
   // Step 2: Agency
   companyName: z.string().min(2, { message: 'Nama perusahaan minimal 2 karakter' }),
   brandName: z.string().optional(),
+  instagramLink: z.string()
+    .url({ message: 'Must be a valid URL (e.g., https://instagram.com/...)' }),
   address: z.string().min(5, { message: 'Alamat minimal 5 karakter' }),
   description: z.string().optional(),
   
@@ -36,7 +38,10 @@ export const step1Schema = baseSchema
   });
 
 export const step2Schema = baseSchema
-  .pick({ companyName: true, brandName: true, address: true, description: true });
+  .pick({ companyName: true, brandName: true, instagramLink: true, address: true, description: true });
+
+export const step3Schema = baseSchema
+  .pick({ picName: true, phone: true, picRole: true });
 
 // Full schema with refine - used by the form resolver
 export const registerSchema = baseSchema.refine((data) => data.password === data.confirmPassword, {

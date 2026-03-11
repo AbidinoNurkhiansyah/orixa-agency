@@ -227,7 +227,7 @@ export function AgencyLoginForm() {
           <div className="pt-6 text-center">
             <p className="text-sm text-slate-500 font-medium">
               Don't have an account?{' '}
-              <Link href="/register/agency" className="text-primary font-black hover:underline underline-offset-4">
+              <Link href="/auth/agency/register" className="text-primary font-black hover:underline underline-offset-4">
                 Register Now
               </Link>
             </p>

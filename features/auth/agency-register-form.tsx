@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -44,6 +44,7 @@ export function AgencyRegisterForm() {
       confirmPassword: "",
       companyName: "",
       brandName: "",
+      instagramLink: "",
       address: "",
       description: "",
       picName: "",
@@ -52,19 +53,35 @@ export function AgencyRegisterForm() {
     },
   });
 
+  // Clear errors whenever step changes — runs AFTER Controller fields mount
+  const prevStepRef = useRef(step);
+  useEffect(() => {
+    if (prevStepRef.current !== step) {
+      form.clearErrors();
+      prevStepRef.current = step;
+    }
+  }, [step, form]);
+
   const nextStep = async () => {
     const values = form.getValues();
     const stepSchema = step === 1 ? step1Schema : step2Schema;
     const result = stepSchema.safeParse(values);
 
     if (result.success) {
-      // Clear all errors before moving to next step
-      form.clearErrors();
+      // Full reset of form state (errors, touched, dirty, isSubmitted)
+      // while keeping user-entered values intact
+      form.reset(values, {
+        keepValues: true,
+        keepDefaultValues: true,
+      });
       setStep((prev) => prev + 1);
     } else {
-      // Set errors only for current step fields
-      const errors = result.error.issues;
-      errors.forEach((issue) => {
+      // Reset first, then set only current step's errors
+      form.reset(values, {
+        keepValues: true,
+        keepDefaultValues: true,
+      });
+      result.error.issues.forEach((issue) => {
         const fieldName = issue.path.join(".") as keyof RegisterFormValues;
         form.setError(fieldName, { message: issue.message });
       });
@@ -90,6 +107,7 @@ export function AgencyRegisterForm() {
         ...values,
         company_name: values.companyName,
         brand_name: values.brandName,
+        instagram_link: values.instagramLink || "",
         pic_name: values.picName,
         pic_role: values.picRole,
         password_confirmation: values.confirmPassword,
@@ -139,9 +157,14 @@ export function AgencyRegisterForm() {
 
           <Form {...form}>
             <form
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault();
-                onSubmit();
+                if (step < 3) {
+                  nextStep();
+                } else {
+                  onSubmit();
+                }
               }}
               className="space-y-4"
             >
@@ -227,3 +250,4 @@ export function AgencyRegisterForm() {
     </div>
   );
 }
+
