@@ -20,7 +20,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                     const response = await fetch(apiUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
                         body: JSON.stringify({
                             email: credentials.email,
                             password: credentials.password

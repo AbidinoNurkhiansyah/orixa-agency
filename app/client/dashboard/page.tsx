@@ -3,9 +3,6 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { AgencyStats } from "@/features/agency/components/agency-stats";
-import { JobStatusChart } from "@/features/agency/components/job-status-chart";
-import { PaymentBreakdownChart } from "@/features/agency/components/payment-breakdown-chart";
 
 export default function ClientDashboard() {
   return (
@@ -37,12 +34,28 @@ export default function ClientDashboard() {
         </div>
       </div>
 
-      {/* Reusing agency stats for now, pending client-specific API/components */}
-      <AgencyStats />
+      {/* Mocking stats for now, since client-specific APIs are pending */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { title: "Active Projects", value: "2", color: "text-purple-400", bg: "bg-purple-400/10" },
+          { title: "Pending Briefs", value: "1", color: "text-blue-400", bg: "bg-blue-400/10" },
+          { title: "Completed", value: "5", color: "text-emerald-400", bg: "bg-emerald-400/10" },
+          { title: "Pending Payment", value: "Rp 15.000.000", color: "text-amber-400", bg: "bg-amber-400/10" }
+        ].map((stat, i) => (
+          <div key={i} className="rounded-xl border border-white/10 bg-white/5 p-4 flex flex-col justify-center">
+            <h3 className="text-sm font-medium text-slate-400">{stat.title}</h3>
+            <p className="text-xl lg:text-2xl font-bold mt-2">{stat.value}</p>
+          </div>
+        ))}
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <JobStatusChart />
-        <PaymentBreakdownChart />
+        <div className="lg:col-span-2 rounded-xl border border-white/10 bg-white/5 p-6 h-[350px] flex items-center justify-center">
+          <p className="text-slate-500 font-medium">Job Status Chart (Client View Coming Soon)</p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-6 h-[350px] flex items-center justify-center">
+          <p className="text-slate-500 font-medium">Payment Chart (Coming Soon)</p>
+        </div>
       </div>
     </div>
   );

@@ -76,3 +76,26 @@ COMMIT 36: Core Service, Types, and Middleware Refinements
 git add middleware.ts prd.md services/auth-service.ts types/user.ts commit.txt
 git commit -m "chore(core): update middleware, types, auth service definitions, and PRD"
 
+--------------------------------------------------------------------------------
+COMMIT 37: Real-time Email & Phone Validation API
+--------------------------------------------------------------------------------
+git add orixa-api/app/Http/Controllers/Api/CheckPhoneController.php orixa-api/app/Http/Controllers/Api/CheckEmailController.php orixa-api/routes/api.php services/auth-service.ts
+git commit -m "feat(api): add realtime email and phone verification endpoints"
+
+--------------------------------------------------------------------------------
+COMMIT 38: Client Registration Form & UX Improvements
+--------------------------------------------------------------------------------
+git add features/auth/client-register-form.tsx features/auth/client-register/schema.ts features/auth/client-register/steps/step-account.tsx features/auth/client-register/steps/step-client.tsx features/auth/client-register/steps/step-contact.tsx
+git commit -m "feat(client-auth): enhance registration UX with debounced validation and confirm dialog"
+
+--------------------------------------------------------------------------------
+COMMIT 39: Agency Registration Form Validation
+--------------------------------------------------------------------------------
+git add features/auth/agency-register-form.tsx features/auth/agency-register/schema.ts features/auth/agency-register/steps/step-account.tsx features/auth/agency-register/steps/step-contact.tsx
+git commit -m "feat(agency-auth): apply real-time email & phone validation with debounce to agency registration"
+
+--------------------------------------------------------------------------------
+COMMIT 40: Auth Core & Client Dashboard Refinements
+--------------------------------------------------------------------------------
+git add lib/auth.ts features/auth/client-login-form.tsx app/client/dashboard/page.tsx commit.txt
+git commit -m "fix(auth): correct Accept header for JSON API responses and update client dashboard UI"

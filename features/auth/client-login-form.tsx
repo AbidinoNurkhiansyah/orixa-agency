@@ -211,7 +211,7 @@ export function ClientLoginForm() {
               <Button 
                 type="submit" 
                 disabled={isLoading}
-                className="w-full h-14 bg-primary hover:brightness-110 text-white font-black text-sm uppercase tracking-widest rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-[0.98] mt-2 group"
+                className="w-full h-14 bg-primary hover:brightness-110 text-white font-black text-sm uppercase tracking-widest rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-[0.98] mt-2 group cursor-pointer"
               >
                 {isLoading ? (
                   <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin" />
