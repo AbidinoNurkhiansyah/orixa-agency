@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
@@ -10,6 +11,16 @@ import {
   ChevronLeft,
   BadgeCheck,
 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -17,9 +28,8 @@ import logoImg from "@/assets/images/orixa-logo.png";
 import { toast } from "sonner";
 import { authService } from "@/services/auth-service";
 import {
+  baseSchema,
   registerSchema,
-  step1Schema,
-  step2Schema,
   RegisterFormValues,
 } from "./client-register/schema";
 import { BrandingPanel } from "./client-register/branding-panel";
@@ -32,8 +42,11 @@ export function ClientRegisterForm() {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
 
   const form = useForm<RegisterFormValues>({
+    resolver: zodResolver(baseSchema),
+    mode: "onSubmit",
     defaultValues: {
       username: "",
       email: "",
@@ -50,58 +63,62 @@ export function ClientRegisterForm() {
     },
   });
 
-  // Clear errors whenever step changes — runs AFTER Controller fields mount
-  const prevStepRef = useRef(step);
+  // Clear errors manually when step transitions so we start clean
   useEffect(() => {
-    if (prevStepRef.current !== step) {
-      form.clearErrors();
-      prevStepRef.current = step;
-    }
+    form.clearErrors();
   }, [step, form]);
 
   const nextStep = async () => {
-    const values = form.getValues();
-    const stepSchema = step === 1 ? step1Schema : step2Schema;
-    const result = stepSchema.safeParse(values);
+    // Define which fields to validate per step
+    const stepFields: Record<number, (keyof RegisterFormValues)[]> = {
+      1: ["username", "email", "password", "confirmPassword"],
+      2: ["companyName", "brandName", "instagramLink", "address", "description"],
+    };
 
-    if (result.success) {
-      // Full reset of form state (errors, touched, dirty, isSubmitted)
-      // while keeping user-entered values intact
-      form.reset(values, {
-        keepValues: true,
-        keepDefaultValues: true,
-      });
+    const fields = stepFields[step];
+    if (!fields) return;
+
+    const isValid = await form.trigger(fields);
+
+    // Additional check: password match (not covered by baseSchema)
+    if (step === 1) {
+      const { password, confirmPassword } = form.getValues();
+      if (password !== confirmPassword) {
+        form.setError("confirmPassword", { message: "Password tidak cocok" });
+        return;
+      }
+    }
+
+    if (isValid) {
       setStep((prev) => prev + 1);
-    } else {
-      // Reset first, then set only current step's errors
-      form.reset(values, {
-        keepValues: true,
-        keepDefaultValues: true,
-      });
-      result.error.issues.forEach((issue) => {
-        const fieldName = issue.path.join(".") as keyof RegisterFormValues;
-        form.setError(fieldName, { message: issue.message });
-      });
     }
   };
 
-  async function onSubmit() {
+  async function handleComplete() {
     const values = form.getValues();
 
     // Validate all fields with the full schema before submitting
     const result = registerSchema.safeParse(values);
     if (!result.success) {
+      console.log("Validation Failed in handleComplete:", result.error.issues);
       result.error.issues.forEach((issue) => {
         const fieldName = issue.path.join(".") as keyof RegisterFormValues;
         form.setError(fieldName, { message: issue.message });
       });
       return;
     }
+    
+    setShowConfirmDialog(true);
+  }
 
+  async function confirmSubmit() {
+    const values = form.getValues();
+    setShowConfirmDialog(false);
     setIsLoading(true);
     try {
       await authService.registerClient({
         ...values,
+        email: `${values.email}@gmail.com`,
         company_name: values.companyName,
         brand_name: values.brandName,
         instagram_link: values.instagramLink || "",
@@ -153,7 +170,7 @@ export function ClientRegisterForm() {
                 if (step < 3) {
                   nextStep();
                 } else {
-                  onSubmit();
+                  handleComplete();
                 }
               }}
               className="space-y-4"
@@ -179,7 +196,7 @@ export function ClientRegisterForm() {
                     type="button"
                     variant="outline"
                     onClick={() => setStep(step - 1)}
-                    className="flex-1 h-12 rounded-xl text-xs font-bold"
+                    className="flex-1 h-12 rounded-xl text-xs font-bold cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4 mr-1" /> BACK
                   </Button>
@@ -198,7 +215,7 @@ export function ClientRegisterForm() {
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="flex-1 h-12 bg-primary text-white font-black text-xs rounded-xl shadow-lg shadow-primary/10"
+                    className="flex-1 h-12 bg-primary text-white font-black text-xs rounded-xl shadow-lg shadow-primary/10 cursor-pointer"
                   >
                     {isLoading ? (
                       <div className="w-5 h-5 border-2 border-t-white rounded-full animate-spin" />
@@ -235,6 +252,23 @@ export function ClientRegisterForm() {
               )}
             </form>
           </Form>
+
+          <AlertDialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
+            <AlertDialogContent className="rounded-2xl max-w-sm">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="font-black">Submit Registration?</AlertDialogTitle>
+                <AlertDialogDescription className="text-xs text-slate-500">
+                  Please confirm that all the information you provided is correct. A verification email will be sent or registration will be reviewed immediately.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="rounded-xl h-10 text-xs font-bold cursor-pointer">Review Again</AlertDialogCancel>
+                <AlertDialogAction onClick={confirmSubmit} className="rounded-xl h-10 text-xs font-bold bg-primary text-white hover:bg-primary/90 cursor-pointer">
+                  Yes, Submit Now
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
     </div>

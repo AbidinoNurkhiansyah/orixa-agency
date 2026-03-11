@@ -1,10 +1,12 @@
 import * as z from 'zod';
 
 // Base object schema (tanpa refine) - digunakan untuk per-step validation
-const baseSchema = z.object({
+export const baseSchema = z.object({
   // Step 1: Account
   username: z.string().min(3, { message: 'Username minimal 3 karakter' }).regex(/^[a-zA-Z0-9_-]+$/, { message: 'Username hanya boleh huruf, angka, dash, dan underscore' }),
-  email: z.string().email({ message: 'Email tidak valid' }),
+  email: z.string()
+    .min(6, { message: 'Awalan email minimal 6 karakter' })
+    .regex(/^[a-zA-Z0-9.]+$/, { message: 'Hanya boleh huruf, angka, dan titik' }),
   password: z.string()
     .min(8, { message: 'Password minimal 8 karakter' })
     .regex(/[A-Z]/, { message: 'Password harus mengandung huruf kapital' })

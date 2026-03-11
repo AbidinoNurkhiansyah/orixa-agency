@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useRef } from "react";
 import {
   FormControl,
   FormField,
@@ -13,6 +14,23 @@ import { Building2, Zap, MapPin, Instagram } from "lucide-react";
 import { StepProps } from "./types";
 
 export function StepClient({ form }: StepProps) {
+  const debounceTimers = useRef<Record<string, NodeJS.Timeout>>({});
+
+  const handleChange = useCallback(
+    (fieldName: string, fieldOnChange: (...event: any[]) => void) =>
+      (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        fieldOnChange(e);
+        if (debounceTimers.current[fieldName]) {
+          clearTimeout(debounceTimers.current[fieldName]);
+        }
+        form.clearErrors(fieldName as any);
+        debounceTimers.current[fieldName] = setTimeout(() => {
+          form.trigger(fieldName as any);
+        }, 800);
+      },
+    [form]
+  );
+
   return (
     <>
       <div className="grid grid-cols-2 gap-3">
@@ -30,6 +48,7 @@ export function StepClient({ form }: StepProps) {
                   <Input
                     placeholder="PT. Orixa"
                     {...field}
+                    onChange={handleChange(field.name, field.onChange)}
                     className="pl-10 h-10 rounded-xl text-xs"
                   />
                 </FormControl>
@@ -53,6 +72,7 @@ export function StepClient({ form }: StepProps) {
                     placeholder="Orixa"
                     {...field}
                     value={field.value || ""}
+                    onChange={handleChange(field.name, field.onChange)}
                     className="pl-10 h-10 rounded-xl text-xs"
                   />
                 </FormControl>
@@ -77,6 +97,7 @@ export function StepClient({ form }: StepProps) {
                   placeholder="https://instagram.com/yourbrand"
                   {...field}
                   value={field.value || ""}
+                  onChange={handleChange(field.name, field.onChange)}
                   className="pl-10 h-10 rounded-xl text-xs"
                 />
               </FormControl>
@@ -99,6 +120,7 @@ export function StepClient({ form }: StepProps) {
                 <Input
                   placeholder="Address here..."
                   {...field}
+                  onChange={handleChange(field.name, field.onChange)}
                   className="pl-10 h-10 rounded-xl text-xs"
                 />
               </FormControl>
@@ -121,6 +143,7 @@ export function StepClient({ form }: StepProps) {
                 className="min-h-[80px] rounded-xl p-3 text-xs"
                 {...field}
                 value={field.value || ""}
+                onChange={handleChange(field.name, field.onChange)}
               />
             </FormControl>
             <FormMessage className="text-[9px]" />
