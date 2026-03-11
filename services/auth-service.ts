@@ -7,6 +7,7 @@ export interface RegisterAgencyData {
     password_confirmation: string;
     company_name: string;
     brand_name?: string;
+    instagram_link: string;
     address: string;
     description?: string;
     pic_name: string;
@@ -15,6 +16,12 @@ export interface RegisterAgencyData {
 }
 
 export const authService = {
+    registerClient: async (data: RegisterAgencyData) => {
+        return apiClient('/auth/register/client', {
+            method: 'POST',
+            body: JSON.stringify(data),
+        });
+    },
     registerAgency: async (data: RegisterAgencyData) => {
         return apiClient('/auth/register/agency', {
             method: 'POST',

@@ -4,9 +4,11 @@ import { NextResponse } from "next/server"
 export default auth((req) => {
     const isLoggedIn = !!req.auth
     const isOnDashboard = req.nextUrl.pathname.startsWith("/client") ||
+        req.nextUrl.pathname.startsWith("/agency") ||
         req.nextUrl.pathname.startsWith("/talent") ||
         req.nextUrl.pathname.startsWith("/admin")
     const isOnLoginPage = req.nextUrl.pathname.startsWith("/auth/client") ||
+        req.nextUrl.pathname.startsWith("/auth/agency") ||
         req.nextUrl.pathname.startsWith("/auth/talent") ||
         req.nextUrl.pathname.startsWith("/auth/admin")
     const isOnLandingPage = req.nextUrl.pathname === "/"
@@ -20,6 +22,9 @@ export default auth((req) => {
         if (req.nextUrl.pathname.startsWith("/admin")) {
             return NextResponse.redirect(new URL("/auth/admin", req.nextUrl))
         }
+        if (req.nextUrl.pathname.startsWith("/agency")) {
+            return NextResponse.redirect(new URL("/auth/agency", req.nextUrl))
+        }
         return NextResponse.redirect(new URL("/auth/client", req.nextUrl))
     }
 
@@ -32,6 +37,9 @@ export default auth((req) => {
             return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
         }
         if (path.startsWith("/client") && role !== "client") {
+            return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
+        }
+        if (path.startsWith("/agency") && role !== "agency") {
             return NextResponse.redirect(new URL(`/${role}/dashboard`, req.nextUrl))
         }
         if (path.startsWith("/talent") && role !== "talent") {

@@ -5,9 +5,10 @@
 Sistem memiliki 4 hierarchy role utama:
 
 1. **Admin Orixa**: Administrator utama yang mengelola sistem pusat.
-2. **Agency**: Pihak ketiga yang menaungi talent (influencer) dan PIC.
-3. **Influencer (Talent)**: Pengguna yang berada di bawah naungan agency dan mengeksekusi job (kampanye/project).
-4. **PIC (Person In Charge)**: Perwakilan operasional dari agency yang bertugas mengelola influencer dan job secara terfokus.
+2. **client**: pihak brand yang ingin mengajukan job ke admin orixa.
+3. **Agency**: Pihak ketiga yang menaungi talent (influencer) dan PIC.
+4. **Influencer (Talent)**: Pengguna yang berada di bawah naungan agency dan mengeksekusi job (kampanye/project).
+5. **PIC (Person In Charge)**: Perwakilan operasional dari agency yang bertugas mengelola influencer dan job secara terfokus.
 
 ---
 
@@ -53,6 +54,15 @@ Sistem memiliki 4 hierarchy role utama:
 
 - **Kelola Influencer**: Membantu agency untuk mengatur dan membimbing beberapa influencer.
 - **Kelola Job**: Memfilter, assign, dan tracking progress job untuk masing-masing influencer di bawah kendalinya.
+
+### E. Client
+
+- **Dashboard**: Ringkasan performa client.
+- **Manajemen Job**: Membuat job sendiri dan mengajukan ke admin orixa, lalu bisa memonitoring progress job tersebut.
+- **Tracking Sistem Pembayaran (Payment)**:
+  - **Skema Fee Potongan Job dari Admin**:
+    - Job yang diinput oleh Admin Orixa (dari Brand) akan memotong budget sebesar **20%** sebelum diberikan ke Talent.
+    - Pembagiannya: **10% untuk Admin Orixa** dan **10% untuk Agency**. Talent menerima sisa **80%**.
 
 ---
 

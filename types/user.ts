@@ -1,4 +1,4 @@
-export type UserRole = 'ADMIN' | 'TALENT' | 'AGENCY' | 'PIC';
+export type UserRole = 'ADMIN' | 'TALENT' | 'AGENCY' | 'PIC' | 'CLIENT';
 export type UserStatus = 'ACTIVE' | 'SUSPENDED';
 
 export interface User {
@@ -16,8 +16,12 @@ export interface ClientProfile {
     client_id: number;
     user_id: number;
     company_name: string;
+    brand_name?: string;
     phone: string;
     address?: string;
+    description?: string;
+    pic_name: string;
+    pic_role?: string;
 }
 
 export interface TalentProfile {
@@ -30,6 +34,10 @@ export interface TalentProfile {
 }
 
 export interface AgencyUser extends User {
+    clientProfile?: ClientProfile;
+}
+
+export interface ClientUser extends User {
     clientProfile?: ClientProfile;
 }
 
