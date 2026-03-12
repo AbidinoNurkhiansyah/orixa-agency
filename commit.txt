@@ -3,6 +3,7 @@
 COMMIT 40: Auth Core & Client Dashboard Refinements
 --------------------------------------------------------------------------------
 git add lib/auth.ts features/auth/client-login-form.tsx app/client/dashboard/page.tsx commit.txt
+git commit -m "feat(auth): refine core and dashboard logic"
 
 --------------------------------------------------------------------------------
 COMMIT 41: Unified Profile API for Clients and Agencies
@@ -21,3 +22,21 @@ COMMIT 43: Documentation Update
 --------------------------------------------------------------------------------
 git add commit.txt
 git commit -m "docs: update commit log for profile feature implementation"
+
+--------------------------------------------------------------------------------
+COMMIT 44: Fix Broken Registration Routes
+--------------------------------------------------------------------------------
+git add features/auth/agency-login-form.tsx app/register/page.tsx commit.txt
+git commit -m "fix(routes): correct broken registration links for Agency and Client paths"
+
+--------------------------------------------------------------------------------
+COMMIT 45: Email Input UX - @gmail.com Shortcut
+--------------------------------------------------------------------------------
+git add features/auth/agency-register/steps/step-account.tsx features/auth/client-register/steps/step-account.tsx commit.txt
+git commit -m "feat(auth): add @gmail.com shortcut button to email inputs for agency and client registration"
+
+--------------------------------------------------------------------------------
+COMMIT 46: Registration UI & UX Polish
+--------------------------------------------------------------------------------
+git add features/auth/agency-register-form.tsx features/auth/agency-register/steps/step-agency.tsx components/layouts/navbar/user-nav.tsx commit.txt
+git commit -m "feat(auth): refine agency registration steps and add UI polish to navigation"

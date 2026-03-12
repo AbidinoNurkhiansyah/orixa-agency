@@ -44,13 +44,13 @@ export function StepAgency({ form }: StepProps) {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormLabel className="text-[10px] font-black uppercase tracking-wider ml-1 flex items-center gap-1">
-                Brand Name
+                Agency Name
               </FormLabel>
               <div className="relative group">
                 <Zap className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
                 <FormControl>
                   <Input
-                    placeholder="Orixa"
+                    placeholder="Orixa Agency"
                     {...field}
                     value={field.value || ""}
                     className="pl-10 h-10 rounded-xl text-xs"
@@ -74,7 +74,7 @@ export function StepAgency({ form }: StepProps) {
               <Instagram className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <FormControl>
                 <Input
-                  placeholder="https://instagram.com/yourbrand"
+                  placeholder="https://instagram.com/youragency"
                   {...field}
                   value={field.value || ""}
                   className="pl-10 h-10 rounded-xl text-xs"

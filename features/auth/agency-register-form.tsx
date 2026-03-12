@@ -137,13 +137,6 @@ export function AgencyRegisterForm() {
           <div className="space-y-4">
             <StepIndicator step={step} />
             <div className="space-y-1 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-2 py-1 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-400 text-[9px] font-black uppercase tracking-[0.2em]">
-                {step === 1 && <Lock className="w-3 h-3" />}
-                {step === 2 && <Building2 className="w-3 h-3" />}
-                {step === 3 && <User className="w-3 h-3" />}
-                Step {step} of 3:{" "}
-                {step === 1 ? "Account" : step === 2 ? "Agency" : "Contact"}
-              </div>
               <h2 className="text-2xl font-black tracking-tighter text-slate-900 dark:text-white leading-tight">
                 {step === 1
                   ? "Create Account"

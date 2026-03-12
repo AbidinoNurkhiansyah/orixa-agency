@@ -208,7 +208,7 @@ export function UserNav({ role, onLogout }: UserNavProps) {
         variant="destructive" 
         size="icon"
         onClick={onLogout}
-        className="h-10 w-10 rounded-xl shadow-lg shadow-destructive/20 hover:scale-105 active:scale-95 transition-all"
+        className="h-10 w-10 rounded-xl shadow-lg shadow-destructive/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
         title="Keluar"
       >
         <LogOut className="h-5 w-5" />
