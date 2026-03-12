@@ -4,7 +4,8 @@ import { DashboardShell } from '@/components/layouts/dashboard-shell';
 import { 
   LayoutDashboard, 
   Briefcase, 
-  CreditCard, 
+  CreditCard,
+  UserCircle 
 } from 'lucide-react';
 
 import { useSession } from 'next-auth/react';
@@ -13,6 +14,7 @@ const agencyItems = [
   { title: 'Dashboard', href: '/agency/dashboard', icon: LayoutDashboard },
   { title: 'My Jobs', href: '/agency/job-saya', icon: Briefcase },
   { title: 'Invoice & Payment', href: '/agency/invoice-payment', icon: CreditCard },
+  { title: 'Profile', href: '/agency/profile', icon: UserCircle },
 ];
 
 export default function AgencyLayout({ children }: { children: React.ReactNode }) {

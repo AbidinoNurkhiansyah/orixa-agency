@@ -22,6 +22,7 @@ export interface ClientProfile {
     description?: string;
     pic_name: string;
     pic_role?: string;
+    instagram_link?: string;
 }
 
 export interface TalentProfile {
