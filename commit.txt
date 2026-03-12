@@ -1,101 +1,23 @@
 
-
---------------------------------------------------------------------------------
-COMMIT 25: UI Layout & Job Components Polish
---------------------------------------------------------------------------------
-git add app/client/job-saya/page.tsx components/layouts/dashboard-shell.tsx features/jobs/components/job-list-table.tsx features/jobs/components/job-detail/organisms/job-sidebar.tsx features/jobs/components/job-detail/organisms/job-timeline-section.tsx commit.txt
-git commit -m "style(ui): polish dashboard shell layout, job list table, and job detail organisms"
-
---------------------------------------------------------------------------------
-COMMIT 26: Role-based UI Refactoring for Agency & PIC
---------------------------------------------------------------------------------
-git add components/layouts/dashboard-shell.tsx components/layouts/navbar/dashboard-header.tsx components/layouts/navbar/user-nav.tsx components/layouts/sidebar/index.tsx types/user.ts
-git commit -m "refactor(ui): support AGENCY and PIC roles in dashboard components and types"
-
---------------------------------------------------------------------------------
-COMMIT 27: Agency Directory & Route Migration
---------------------------------------------------------------------------------
-git rm -r app/client app/auth/client app/register/client
-git add app/agency app/auth/agency app/register/agency
-git commit -m "refactor(routes): migrate client routes to agency prefix"
-
---------------------------------------------------------------------------------
-COMMIT 28: Agency Branding on Landing Page
---------------------------------------------------------------------------------
-git add features/landing/components/landing-navbar.tsx features/landing/components/hero-section.tsx features/landing/components/brands-section.tsx features/landing/components/landing-footer.tsx features/landing/components/talents-section.tsx
-git commit -m "style(landing): update terminology to Agency Partner and refresh CTAs"
-
---------------------------------------------------------------------------------
-COMMIT 29: Agency Auth Flow & Registration Cleanup
---------------------------------------------------------------------------------
-git add features/auth/components/client-login-form.tsx features/auth/components/client-register-form.tsx services/auth-service.ts services/agency-service.ts
-git commit -m "refactor(auth): rename forms to Agency and remove fullname from registration"
-
---------------------------------------------------------------------------------
-COMMIT 30: Agency Features Migration & Cleanup
---------------------------------------------------------------------------------
-git rm -r features/client
-git add features/agency features/chat/components/chat-interface.tsx features/jobs/components features/payments/components services/admin-service.ts
-git commit -m "refactor(features): migrate client components to agency and update shared logic"
-
---------------------------------------------------------------------------------
-COMMIT 31: Finalize Agency Refactoring & Update Log
---------------------------------------------------------------------------------
-git add commit.txt
-git commit -m "docs: update commit log for agency refactoring changes"
-git push -u origin main
-
---------------------------------------------------------------------------------
-COMMIT 32: Reorganize Auth Components Structure
---------------------------------------------------------------------------------
-git rm -r features/auth/components
-git add features/auth/admin-login-form.tsx features/auth/agency-login-form.tsx features/auth/agency-register-form.tsx features/auth/agency-register/ features/auth/login-form.tsx features/auth/session-timeout.tsx features/auth/talent-login-form.tsx features/auth/talent-register-form.tsx commit.txt
-git commit -m "refactor(auth): flatten auth feature structure and reorganize forms"
-
---------------------------------------------------------------------------------
-COMMIT 33: Restore Client Authentication and Routes
---------------------------------------------------------------------------------
-git add app/auth/client/ app/client/ features/auth/client-login-form.tsx features/auth/client-register-form.tsx features/auth/client-register/ commit.txt
-git commit -m "feat(client): restore client auth flow, components, and dashboard routes"
-
---------------------------------------------------------------------------------
-COMMIT 34: Update Auth Pages to Use New Components
---------------------------------------------------------------------------------
-git add app/auth/admin/page.tsx app/auth/agency/page.tsx app/auth/login/page.tsx app/auth/talent/page.tsx app/register/agency/page.tsx app/register/talent/page.tsx commit.txt
-git commit -m "refactor(auth): update page directories to import from flattened auth features"
-
---------------------------------------------------------------------------------
-COMMIT 35: Landing Page & Client Section Updates
---------------------------------------------------------------------------------
-git add features/landing/components/hero-section.tsx features/landing/components/landing-footer.tsx features/landing/components/landing-navbar.tsx features/landing/landing-view.tsx features/landing/components/clients-section.tsx commit.txt
-git commit -m "feat(landing): update landing components and integrate new clients section"
-
---------------------------------------------------------------------------------
-COMMIT 36: Core Service, Types, and Middleware Refinements
---------------------------------------------------------------------------------
-git add middleware.ts prd.md services/auth-service.ts types/user.ts commit.txt
-git commit -m "chore(core): update middleware, types, auth service definitions, and PRD"
-
---------------------------------------------------------------------------------
-COMMIT 37: Real-time Email & Phone Validation API
---------------------------------------------------------------------------------
-git add orixa-api/app/Http/Controllers/Api/CheckPhoneController.php orixa-api/app/Http/Controllers/Api/CheckEmailController.php orixa-api/routes/api.php services/auth-service.ts
-git commit -m "feat(api): add realtime email and phone verification endpoints"
-
---------------------------------------------------------------------------------
-COMMIT 38: Client Registration Form & UX Improvements
---------------------------------------------------------------------------------
-git add features/auth/client-register-form.tsx features/auth/client-register/schema.ts features/auth/client-register/steps/step-account.tsx features/auth/client-register/steps/step-client.tsx features/auth/client-register/steps/step-contact.tsx
-git commit -m "feat(client-auth): enhance registration UX with debounced validation and confirm dialog"
-
---------------------------------------------------------------------------------
-COMMIT 39: Agency Registration Form Validation
---------------------------------------------------------------------------------
-git add features/auth/agency-register-form.tsx features/auth/agency-register/schema.ts features/auth/agency-register/steps/step-account.tsx features/auth/agency-register/steps/step-contact.tsx
-git commit -m "feat(agency-auth): apply real-time email & phone validation with debounce to agency registration"
-
 --------------------------------------------------------------------------------
 COMMIT 40: Auth Core & Client Dashboard Refinements
 --------------------------------------------------------------------------------
 git add lib/auth.ts features/auth/client-login-form.tsx app/client/dashboard/page.tsx commit.txt
-git commit -m "fix(auth): correct Accept header for JSON API responses and update client dashboard UI"
+
+--------------------------------------------------------------------------------
+COMMIT 41: Unified Profile API for Clients and Agencies
+--------------------------------------------------------------------------------
+git add orixa-api/app/Http/Controllers/ProfileController.php orixa-api/routes/api.php commit.txt
+git commit -m "feat(api): implement unified profile retrieval and update for clients and agencies"
+
+--------------------------------------------------------------------------------
+COMMIT 42: Premium Profile Settings & UI Enhancements
+--------------------------------------------------------------------------------
+git add components/layouts/navbar/user-nav.tsx features/profile/components/profile-form.tsx app/client/profile/page.tsx app/agency/profile/page.tsx app/client/layout.tsx app/agency/layout.tsx types/user.ts commit.txt
+git commit -m "feat(profile): implement premium profile settings with hydration guard and role-based navigation"
+
+--------------------------------------------------------------------------------
+COMMIT 43: Documentation Update
+--------------------------------------------------------------------------------
+git add commit.txt
+git commit -m "docs: update commit log for profile feature implementation"
