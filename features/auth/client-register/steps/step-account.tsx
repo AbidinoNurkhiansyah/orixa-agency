@@ -67,41 +67,46 @@ export function StepAccount({ form }: StepProps) {
             <FormLabel className="text-[10px] font-black text-slate-700 dark:text-slate-300 tracking-wider ml-1 uppercase">
               Email
             </FormLabel>
-            <div className="relative group flex items-center">
-              <Mail className="absolute left-3.5 h-3.5 w-3.5 text-slate-400" />
+            <div className="relative group">
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <FormControl>
-                <Input
-                  placeholder="Enter your email"
-                  type="text"
-                  {...field}
-                  onChange={(e) => {
-                    field.onChange(e);
-                    const val = e.target.value;
-                    if (debounceTimers.current.email_api) {
-                      clearTimeout(debounceTimers.current.email_api);
-                    }
-                    form.clearErrors("email");
-                    debounceTimers.current.email_api = setTimeout(async () => {
-                      const isValid = await form.trigger("email");
-                      if (isValid && val.length >= 6) {
-                        try {
-                          const res = await authService.checkEmailUnique(`${val}@gmail.com`);
-                          if (!res.isUnique) {
-                            form.setError("email", {
-                              type: "manual",
-                              message: "Email ini sudah terdaftar",
-                            });
-                          }
-                        } catch (err) {}
+                <div className="relative flex items-center">
+                  <Input
+                    placeholder="nama_client"
+                    type="text"
+                    value={field.value.replace("@gmail.com", "")}
+                    onChange={(e) => {
+                      const username = e.target.value.replace(/[^a-zA-Z0-9._-]/g, "");
+                      const fullEmail = username ? `${username}@gmail.com` : "";
+                      field.onChange(fullEmail);
+                      
+                      if (debounceTimers.current.email_api) {
+                        clearTimeout(debounceTimers.current.email_api);
                       }
-                    }, 800);
-                  }}
-                  className="pl-10 pr-24 h-10 rounded-xl text-xs w-full"
-                />
+                      
+                      form.clearErrors("email");
+                      
+                      if (username.length >= 3) {
+                        debounceTimers.current.email_api = setTimeout(async () => {
+                          try {
+                            const res = await authService.checkEmailUnique(fullEmail);
+                            if (!res.isUnique) {
+                              form.setError("email", {
+                                type: "manual",
+                                message: "Email ini sudah terdaftar",
+                              });
+                            }
+                          } catch (err) {}
+                        }, 800);
+                      }
+                    }}
+                    className="pl-10 pr-24 h-10 rounded-xl text-xs w-full"
+                  />
+                  <span className="absolute right-3 text-[10px] font-black text-slate-400 select-none pointer-events-none tracking-tight">
+                    @gmail.com
+                  </span>
+                </div>
               </FormControl>
-              <span className="absolute right-3 text-xs font-semibold text-slate-400 select-none pointer-events-none">
-                @gmail.com
-              </span>
             </div>
             <FormMessage className="text-[9px]" />
           </FormItem>
