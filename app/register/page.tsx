@@ -34,7 +34,7 @@ export default function RegisterSelectionPage() {
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Client Path */}
-          <Link href="/register/client" className="group">
+          <Link href="/auth/client/register" className="group">
             <div className="h-full p-8 md:p-10 rounded-[40px] bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-primary/50 hover:bg-white/[0.05] transition-all duration-500 relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
                 <Briefcase className="w-32 h-32" />
