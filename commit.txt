@@ -57,3 +57,8 @@ COMMIT 49: Agency Registration UX & Final Confirmation
 --------------------------------------------------------------------------------
 git add features/auth/agency-register-form.tsx features/auth/agency-register/schema.ts features/auth/agency-register/steps/step-account.tsx features/auth/agency-register/steps/step-contact.tsx commit.txt
 git commit -m "feat(auth): implement registration confirmation dialog and refine step validation logic"
+--------------------------------------------------------------------------------
+COMMIT 50: UI & Shared Component Polish
+--------------------------------------------------------------------------------
+git add components/shared/theme-toggle.tsx components/ui/form.tsx commit.txt
+git commit -m "style: refine theme toggle aesthetics and internal form component logic"
