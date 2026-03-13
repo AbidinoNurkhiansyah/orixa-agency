@@ -9,7 +9,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100vh)] flex items-center justify-center overflow-hidden bg-secondary dark:bg-primary/5 pt-20 scroll-mt-20"
+      className="relative h-screen flex items-center justify-center overflow-hidden bg-secondary dark:bg-primary/5 pt-16 scroll-mt-20 px-6 md:px-[130px]"
     >
       {/* Floating abstract bits */}
       <motion.div
@@ -61,28 +61,17 @@ export function HeroSection() {
       {/* Background Glows */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--primary)_0%,_transparent_70%)] opacity-30 -z-10" />
 
-      <div className="max-w-[1920px] mx-auto px-6 md:px-[130px] text-center relative z-10 py-12">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-[9px] font-black uppercase tracking-widest text-primary mb-6 shadow-xl"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-primary" />{" "}
-          <span className="text-primary">
-            Next Gen Digital Campaign Management
-          </span>
-        </motion.div>
-
+      <div className="max-w-[1920px] mx-auto text-center relative z-10 py-6">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-3xl md:text-6xl font-black tracking-tight mb-8 leading-[1] max-w-4xl mx-auto text-foreground"
+          className="text-2xl md:text-5xl lg:text-5xl font-black tracking-tight mb-6 leading-[1.1] max-w-3xl mx-auto text-foreground"
         >
-          Kembangkan <span className="text-primary italic">Agency & Brand</span>
+          Scale Your{" "}
+          <span className="text-primary italic">Digital Campaigns</span>
           <br />
-          Lewat Influencer{" "}
+          with Precision{" "}
           <span className="text-primary bg-clip-text bg-gradient-to-r from-primary via-primary/80 to-secondary-foreground text-transparent md:text-transparent">
             Management
           </span>
@@ -92,9 +81,11 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-base md:text-xl text-foreground/70 max-w-2xl mx-auto mb-10 leading-relaxed font-semibold px-4"
+          className="text-sm md:text-lg text-foreground/70 max-w-xl mx-auto mb-8 leading-relaxed font-semibold px-4"
         >
-          Satu platform untuk mengelola ribuan konten dan kolaborasi. Dirancang khusus untuk Brand & Agency yang menginginkan efisiensi tanpa batas.
+          The ultimate ecosystem to orchestrate thousands of creators and
+          content. Built for high-growth Brands & Agencies seeking absolute
+          operational efficiency.
         </motion.p>
 
         <motion.div
@@ -105,23 +96,23 @@ export function HeroSection() {
         >
           <Button
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-white h-16 px-10 rounded-2xl text-lg font-black shadow-2xl shadow-primary/40 group relative overflow-hidden cursor-pointer"
+            className="bg-primary hover:bg-primary/90 text-white h-14 px-8 rounded-2xl text-base font-black shadow-xl shadow-primary/20 group relative overflow-hidden cursor-pointer"
             asChild
           >
             <Link href="/auth/client/register">
-              <span className="relative z-10 flex items-center gap-3">
-                Daftar Sekarang{" "}
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform duration-500" />
+              <span className="relative z-10 flex items-center gap-2">
+                Get Started Now{" "}
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-500" />
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
             </Link>
           </Button>
-          <div className="flex items-center gap-4 bg-background/60 dark:bg-white/5 backdrop-blur-xl border border-primary/5 p-3 rounded-[24px] shadow-2xl shadow-primary/5">
-            <div className="flex -space-x-3">
+          <div className="flex items-center gap-3 bg-background/40 dark:bg-white/5 backdrop-blur-xl border border-primary/5 p-2 px-4 rounded-2xl shadow-xl shadow-primary/5">
+            <div className="flex -space-x-2.5">
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="w-10 h-10 rounded-full border-2 border-background bg-slate-200 overflow-hidden"
+                  className="w-8 h-8 rounded-full border-2 border-background bg-slate-200 overflow-hidden"
                 >
                   <img
                     src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${
@@ -134,8 +125,8 @@ export function HeroSection() {
               ))}
             </div>
             <div className="text-left">
-              <p className="text-xs font-black text-foreground">5,000+</p>
-              <p className="text-[9px] font-black uppercase tracking-widest text-foreground/40">
+              <p className="text-[11px] font-black text-foreground">5,000+</p>
+              <p className="text-[8px] font-black uppercase tracking-widest text-foreground/40">
                 Trusted Talents
               </p>
             </div>

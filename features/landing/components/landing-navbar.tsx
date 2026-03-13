@@ -32,90 +32,95 @@ export function LandingNavbar() {
   return (
     <nav
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-500",
+        "fixed top-0 w-full z-50 transition-all duration-300",
         scrolled || isOpen
           ? "bg-background/80 backdrop-blur-xl border-b border-primary/10 py-4 shadow-sm"
-          : "bg-transparent py-6"
+          : "bg-transparent py-6",
       )}
     >
       <div className="max-w-[1920px] mx-auto px-6 md:px-[130px] flex items-center justify-between">
-        {/* Mobile Menu Toggle - Moved to LEFT */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="lg:hidden rounded-xl bg-primary/5 text-primary order-1"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </Button>
-
-        {/* Logo - Order-2 on mobile, Order-1 on desktop */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 group cursor-pointer order-2 lg:order-1"
-        >
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full group-hover:bg-primary/40 transition-all" />
+        <Link href="/" className="flex items-center gap-3 group cursor-pointer">
+          <div className="relative flex items-center justify-center">
+            <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full group-hover:bg-primary/40 transition-all opacity-0 group-hover:opacity-100" />
             <Image
               src={logoImg}
               alt="Orixa Logo"
-              width={42}
-              height={42}
+              width={36}
+              height={36}
               className="relative group-hover:scale-110 transition-transform duration-500"
             />
           </div>
-          <span className="text-lg md:text-1xl font-bold tracking-tighter text-foreground">
-            Orixa Digital Agency
-          </span>
+          <div className="flex flex-col">
+            <span className="text-xl md:text-xl font-black uppercase tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-foreground via-foreground to-primary/80">
+              Orixa
+            </span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60 hidden md:block">
+              Digital Agency
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav - Middle */}
-        <div className="hidden lg:flex items-center gap-10 lg:order-2">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <motion.a
               key={link.title}
               href={link.href}
-              whileHover={{ y: -2 }}
-              className="text-xs font-medium tracking-[0.2em] text-foreground hover:text-primary transition-colors"
+              whileHover={{ y: -1 }}
+              className="relative text-sm font-semibold tracking-wide text-muted-foreground hover:text-foreground group/link"
             >
               {link.title}
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-[width] duration-300 group-hover/link:w-full" />
             </motion.a>
           ))}
         </div>
 
-        {/* Right Section - Auth & ThemeToggle at far ends */}
-        <div className="flex items-center gap-2 md:gap-4 order-3">
+        {/* Right Section - Auth & ThemeToggle */}
+        <div className="flex items-center gap-2 md:gap-3">
           {/* Desktop Auth */}
-          <div className="hidden sm:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-1 bg-muted/50 p-1 rounded-full border border-primary/10">
             <Button
               variant="ghost"
-              className="rounded-full px-6 hover:bg-primary/10 hover:text-primary font-medium uppercase tracking-widest text-[10px] cursor-pointer"
+              className="rounded-full px-5 h-9 hover:bg-background hover:text-primary font-bold uppercase tracking-widest text-[9px] cursor-pointer"
               asChild
             >
-              <Link href="/auth/client">
-                Brand Login
-              </Link>
+              <Link href="/auth/client">Brand</Link>
             </Button>
             <Button
               variant="ghost"
-              className="rounded-full px-6 hover:bg-primary/10 hover:text-primary font-medium uppercase tracking-widest text-[10px] cursor-pointer"
+              className="rounded-full px-5 h-9 hover:bg-background hover:text-primary font-bold uppercase tracking-widest text-[9px] cursor-pointer"
               asChild
             >
-              <Link href="/auth/agency">
-                Agency Login
-              </Link>
+              <Link href="/auth/agency">Agency</Link>
             </Button>
-            <Button 
-              className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 shadow-xl shadow-primary/30 font-medium uppercase tracking-widest text-[10px] h-12 cursor-pointer"
+            <Button
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 h-9 shadow-lg shadow-primary/20 font-bold uppercase tracking-widest text-[9px] cursor-pointer"
               asChild
             >
-              <Link href="/auth/talent">
-                Talent Login
-              </Link>
+              <Link href="/auth/talent">Talent Login</Link>
+            </Button>
+          </div>
+
+          <div className="hidden sm:flex xl:hidden">
+            <Button
+              className="bg-primary hover:bg-primary/90 text-white rounded-xl px-6 h-11 shadow-lg shadow-primary/20 font-bold uppercase tracking-widest text-[10px] cursor-pointer"
+              asChild
+            >
+              <Link href="/auth/client">Get Started</Link>
             </Button>
           </div>
 
           <ThemeToggle />
+
+          {/* Mobile Menu Toggle - Grouped with actions */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden rounded-full w-10 h-10 border border-transparent hover:border-primary/20 hover:bg-primary/10 text-primary transition-all"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </Button>
         </div>
       </div>
 
@@ -128,45 +133,57 @@ export function LandingNavbar() {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden w-full bg-background/95 backdrop-blur-xl border-b border-primary/10 overflow-hidden"
           >
-            <div className="px-6 py-8 flex flex-col gap-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.title}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors"
-                >
-                  {link.title}
-                </Link>
-              ))}
-              <div className="h-px bg-primary/10 my-2" />
-              <div className="grid grid-cols-1 gap-4">
-                <Button
-                  variant="outline"
-                  className="w-full h-14 rounded-2xl border-primary/20 text-primary font-bold uppercase tracking-widest text-xs"
-                  asChild
-                >
-                  <Link href="/auth/client" onClick={() => setIsOpen(false)}>
-                    Brand Login
+            <div className="px-6 py-10 flex flex-col gap-8">
+              <div className="flex flex-col gap-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/50 ml-1">
+                  Navigation
+                </p>
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.title}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="text-3xl font-black tracking-tighter text-foreground hover:text-primary transition-colors"
+                  >
+                    {link.title}
                   </Link>
-                </Button>
-                <Button
-                  variant="outline"
-                  className="w-full h-14 rounded-2xl border-primary/20 text-primary font-bold uppercase tracking-widest text-xs"
-                  asChild
-                >
-                  <Link href="/auth/agency" onClick={() => setIsOpen(false)}>
-                    Agency Login
-                  </Link>
-                </Button>
-                <Button 
-                  className="w-full h-14 bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 font-bold uppercase tracking-widest text-xs"
-                  asChild
-                >
-                  <Link href="/auth/talent" onClick={() => setIsOpen(false)}>
-                    Talent Login
-                  </Link>
-                </Button>
+                ))}
+              </div>
+
+              <div className="h-px bg-primary/10" />
+
+              <div className="flex flex-col gap-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/50 ml-1">
+                  Portals
+                </p>
+                <div className="grid grid-cols-1 gap-3">
+                  <Button
+                    variant="outline"
+                    className="w-full h-14 rounded-2xl border-primary/20 bg-primary/5 text-primary font-bold uppercase tracking-widest text-[10px]"
+                    asChild
+                  >
+                    <Link href="/auth/client" onClick={() => setIsOpen(false)}>
+                      Brand Portal
+                    </Link>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full h-14 rounded-2xl border-primary/20 bg-primary/5 text-primary font-bold uppercase tracking-widest text-[10px]"
+                    asChild
+                  >
+                    <Link href="/auth/agency" onClick={() => setIsOpen(false)}>
+                      Agency Portal
+                    </Link>
+                  </Button>
+                  <Button
+                    className="w-full h-14 bg-primary text-white rounded-2xl shadow-xl shadow-primary/20 font-bold uppercase tracking-widest text-[10px]"
+                    asChild
+                  >
+                    <Link href="/auth/talent" onClick={() => setIsOpen(false)}>
+                      Talent Access
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </div>
           </motion.div>
