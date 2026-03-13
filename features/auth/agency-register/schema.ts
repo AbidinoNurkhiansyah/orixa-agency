@@ -27,9 +27,6 @@ export const baseSchema = z.object({
     .max(15, { message: 'Nomor telepon maksimal 15 digit' })
     .regex(/^[0-9]+$/, { message: 'Nomor telepon hanya boleh berisi angka' }),
   picRole: z.string().optional(),
-  termsAccepted: z.boolean().refine((val) => val === true, {
-    message: 'Anda harus menyetujui syarat & ketentuan untuk mendaftar',
-  }),
 });
 
 // Per-step schemas for step navigation validation
@@ -44,7 +41,7 @@ export const step2Schema = baseSchema
   .pick({ companyName: true, brandName: true, instagramLink: true, address: true, description: true });
 
 export const step3Schema = baseSchema
-  .pick({ picName: true, phone: true, picRole: true, termsAccepted: true });
+  .pick({ picName: true, phone: true, picRole: true });
 
 // Full schema with refine - used by the form resolver
 export const registerSchema = baseSchema.refine((data) => data.password === data.confirmPassword, {

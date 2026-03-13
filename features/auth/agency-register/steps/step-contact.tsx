@@ -28,7 +28,7 @@ export function StepContact({ form }: StepProps) {
           form.trigger(fieldName as any);
         }, 800);
       },
-    [form]
+    [form],
   );
 
   return (
@@ -45,7 +45,7 @@ export function StepContact({ form }: StepProps) {
               <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <FormControl>
                 <Input
-                  placeholder="John Doe"
+                  placeholder="Enter your PIC Name"
                   {...field}
                   onChange={handleChange(field.name, field.onChange)}
                   className="pl-10 h-10 rounded-xl text-xs"
@@ -122,33 +122,6 @@ export function StepContact({ form }: StepProps) {
               </FormControl>
             </div>
             <FormMessage className="text-[9px]" />
-          </FormItem>
-        )}
-      />
-
-      <FormField
-        control={form.control}
-        name="termsAccepted"
-        render={({ field }) => (
-          <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-xl border border-slate-100 dark:border-white/5 p-3.5 mt-2 bg-slate-50 dark:bg-white/[0.02]">
-            <FormControl>
-              <input
-                type="checkbox"
-                checked={field.value}
-                onChange={(e) => {
-                  field.onChange(e);
-                  setTimeout(() => form.trigger("termsAccepted"), 0);
-                }}
-                className="w-4 h-4 mt-0.5 rounded border-slate-300 dark:border-slate-600 text-primary focus:ring-primary cursor-pointer accent-primary"
-              />
-            </FormControl>
-            <div className="space-y-1 leading-none">
-              <FormLabel className="text-[10px] sm:text-xs font-medium cursor-pointer text-slate-600 dark:text-slate-300">
-                Data yang saya masukkan sudah benar dan saya menyetujui{" "}
-                <span className="text-primary font-bold">Syarat & Ketentuan</span> yang berlaku.
-              </FormLabel>
-              <FormMessage className="text-[9px]" />
-            </div>
           </FormItem>
         )}
       />

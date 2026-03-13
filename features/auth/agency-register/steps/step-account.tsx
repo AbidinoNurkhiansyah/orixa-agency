@@ -31,7 +31,7 @@ export function StepAccount({ form }: StepProps) {
           form.trigger(fieldName as any);
         }, 800);
       },
-    [form]
+    [form],
   );
 
   return (
@@ -72,32 +72,39 @@ export function StepAccount({ form }: StepProps) {
               <FormControl>
                 <div className="relative flex items-center">
                   <Input
-                    placeholder="nama_agency"
+                    placeholder="Enter agency email"
                     type="text"
                     value={field.value.replace("@gmail.com", "")}
                     onChange={(e) => {
-                      const username = e.target.value.replace(/[^a-zA-Z0-9._-]/g, "");
+                      const username = e.target.value.replace(
+                        /[^a-zA-Z0-9._-]/g,
+                        "",
+                      );
                       const fullEmail = username ? `${username}@gmail.com` : "";
                       field.onChange(fullEmail);
-                      
+
                       if (debounceTimers.current.email_api) {
                         clearTimeout(debounceTimers.current.email_api);
                       }
-                      
+
                       form.clearErrors("email");
-                      
+
                       if (username.length >= 3) {
-                        debounceTimers.current.email_api = setTimeout(async () => {
-                          try {
-                            const res = await authService.checkEmailUnique(fullEmail);
-                            if (!res.isUnique) {
-                              form.setError("email", {
-                                type: "manual",
-                                message: "Email ini sudah terdaftar",
-                              });
-                            }
-                          } catch (err) {}
-                        }, 800);
+                        debounceTimers.current.email_api = setTimeout(
+                          async () => {
+                            try {
+                              const res =
+                                await authService.checkEmailUnique(fullEmail);
+                              if (!res.isUnique) {
+                                form.setError("email", {
+                                  type: "manual",
+                                  message: "Email ini sudah terdaftar",
+                                });
+                              }
+                            } catch (err) {}
+                          },
+                          800,
+                        );
                       }
                     }}
                     className="pl-10 pr-24 h-10 rounded-xl text-xs w-full"
@@ -132,8 +139,12 @@ export function StepAccount({ form }: StepProps) {
                       setTimeout(async () => {
                         await form.trigger("password");
                         if (form.getValues("confirmPassword")) {
-                          const isConfirmValid = await form.trigger("confirmPassword");
-                          if (isConfirmValid && e.target.value !== form.getValues("confirmPassword")) {
+                          const isConfirmValid =
+                            await form.trigger("confirmPassword");
+                          if (
+                            isConfirmValid &&
+                            e.target.value !== form.getValues("confirmPassword")
+                          ) {
                             form.setError("confirmPassword", {
                               type: "manual",
                               message: "Password tidak cocok",
@@ -179,7 +190,10 @@ export function StepAccount({ form }: StepProps) {
                       field.onChange(e);
                       setTimeout(async () => {
                         const isValid = await form.trigger("confirmPassword");
-                        if (isValid && e.target.value !== form.getValues("password")) {
+                        if (
+                          isValid &&
+                          e.target.value !== form.getValues("password")
+                        ) {
                           form.setError("confirmPassword", {
                             type: "manual",
                             message: "Password tidak cocok",
