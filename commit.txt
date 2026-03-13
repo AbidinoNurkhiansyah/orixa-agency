@@ -40,3 +40,20 @@ COMMIT 46: Registration UI & UX Polish
 --------------------------------------------------------------------------------
 git add features/auth/agency-register-form.tsx features/auth/agency-register/steps/step-agency.tsx components/layouts/navbar/user-nav.tsx commit.txt
 git commit -m "feat(auth): refine agency registration steps and add UI polish to navigation"
+--------------------------------------------------------------------------------
+COMMIT 47: Enhanced Auth Feedback & Account Discovery
+--------------------------------------------------------------------------------
+git add lib/auth.ts features/auth/login-form.tsx features/auth/agency-login-form.tsx features/auth/client-login-form.tsx commit.txt
+git commit -m "feat(auth): add specific notification for non-existent accounts to improve login UX"
+
+--------------------------------------------------------------------------------
+COMMIT 48: Landing Page Premium Layout & 100vh Consistency
+--------------------------------------------------------------------------------
+git add features/landing/components/landing-navbar.tsx features/landing/components/hero-section.tsx features/landing/components/brands-section.tsx features/landing/components/clients-section.tsx commit.txt
+git commit -m "feat(landing): optimize layout breakpoints and enforce 100vh height consistency for premium feel"
+
+--------------------------------------------------------------------------------
+COMMIT 49: Agency Registration UX & Final Confirmation
+--------------------------------------------------------------------------------
+git add features/auth/agency-register-form.tsx features/auth/agency-register/schema.ts features/auth/agency-register/steps/step-account.tsx features/auth/agency-register/steps/step-contact.tsx commit.txt
+git commit -m "feat(auth): implement registration confirmation dialog and refine step validation logic"

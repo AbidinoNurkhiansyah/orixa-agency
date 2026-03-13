@@ -37,6 +37,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                     if (!response.ok) {
                         console.error('❌ [AUTH] Login failed:', data);
+                        if (response.status === 422 && data.errors?.email?.[0]?.includes("Account not found")) {
+                            throw new Error("ACCOUNT_NOT_FOUND");
+                        }
                         return null;
                     }
 
