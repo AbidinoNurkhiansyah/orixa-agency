@@ -25,13 +25,31 @@ export interface ClientProfile {
     instagram_link?: string;
 }
 
+export interface TalentSocialMedia {
+    social_media_id: number;
+    talent_id: number;
+    platform: 'instagram' | 'tiktok' | 'youtube';
+    username: string;
+    followers_count: number;
+    link?: string;
+    avg_views?: number;
+    engagement_rate?: number;
+}
+
 export interface TalentProfile {
     talent_id: number;
     user_id: number;
+    full_name: string;
     niche: string;
     followers: number;
     platform: string;
     payout_bank: string;
+    domicile?: string;
+    age?: number;
+    job?: string;
+    marital_status: 'single' | 'married';
+    gender: 'male' | 'female_non_hijab' | 'female_hijab';
+    social_media?: TalentSocialMedia[];
 }
 
 export interface AgencyUser extends User {
