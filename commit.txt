@@ -92,3 +92,27 @@ COMMIT 55: Miscellaneous API & UI Refinements
 --------------------------------------------------------------------------------
 git add components/ui/select.tsx services/api-client.ts commit.txt
 git commit -m "refactor(shared): refine select component behavior and api client configuration"
+
+--------------------------------------------------------------------------------
+COMMIT 56: Location, Occupation & Upload Services Implementation
+--------------------------------------------------------------------------------
+git add services/location-service.ts services/occupation-service.ts services/upload-service.ts commit.txt
+git commit -m "feat(services): implement location, occupation, and secure file upload services for talent data"
+
+--------------------------------------------------------------------------------
+COMMIT 57: Step Personal Logic & Global Location Integration
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-wizard/step-personal.tsx commit.txt
+git commit -m "feat(agency): integrate location/occupation services and implement QR-based payout logic in personal step"
+
+--------------------------------------------------------------------------------
+COMMIT 58: Step Account UX & Password Visibility
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-wizard/step-account.tsx commit.txt
+git commit -m "feat(agency): add password visibility toggle and trigger validation sync in account step"
+
+--------------------------------------------------------------------------------
+COMMIT 59: Chart UI Optimization & Wizard Cleanup
+--------------------------------------------------------------------------------
+git add components/ui/chart.tsx features/agency/components/talent-wizard/branding-panel.tsx commit.txt
+git commit -m "fix(ui): optimize responsive chart container and remove deprecated wizard components"
