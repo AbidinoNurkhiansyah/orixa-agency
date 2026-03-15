@@ -15,7 +15,18 @@ import {
   UserCircle2,
   Info,
   Share2,
+  AlertTriangle,
 } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { agencyService } from "@/services/agency-service";
 import { cn } from "@/lib/utils";
@@ -28,39 +39,7 @@ import { StepSocial } from "./talent-wizard/step-social";
 
 import { StepIndicator } from "./talent-wizard/step-indicator";
 import { motion, AnimatePresence } from "framer-motion";
-
-const socialMediaSchema = z.object({
-  platform: z.enum(["instagram", "tiktok", "youtube"]),
-  username: z.string().min(1, "Username is required"),
-  followers_count: z.coerce.number().min(0),
-  link: z.string().url("Invalid URL").optional().or(z.literal("")),
-  avg_views: z.coerce.number().min(0),
-  engagement_rate: z.coerce.number().min(0),
-});
-
-const talentSchema = z.object({
-  username: z.string().min(3, "Username must be at least 3 characters"),
-  email: z.string().email("Invalid email"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .optional()
-    .or(z.literal("")),
-  full_name: z.string().min(1, "Full Name is required"),
-  niche: z.string().min(1, "Niche is required"),
-  domicile: z.string().min(1, "Domicile is required"),
-  age: z.coerce.number().min(1, "Age is required"),
-  job: z.string().min(1, "Job is required"),
-  marital_status: z.enum(["single", "married"]),
-  gender: z.enum(["male", "female_non_hijab", "female_hijab"]),
-  payout_bank: z.string().optional(),
-  status: z.enum(["ACTIVE", "SUSPENDED"]).optional(),
-  social_media: z
-    .array(socialMediaSchema)
-    .min(1, "At least one social media is required"),
-});
-
-type TalentFormValues = z.infer<typeof talentSchema>;
+import { talentSchema, type TalentFormValues } from "./talent-wizard/schema";
 
 interface TalentFormProps {
   initialData?: TalentUser;
@@ -80,6 +59,7 @@ export const TalentForm = ({
   const router = useRouter();
   const [currentStep, setCurrentStep] = React.useState(1);
   const [loading, setLoading] = React.useState(false);
+  const [showConfirmDialog, setShowConfirmDialog] = React.useState(false);
 
   const form = useForm<TalentFormValues>({
     resolver: zodResolver(talentSchema) as any,
@@ -88,25 +68,40 @@ export const TalentForm = ({
       username: initialData?.username || "",
       email: initialData?.email || "",
       password: "",
+      confirmPassword: "",
       full_name: initialData?.talentProfile?.full_name || "",
-      niche: initialData?.talentProfile?.niche || "",
+      niche: initialData?.talentProfile?.niche
+        ? Array.isArray(initialData.talentProfile.niche)
+          ? initialData.talentProfile.niche
+          : [initialData.talentProfile.niche]
+        : [],
       domicile: initialData?.talentProfile?.domicile || "",
-      age: initialData?.talentProfile?.age || undefined,
+      age: (initialData?.talentProfile?.age || "") as any,
       job: initialData?.talentProfile?.job || "",
+      province: (initialData?.talentProfile as any)?.province || "",
+      regency: (initialData?.talentProfile as any)?.regency || "",
+      district: (initialData?.talentProfile as any)?.district || "",
+      village: (initialData?.talentProfile as any)?.village || "",
       marital_status: initialData?.talentProfile?.marital_status || "single",
       gender: initialData?.talentProfile?.gender || "male",
       payout_bank: initialData?.talentProfile?.payout_bank || "",
+      payout_account_number:
+        (initialData?.talentProfile as any)?.payout_account_number || "",
+      payout_name: (initialData?.talentProfile as any)?.payout_name || "",
+      payout_qr_path: (initialData?.talentProfile as any)?.payout_qr_path || "",
       status: initialData?.status === "ACTIVE" ? "ACTIVE" : "SUSPENDED",
-      social_media: (initialData?.talentProfile?.social_media as any) || [
-        {
-          platform: "instagram",
-          username: "",
-          followers_count: 0,
-          link: "",
-          avg_views: 0,
-          engagement_rate: 0,
-        },
-      ],
+      social_media:
+        (initialData?.talentProfile?.social_media as any) ||
+        ([
+          {
+            platform: "instagram",
+            username: "",
+            followers_count: 0,
+            link: "",
+            avg_views: 0,
+            engagement_rate: 0,
+          },
+        ] as any),
     },
   });
 
@@ -114,7 +109,7 @@ export const TalentForm = ({
     let fieldsToValidate: any[] = [];
     switch (currentStep) {
       case 1:
-        fieldsToValidate = ["username", "email", "password"];
+        fieldsToValidate = ["username", "email", "password", "confirmPassword"];
         if (isEdit) fieldsToValidate.push("status");
         break;
       case 2:
@@ -133,8 +128,30 @@ export const TalentForm = ({
         break;
     }
 
-    const isValid = await form.trigger(fieldsToValidate);
+    const isValid = await form.trigger(fieldsToValidate as any);
+
     if (isValid) {
+      // Direct check for password mismatch to avoid root refinement issues with trigger([])
+      if (currentStep === 1) {
+        const password = form.getValues("password");
+        const confirmPassword = form.getValues("confirmPassword");
+
+        if (password !== confirmPassword) {
+          form.setError("confirmPassword", {
+            type: "manual",
+            message: "Passwords do not match",
+          });
+          return;
+        }
+
+        if (!isEdit && !password) {
+          form.setError("password", {
+            type: "manual",
+            message: "Password is required for new talent",
+          });
+          return;
+        }
+      }
       setCurrentStep((prev) => prev + 1);
     } else {
       toast.error("Please clear the form errors.");
@@ -148,8 +165,11 @@ export const TalentForm = ({
   const onSubmit = async (values: TalentFormValues) => {
     try {
       setLoading(true);
+      // Remove confirmPassword from payload
+      const { confirmPassword, ...data } = values;
+
       const payload = {
-        ...values,
+        ...data,
         followers: values.social_media.reduce(
           (acc, curr) => acc + (curr.followers_count || 0),
           0,
@@ -186,7 +206,7 @@ export const TalentForm = ({
 
   return (
     <div className="w-full">
-      <div className="bg-white dark:bg-[#12121a] shadow-md backdrop-blur-sm rounded-2xl border border-white/20 dark:border-white/5 overflow-hidden flex flex-col transition-all duration-500">
+      <div className="bg-white dark:bg-[#12121a] shadow-md backdrop-blur-sm rounded-2xl border border-white/20 dark:border-white/5 overflow-hidden flex flex-col">
         {/* Progress Header */}
         <div className="p-6 md:p-8 pb-6 border-b border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02]">
           <div className="space-y-8">
@@ -199,11 +219,6 @@ export const TalentForm = ({
                 <h1 className="text-3xl font-black tracking-tighter text-slate-900 dark:text-white leading-tight">
                   {isEdit ? "Update Talent" : "Register Talent"}
                 </h1>
-              </div>
-              <div className="px-4 py-2 bg-white dark:bg-white/5 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  {STEPS[currentStep - 1].title} Setup
-                </span>
               </div>
             </div>
           </div>
@@ -219,7 +234,7 @@ export const TalentForm = ({
                 if (currentStep < 3) {
                   nextStep();
                 } else {
-                  form.handleSubmit(onSubmit)();
+                  setShowConfirmDialog(true);
                 }
               }}
               className="flex flex-col"
@@ -239,14 +254,14 @@ export const TalentForm = ({
               </div>
 
               {/* Navigation Footer */}
-              <div className="mt-8 pt-6 border-t border-slate-100 dark:border-white/5 flex gap-4">
+              <div className="mt-8 pt-6 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-4">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={handleBack}
                   disabled={currentStep === 1 || loading}
                   className={cn(
-                    "h-14 px-8 rounded-2xl text-xs font-bold border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 transition-all active:scale-95 uppercase tracking-widest",
+                    "h-14 px-10 rounded-2xl text-xs font-bold border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors duration-200 active:scale-95 uppercase tracking-widest cursor-pointer",
                     currentStep === 1 && "invisible",
                   )}
                 >
@@ -257,26 +272,67 @@ export const TalentForm = ({
                   <Button
                     type="button"
                     onClick={nextStep}
-                    className="flex-1 h-14 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs rounded-2xl shadow-xl shadow-slate-200 dark:shadow-none transition-all active:scale-95 group uppercase tracking-widest"
+                    className="h-12 px-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs rounded-2xl shadow-xl shadow-slate-200 dark:shadow-none transition-colors duration-200 active:scale-95 group uppercase tracking-widest cursor-pointer"
                   >
-                    Continue
+                    Next
                     <ChevronRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 ) : (
-                  <Button
-                    type="submit"
-                    disabled={loading}
-                    className="flex-1 h-14 bg-primary text-white font-black text-xs rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest"
+                  <AlertDialog
+                    open={showConfirmDialog}
+                    onOpenChange={setShowConfirmDialog}
                   >
-                    {loading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        {isEdit ? "Save Changes" : "Complete Registration"}{" "}
-                        <Send className="w-4 h-4" />
-                      </div>
-                    )}
-                  </Button>
+                    <Button
+                      type="button"
+                      onClick={async () => {
+                        const isValid = await form.trigger(["social_media"]);
+                        if (isValid) {
+                          setShowConfirmDialog(true);
+                        } else {
+                          toast.error("Please clear the form errors.");
+                        }
+                      }}
+                      disabled={loading}
+                      className="h-14 px-12 bg-primary text-white font-black text-xs rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest cursor-pointer"
+                    >
+                      {loading ? (
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          {isEdit ? "Save Changes" : "Complete Registration"}{" "}
+                          <Send className="w-4 h-4" />
+                        </div>
+                      )}
+                    </Button>
+                    <AlertDialogContent className="rounded-3xl border-slate-100 dark:border-white/5 bg-white dark:bg-slate-900 shadow-2xl">
+                      <AlertDialogHeader>
+                        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+                          <AlertTriangle className="w-6 h-6 text-primary" />
+                        </div>
+                        <AlertDialogTitle className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
+                          {isEdit ? "Save Changes?" : "Finalize Registration?"}
+                        </AlertDialogTitle>
+                        <AlertDialogDescription className="text-sm text-slate-500 dark:text-slate-400">
+                          {isEdit
+                            ? "Are you sure you want to update this talent's information? This action will apply changes immediately."
+                            : "Please review all information before finalizing. Once registered, this talent will be added to your agency database."}
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter className="mt-6 gap-3">
+                        <AlertDialogCancel className="h-12 px-6 rounded-2xl border-slate-200 dark:border-white/10 font-bold text-xs uppercase tracking-widest hover:bg-slate-50 dark:hover:bg-white/5 transition-all cursor-pointer">
+                          Go Back
+                        </AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => form.handleSubmit(onSubmit as any)()}
+                          className="h-12 px-8 rounded-2xl bg-primary text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all cursor-pointer"
+                        >
+                          {isEdit
+                            ? "Yes, Save changes"
+                            : "Yes, Register Talent"}
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 )}
               </div>
             </form>
