@@ -11,8 +11,10 @@ export const apiClient = async <T>(
 
     console.log(`🔑 [API] Token present: ${!!token}`);
 
+    const isFormData = options.body instanceof FormData;
+
     const headers: HeadersInit = {
-        'Content-Type': 'application/json',
+        ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
         'Accept': 'application/json',
         ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
         ...options.headers,
