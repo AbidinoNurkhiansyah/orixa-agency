@@ -4,10 +4,12 @@ import type { AgencyUser, TalentUser, User } from '@/types';
 export const agencyService = {
     // PIC Management
     getPics: async () => {
-        return apiClient<User[]>('/agency/pics');
+        const res = await apiClient<any>('/agency/pics');
+        return res.data || res;
     },
     getPicById: async (id: number) => {
-        return apiClient<User>(`/agency/pics/${id}`);
+        const res = await apiClient<any>(`/agency/pics/${id}`);
+        return res.data || res;
     },
     createPic: async (data: any) => {
         return apiClient<User>('/agency/pics', {
@@ -29,10 +31,12 @@ export const agencyService = {
 
     // Talent Management (Agency context)
     getTalents: async () => {
-        return apiClient<TalentUser[]>('/agency/talents');
+        const res = await apiClient<any>('/agency/talents');
+        return res.data || res;
     },
     getTalentById: async (id: number) => {
-        return apiClient<TalentUser>(`/agency/talents/${id}`);
+        const res = await apiClient<any>(`/agency/talents/${id}`);
+        return res.data || res;
     },
     createTalent: async (data: any) => {
         return apiClient<TalentUser>('/agency/talents', {
