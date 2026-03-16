@@ -1,12 +1,15 @@
 import * as z from "zod";
 
 export const socialMediaSchema = z.object({
-  platform: z.enum(["instagram", "tiktok", "youtube"]),
+  platform: z.enum(["instagram", "tiktok", "youtube", "x", "facebook", "shopee"]),
   username: z.string().min(1, "Username is required"),
   followers_count: z.coerce.number().min(0),
+  avg_likes: z.coerce.number().min(0),
+  avg_comments: z.coerce.number().min(0),
   link: z.string().url("Invalid URL").optional().or(z.literal("")),
   avg_views: z.coerce.number().min(0),
   engagement_rate: z.coerce.number().min(0),
+  performance_screenshot_path: z.string().optional(),
 });
 
 export const talentSchema = z

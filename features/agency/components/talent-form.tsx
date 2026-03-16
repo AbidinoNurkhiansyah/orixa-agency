@@ -5,6 +5,7 @@ import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   Loader2,
@@ -57,6 +58,7 @@ export const TalentForm = ({
   isEdit = false,
 }: TalentFormProps) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [currentStep, setCurrentStep] = React.useState(1);
   const [loading, setLoading] = React.useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = React.useState(false);
@@ -73,22 +75,26 @@ export const TalentForm = ({
       niche: initialData?.talentProfile?.niche
         ? Array.isArray(initialData.talentProfile.niche)
           ? initialData.talentProfile.niche
-          : [initialData.talentProfile.niche]
+          : typeof initialData.talentProfile.niche === "string"
+            ? initialData.talentProfile.niche
+                .split(",")
+                .map((s: string) => s.trim())
+            : [initialData.talentProfile.niche]
         : [],
       domicile: initialData?.talentProfile?.domicile || "",
       age: (initialData?.talentProfile?.age || "") as any,
       job: initialData?.talentProfile?.job || "",
-      province: (initialData?.talentProfile as any)?.province || "",
-      regency: (initialData?.talentProfile as any)?.regency || "",
-      district: (initialData?.talentProfile as any)?.district || "",
-      village: (initialData?.talentProfile as any)?.village || "",
+      province: initialData?.talentProfile?.province || "",
+      regency: initialData?.talentProfile?.regency || "",
+      district: initialData?.talentProfile?.district || "",
+      village: initialData?.talentProfile?.village || "",
       marital_status: initialData?.talentProfile?.marital_status || "single",
       gender: initialData?.talentProfile?.gender || "male",
       payout_bank: initialData?.talentProfile?.payout_bank || "",
       payout_account_number:
-        (initialData?.talentProfile as any)?.payout_account_number || "",
-      payout_name: (initialData?.talentProfile as any)?.payout_name || "",
-      payout_qr_path: (initialData?.talentProfile as any)?.payout_qr_path || "",
+        initialData?.talentProfile?.payout_account_number || "",
+      payout_name: initialData?.talentProfile?.payout_name || "",
+      payout_qr_path: initialData?.talentProfile?.payout_qr_path || "",
       status: initialData?.status === "ACTIVE" ? "ACTIVE" : "SUSPENDED",
       social_media:
         (initialData?.talentProfile?.social_media as any) ||
@@ -97,9 +103,12 @@ export const TalentForm = ({
             platform: "instagram",
             username: "",
             followers_count: 0,
+            avg_likes: 0,
+            avg_comments: 0,
             link: "",
             avg_views: 0,
             engagement_rate: 0,
+            performance_screenshot_path: "",
           },
         ] as any),
     },
@@ -170,8 +179,11 @@ export const TalentForm = ({
 
       const payload = {
         ...data,
+        niche: Array.isArray(values.niche)
+          ? values.niche.join(", ")
+          : values.niche,
         followers: values.social_media.reduce(
-          (acc, curr) => acc + (curr.followers_count || 0),
+          (acc, curr) => acc + Number(curr.followers_count || 0),
           0,
         ),
         platform: values.social_media[0]?.platform || "none",
@@ -193,6 +205,7 @@ export const TalentForm = ({
         await agencyService.createTalent(payload);
         toast.success("Talent added successfully");
       }
+      queryClient.invalidateQueries({ queryKey: ["agency-talents"] });
       router.push("/agency/management-talent");
       router.refresh();
     } catch (error: any) {

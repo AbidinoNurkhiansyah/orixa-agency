@@ -112,7 +112,19 @@ git add features/agency/components/talent-wizard/step-account.tsx commit.txt
 git commit -m "feat(agency): add password visibility toggle and trigger validation sync in account step"
 
 --------------------------------------------------------------------------------
-COMMIT 59: Chart UI Optimization & Wizard Cleanup
+COMMIT 60: Accordion-Style Social Platforms & Performance Stats
 --------------------------------------------------------------------------------
-git add components/ui/chart.tsx features/agency/components/talent-wizard/branding-panel.tsx commit.txt
-git commit -m "fix(ui): optimize responsive chart container and remove deprecated wizard components"
+git add features/agency/components/talent-wizard/step-social.tsx features/agency/components/talent-wizard/schema.ts features/agency/components/talent-form.tsx types/user.ts commit.txt
+git commit -m "feat(agency): implement premium accordion-style layout for social platforms and add engagement stats support"
+
+--------------------------------------------------------------------------------
+COMMIT 61: Performance Screenshot Preview & Modal System
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-wizard/step-social.tsx commit.txt
+git commit -m "feat(agency): implement performance screenshot preview system with interactive thumbnails and premium fullscreen modal"
+
+--------------------------------------------------------------------------------
+COMMIT 62: Backend API & Validation Update for Extended Social Data
+--------------------------------------------------------------------------------
+git add orixa-backend/app/Http/Requests/Talent/CreateTalentRequest.php orixa-backend/app/Http/Requests/Talent/UpdateTalentRequest.php commit.txt
+git commit -m "feat(api): expand talent social media validation rules to support new platforms and engagement metrics"
