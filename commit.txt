@@ -134,3 +134,33 @@ COMMIT 63: Step Personal UI Polish & Hover States
 --------------------------------------------------------------------------------
 git add features/agency/components/talent-wizard/step-personal.tsx commit.txt
 git commit -m "style(agency): refine hover states and improve personal step wizard UI aesthetics"
+
+--------------------------------------------------------------------------------
+COMMIT 64: Gender Target Standardization
+--------------------------------------------------------------------------------
+git add features/jobs/schemas/job-schema.ts features/jobs/components/wizard/step-3-targeting.tsx features/jobs/components/create-job-wizard.tsx types/job.ts orixa-api/app/Http/Requests/Job/ commit.txt
+git commit -m "feat(jobs): standardize gender_target to lowercase across frontend and backend"
+
+--------------------------------------------------------------------------------
+COMMIT 65: Job API Routes & Financial Automation
+--------------------------------------------------------------------------------
+git add orixa-api/routes/api.php orixa-api/app/Services/JobService.php orixa-api/database/migrations/ orixa-api/app/Http/Resources/JobResource.php commit.txt
+git commit -m "feat(api): fix job store routes and implement automatic 50% dp calculation"
+
+--------------------------------------------------------------------------------
+COMMIT 66: Service Data Unwrapping & Navigation Fixes
+--------------------------------------------------------------------------------
+git add services/job-service.ts services/admin-service.ts app/agency/job-saya/page.tsx commit.txt
+git commit -m "fix(services): unwrap laravel 'data' wrapper and fix agency job list navigation"
+
+--------------------------------------------------------------------------------
+COMMIT 67: Premium Job Detail View Enhancements
+--------------------------------------------------------------------------------
+git add features/jobs/components/job-detail/ features/jobs/components/job-detail-view.tsx commit.txt
+git commit -m "feat(jobs): implement premium detail view with project schedule, sow, and reference links"
+
+--------------------------------------------------------------------------------
+COMMIT 68: Layout Consistency & Margin Alignment
+--------------------------------------------------------------------------------
+git add app/agency/job-saya/ commit.txt
+git commit -m "style(layout): align horizontal margins across job pages with dashboard header"

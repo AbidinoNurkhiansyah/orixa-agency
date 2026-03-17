@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Users, UserCircle2, Users2, Star } from "lucide-react";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 import { cn } from "@/lib/utils";
@@ -340,19 +339,18 @@ export function StepTargeting() {
                 </FormLabel>
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
                   {[
-                    { value: "MALE", label: "PRIA", icon: UserCircle2 },
-                    { value: "FEMALE", label: "WANITA", icon: UserCircle2 },
+                    { value: "male", label: "Male", icon: UserCircle2 },
                     {
-                      value: "FEMALE_HIJAB",
-                      label: "WANITA HIJAB",
+                      value: "female_hijab",
+                      label: "Female (Hijab)",
                       icon: UserCircle2,
                     },
                     {
-                      value: "FEMALE_NON_HIJAB",
-                      label: "WANITA NON-HIJAB",
+                      value: "female_non_hijab",
+                      label: "Female (Non-Hijab)",
                       icon: UserCircle2,
                     },
-                    { value: "ALL", label: "BEBAS", icon: Users2 },
+                    { value: "all", label: "Any / All", icon: Users2 },
                   ].map((g) => {
                     const Icon = g.icon;
                     const isActive = field.value === g.value;

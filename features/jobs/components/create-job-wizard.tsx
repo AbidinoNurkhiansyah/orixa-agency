@@ -3,9 +3,7 @@
 import React, { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
-import { Loader2, Send, ChevronRight, ChevronLeft, Check } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -18,13 +16,25 @@ import { StepBasicInfo } from "./wizard/step-1-basic";
 import { StepTimeline } from "./wizard/step-2-timeline";
 import { StepTargeting } from "./wizard/step-3-targeting";
 import { StepDetails } from "./wizard/step-4-details";
+import { StepIndicator } from "./wizard/step-indicator";
+import {
+  FileText,
+  CalendarDays,
+  Target,
+  LayoutList,
+  ChevronLeft,
+  ChevronRight,
+  Send,
+  Loader2,
+  Check,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
-  { id: 1, title: "Basic Info", component: StepBasicInfo },
-  { id: 2, title: "Timeline", component: StepTimeline },
-  { id: 3, title: "Targeting", component: StepTargeting },
-  { id: 4, title: "Details", component: StepDetails },
+  { id: 1, title: "Basic Info", icon: FileText, component: StepBasicInfo },
+  { id: 2, title: "Timeline", icon: CalendarDays, component: StepTimeline },
+  { id: 3, title: "Targeting", icon: Target, component: StepTargeting },
+  { id: 4, title: "Details", icon: LayoutList, component: StepDetails },
 ];
 
 import { Job } from "@/types";
@@ -65,9 +75,7 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
       age_max: job?.age_max ? Number(job.age_max) : 35,
       niche: job?.niche || "",
       gender_target:
-        (job?.gender_target === ("FEMALE" as any)
-          ? "ALL"
-          : job?.gender_target) || "ALL",
+        (job?.gender_target?.toLowerCase() as JobFormValues["gender_target"]) || "all",
       influencer_categories: job?.influencer_categories || [],
       campaign_about: job?.campaign_about || job?.description || "",
       sow: job?.sow || "",
@@ -196,43 +204,27 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
   return (
     <div className="w-full">
       {/* Wizard Progress Header */}
-      <div className="mb-8 bg-background/80 backdrop-blur-lg py-4 border-b border-white/5 rounded-t-2xl px-4">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <p className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">
-              Step {currentStep} of {STEPS.length}
-            </p>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              {isEdit ? "Edit Project" : "Buat Project Baru"} -{" "}
-              {STEPS[currentStep - 1].title}
-            </h2>
+      <div className="border-b border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] rounded-t-2xl mb-8">
+        <div className="space-y-8">
+          <StepIndicator step={currentStep} steps={STEPS} />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
+                Step {currentStep} information
+              </p>
+              <h1 className="text-2xl md:text-3xl font-black tracking-tighter text-slate-900 dark:text-white leading-tight">
+                {isEdit ? "Update Project" : "Create New Project"}
+              </h1>
+            </div>
           </div>
-          <div className="flex gap-2">
-            {STEPS.map((s) => (
-              <div
-                key={s.id}
-                className={cn(
-                  "w-3 h-3 rounded-full transition-all duration-300",
-                  s.id === currentStep
-                    ? "bg-primary scale-125"
-                    : s.id < currentStep
-                      ? "bg-emerald-500"
-                      : "bg-slate-200 dark:bg-white/10",
-                )}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="h-1 w-full bg-slate-100 dark:bg-white/5 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-primary to-blue-600 transition-all duration-500 ease-out"
-            style={{ width: `${progress}%` }}
-          />
         </div>
       </div>
 
       <FormProvider {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form
+          onSubmit={form.handleSubmit(onSubmit as any)}
+          className="space-y-4"
+        >
           {/* Step Content */}
           <div>
             <CurrentStepComponent />
