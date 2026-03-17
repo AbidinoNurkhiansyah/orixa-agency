@@ -44,7 +44,7 @@ export function SidebarHeader({ isOpen, onToggle, role }: SidebarHeaderProps) {
         size="icon" 
         onClick={onToggle}
         className={cn(
-          "text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-xl shrink-0 transition-all",
+          "text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-xl shrink-0 transition-all cursor-pointer",
           isOpen ? "w-9 h-9" : "w-12 h-12"
         )}
       >
