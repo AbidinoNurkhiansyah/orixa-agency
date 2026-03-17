@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { agencyService } from "@/services/agency-service";
 import { TalentListTable } from "@/features/agency/components/talent-list-table";

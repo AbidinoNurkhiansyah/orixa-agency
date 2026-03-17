@@ -93,7 +93,11 @@ export const StepAccount = ({ isEdit = false }: StepAccountProps) => {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-                Password {isEdit && "(Leave empty if no change)"}
+                Password {isEdit && (
+                  <span className="text-[10px] lowercase font-normal text-slate-400 ml-1">
+                    (Leave empty to keep current)
+                  </span>
+                )}
               </FormLabel>
               <FormControl>
                 <div className="relative flex items-center">
@@ -138,7 +142,11 @@ export const StepAccount = ({ isEdit = false }: StepAccountProps) => {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-                Confirm Password
+                Confirm Password {isEdit && (
+                  <span className="text-[10px] lowercase font-normal text-slate-400 ml-1">
+                    (Optional if no change)
+                  </span>
+                )}
               </FormLabel>
               <FormControl>
                 <div className="relative flex items-center">

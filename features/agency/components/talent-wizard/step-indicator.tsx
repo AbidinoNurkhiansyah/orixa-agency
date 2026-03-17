@@ -17,14 +17,16 @@ interface StepIndicatorProps {
 export function StepIndicator({ step, steps }: StepIndicatorProps) {
   return (
     <div className="flex items-center justify-between px-2">
-      {steps.map((s, i) => (
-        <StepItem
-          key={s.id}
-          {...s}
-          currentStep={step}
-          isLast={i === steps.length - 1}
-        />
-      ))}
+      <div className="flex items-center justify-between w-full gap-2 md:gap-4">
+        {steps.map((s, i) => (
+          <StepItem
+            key={s.id}
+            {...s}
+            currentStep={step}
+            isLast={i === steps.length - 1}
+          />
+        ))}
+      </div>
     </div>
   );
 }

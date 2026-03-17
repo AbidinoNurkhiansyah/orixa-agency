@@ -27,7 +27,7 @@ export function StepItem({
       <div className="flex flex-col items-center gap-2 relative z-10">
         <div
           className={cn(
-            "w-10 h-10 rounded-2xl flex items-center justify-center border-2 transition-all duration-500",
+            "w-8 h-8 md:w-10 md:h-10 rounded-xl md:rounded-2xl flex items-center justify-center border-2 transition-all duration-500",
             isActive
               ? "bg-primary border-primary text-white shadow-lg shadow-primary/20 scale-110"
               : isCompleted
@@ -36,14 +36,14 @@ export function StepItem({
           )}
         >
           {isCompleted ? (
-            <BadgeCheck className="w-5 h-5" />
+            <BadgeCheck className="w-4 h-4 md:w-5 md:h-5" />
           ) : (
-            <Icon className="w-4 h-4" />
+            <Icon className="w-3.5 h-3.5 md:w-4 md:h-4" />
           )}
         </div>
         <span
           className={cn(
-            "text-[10px] font-black uppercase tracking-widest",
+            "text-[10px] font-black uppercase tracking-widest hidden md:block",
             isActive ? "text-primary" : "text-slate-400",
           )}
         >
@@ -51,7 +51,7 @@ export function StepItem({
         </span>
       </div>
       {!isLast && (
-        <div className="flex-1 h-[2px] mx-4 bg-slate-100 dark:bg-white/5 relative top-[-11px]">
+        <div className="flex-1 h-[2px] mx-2 md:mx-4 bg-slate-100 dark:bg-white/5 relative top-[-4px] md:top-[-11px]">
           <motion.div
             initial={{ width: "0%" }}
             animate={{ width: isCompleted ? "100%" : "0%" }}
