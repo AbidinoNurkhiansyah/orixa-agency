@@ -7,7 +7,7 @@ import { JobMainContent } from "./job-detail/organisms/job-main-content";
 import { JobSidebar } from "./job-detail/organisms/job-sidebar";
 import { JobTimelineSection } from "./job-detail/organisms/job-timeline-section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ClipboardList, Timer, CheckCircle2 } from "lucide-react";
+import { ClipboardList, Timer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface JobDetailViewProps {

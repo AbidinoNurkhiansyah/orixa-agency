@@ -59,22 +59,24 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
               }
 
               return Array.from({ length: maxLen }).map((_, i) => (
-                <div key={i} className="space-y-3">
+                <div key={i} className="space-y-4 p-4 rounded-2xl bg-slate-50 dark:bg-black/20 border border-slate-100 dark:border-white/5">
                   {maxLen > 1 && (
-                    <p className="text-[9px] font-black uppercase tracking-widest text-primary/60">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-primary/60 border-b border-primary/10 pb-2 mb-2">
                       Visit {i + 1}
                     </p>
                   )}
-                  <SidebarStat
-                    label="Lokasi"
-                    value={locations[i] || "TBA"}
-                    icon={MapPin}
-                  />
-                  <SidebarStat
-                    label="Jadwal"
-                    value={times[i] || "TBA"}
-                    icon={Timer}
-                  />
+                  <div className="space-y-3">
+                    <SidebarStat
+                      label="Lokasi"
+                      value={locations[i] || "TBA"}
+                      icon={MapPin}
+                    />
+                    <SidebarStat
+                      label="Jadwal"
+                      value={times[i] || "TBA"}
+                      icon={Timer}
+                    />
+                  </div>
                 </div>
               ));
             })()}
@@ -123,13 +125,17 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
           <SidebarStat
             label="Gender Target"
             value={
-              {
-                MALE: "Pria",
-                FEMALE: "Wanita",
-                FEMALE_HIJAB: "Wanita Hijab",
-                FEMALE_NON_HIJAB: "Wanita Non-Hijab",
-                ALL: "Bebas",
-              }[job.gender_target || "ALL"] || "Bebas"
+              (() => {
+                const target = job.gender_target?.toLowerCase() || "all";
+                const labels: Record<string, string> = {
+                  male: "Male",
+                  female: "Female",
+                  female_hijab: "Female (Hijab)",
+                  female_non_hijab: "Female (Non-Hijab)",
+                  all: "Any / All",
+                };
+                return labels[target] || "Any / All";
+              })()
             }
             icon={Users}
           />

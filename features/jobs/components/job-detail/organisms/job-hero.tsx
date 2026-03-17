@@ -50,7 +50,9 @@ export function JobHero({ job }: JobHeroProps) {
               return (
                 <Badge key={sm} variant="secondary" className="bg-white/5 hover:bg-white/10 text-white/70 gap-2 px-4 py-2 rounded-2xl font-bold border border-white/10 transition-colors backdrop-blur-sm">
                   <Icon className="w-4 h-4" />
-                  <span className="text-[11px] uppercase tracking-wide">{sm.replace('_', ' ')}</span>
+                  <span className="text-[11px] font-bold tracking-tight capitalize">
+                    {sm.split('_').join(' ')}
+                  </span>
                 </Badge>
               );
             })}
