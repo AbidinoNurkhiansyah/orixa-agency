@@ -80,7 +80,7 @@ export const JobFilters = ({
         asChild
         className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl"
       >
-        <Link href="/client/job-saya/create">
+        <Link href="/agency/job-saya/create">
           <Plus className="w-4 h-4 mr-2" /> Add Project
         </Link>
       </Button>

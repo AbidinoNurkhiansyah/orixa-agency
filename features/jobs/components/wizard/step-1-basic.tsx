@@ -17,15 +17,60 @@ import { Megaphone, MapPin, Globe, Instagram, Video, Youtube, ShoppingBag, Clock
 import { cn } from "@/lib/utils";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 
-const SOCIAL_PLATFORMS = [
-  { id: 'instagram_reels', label: 'Instagram Reels', icon: Instagram },
-  { id: 'instagram_story', label: 'Instagram Story', icon: Instagram },
-  { id: 'instagram_post', label: 'Instagram Post', icon: Instagram },
-  { id: 'tiktok_video', label: 'TikTok Video', icon: Video },
-  { id: 'tiktok_story', label: 'TikTok Story', icon: Video },
-  { id: 'youtube_short', label: 'YouTube Short', icon: Youtube },
-  { id: 'youtube_video', label: 'YouTube Video', icon: Youtube },
-  { id: 'shopee_video', label: 'Shopee Video', icon: ShoppingBag },
+const SOCIAL_GROUPS = [
+  {
+    platform: 'Instagram',
+    icon: Instagram,
+    color: 'bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500',
+    types: [
+      { id: 'instagram_reels', label: 'Reels' },
+      { id: 'instagram_story', label: 'Story' },
+      { id: 'instagram_post', label: 'Post' },
+    ]
+  },
+  {
+    platform: 'TikTok',
+    icon: Video,
+    color: 'bg-slate-900',
+    types: [
+      { id: 'tiktok_video', label: 'Video' },
+      { id: 'tiktok_story', label: 'Story' },
+    ]
+  },
+  {
+    platform: 'YouTube',
+    icon: Youtube,
+    color: 'bg-[#FF0000]',
+    types: [
+      { id: 'youtube_short', label: 'Short' },
+      { id: 'youtube_video', label: 'Video' },
+    ]
+  },
+  {
+    platform: 'X / Twitter',
+    icon: Globe,
+    color: 'bg-black',
+    types: [
+      { id: 'x_post', label: 'Post' },
+    ]
+  },
+  {
+    platform: 'Facebook',
+    icon: Globe,
+    color: 'bg-[#1877F2]',
+    types: [
+      { id: 'facebook_post', label: 'Post' },
+      { id: 'facebook_story', label: 'Story' },
+    ]
+  },
+  {
+    platform: 'Shopee',
+    icon: ShoppingBag,
+    color: 'bg-[#EE4D2D]',
+    types: [
+      { id: 'shopee_video', label: 'Shopee Video' },
+    ]
+  },
 ];
 
 export function StepBasicInfo() {
@@ -278,25 +323,57 @@ export function StepBasicInfo() {
         control={form.control}
         name="social_media"
         render={({ field }) => (
-          <FormItem className="space-y-2">
-            <FormLabel className="text-xs font-bold tracking-widest opacity-70">Platform Sosmed (Bisa Pilih Lebih dari 1)</FormLabel>
-            <div className="flex flex-wrap gap-3">
-              {SOCIAL_PLATFORMS.map((platform) => {
-                const Icon = platform.icon;
-                const isSelected = field.value?.includes(platform.id);
+          <FormItem className="space-y-4">
+            <FormLabel className="text-xs font-bold tracking-widest uppercase opacity-70">
+              Platform & Tipe Konten (Matching dengan Profil Talent)
+            </FormLabel>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {SOCIAL_GROUPS.map((group) => {
+                const Icon = group.icon;
+                const isAnySelected = group.types.some(t => field.value?.includes(t.id));
+                
                 return (
-                  <div
-                    key={platform.id}
-                    onClick={() => togglePlatform(platform.id)}
+                  <div 
+                    key={group.platform}
                     className={cn(
-                      "group cursor-pointer flex items-center gap-3 px-5 py-3 rounded-xl border-2 transition-all duration-200 select-none",
-                      isSelected 
-                        ? "bg-slate-900 border-slate-900 text-white shadow-lg shadow-slate-900/20 dark:bg-white dark:border-white dark:text-slate-900" 
-                        : "bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-500 hover:border-primary/50 hover:text-primary"
+                      "flex flex-col rounded-2xl border-2 transition-all duration-300 overflow-hidden bg-white dark:bg-white/5",
+                      isAnySelected 
+                        ? "border-primary/20 bg-primary/5 dark:bg-primary/5" 
+                        : "border-slate-100 dark:border-white/5"
                     )}
                   >
-                    <Icon className={cn("w-4 h-4", isSelected ? "text-white dark:text-slate-900" : "text-slate-400 group-hover:text-primary")} />
-                    <span className="text-xs font-bold">{platform.label}</span>
+                    {/* Group Header */}
+                    <div className="p-4 flex items-center gap-3 border-b border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02]">
+                      <div className={cn("p-2 rounded-xl text-white shadow-sm", group.color)}>
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="font-black text-sm tracking-tight text-slate-900 dark:text-white uppercase">
+                        {group.platform}
+                      </span>
+                    </div>
+                    
+                    {/* Content Types */}
+                    <div className="p-4 flex flex-wrap gap-2">
+                      {group.types.map((type) => {
+                        const isSelected = field.value?.includes(type.id);
+                        return (
+                          <button
+                            key={type.id}
+                            type="button"
+                            onClick={() => togglePlatform(type.id)}
+                            className={cn(
+                              "px-4 py-2 rounded-lg text-xs font-bold transition-all border-2 select-none cursor-pointer",
+                              isSelected
+                                ? "bg-slate-900 border-slate-900 text-white shadow-md dark:bg-white dark:border-white dark:text-slate-900"
+                                : "bg-white dark:bg-white/5 border-slate-100 dark:border-white/10 text-slate-500 hover:border-primary/30 hover:text-primary"
+                            )}
+                          >
+                            {type.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 );
               })}
