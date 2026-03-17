@@ -6,12 +6,17 @@ export const jobService = {
         const response = await apiClient<Job[] | { data: Job[] }>('/agency/jobs');
         return Array.isArray(response) ? response : response.data;
     },
-    getById: (id: number) => apiClient<Job>(`/agency/jobs/${id}`),
-    create: (data: Partial<Job>) =>
-        apiClient<Job>('/agency/jobs', {
+    getById: async (id: number) => {
+        const response = await apiClient<Job | { data: Job }>(`/agency/jobs/${id}`);
+        return 'data' in response ? response.data : response;
+    },
+    create: async (data: Partial<Job>) => {
+        const response = await apiClient<Job | { data: Job }>('/agency/jobs', {
             method: 'POST',
             body: JSON.stringify(data),
-        }),
+        });
+        return 'data' in response ? response.data : response;
+    },
     getStats: () => apiClient<{
         activeJobs: { value: number; trend: number };
         draftJobs: { value: number; trend: number };
@@ -19,11 +24,13 @@ export const jobService = {
         pendingPayment: { value: number; trend: number };
     }>('/agency/jobs/stats'),
 
-    update: (id: number, data: Partial<Job>) =>
-        apiClient<Job>(`/agency/jobs/${id}`, {
+    update: async (id: number, data: Partial<Job>) => {
+        const response = await apiClient<Job | { data: Job }>(`/agency/jobs/${id}`, {
             method: 'PATCH',
             body: JSON.stringify(data),
-        }),
+        });
+        return 'data' in response ? response.data : response;
+    },
     delete: (id: number) =>
         apiClient<{ message: string }>(`/agency/jobs/${id}`, {
             method: 'DELETE',

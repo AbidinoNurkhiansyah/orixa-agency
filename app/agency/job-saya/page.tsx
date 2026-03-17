@@ -17,7 +17,12 @@ export default function MyJobsPage() {
 
   return (
     <div className="pt-1">
-      <JobListTable jobs={jobs} isLoading={isLoading} error={error} />
+      <JobListTable 
+        jobs={jobs} 
+        isLoading={isLoading} 
+        error={error} 
+        basePath="/agency/job-saya"
+      />
     </div>
   );
 }

@@ -26,7 +26,8 @@ export const adminService = {
     },
 
     getAllJobs: async () => {
-        return apiClient<Job[]>('/admin/jobs');
+        const response = await apiClient<Job[] | { data: Job[] }>('/admin/jobs');
+        return Array.isArray(response) ? response : response.data;
     },
 
     getJobsMonthlyStats: async () => {
@@ -38,13 +39,15 @@ export const adminService = {
     },
 
     getJobById: async (id: number) => {
-        return apiClient<Job>(`/admin/jobs/${id}`);
+        const response = await apiClient<Job | { data: Job }>(`/admin/jobs/${id}`);
+        return 'data' in response ? response.data : response;
     },
     updateStatus: async (id: number, status: string) => {
-        return apiClient<Job>(`/admin/jobs/${id}/status`, {
+        const response = await apiClient<Job | { data: Job }>(`/admin/jobs/${id}/status`, {
             method: 'PATCH',
             body: JSON.stringify({ status }),
         });
+        return 'data' in response ? response.data : response;
     },
 
     // User/Agency management
