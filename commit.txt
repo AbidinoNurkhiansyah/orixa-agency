@@ -128,3 +128,9 @@ COMMIT 62: Backend API & Validation Update for Extended Social Data
 --------------------------------------------------------------------------------
 git add orixa-backend/app/Http/Requests/Talent/CreateTalentRequest.php orixa-backend/app/Http/Requests/Talent/UpdateTalentRequest.php commit.txt
 git commit -m "feat(api): expand talent social media validation rules to support new platforms and engagement metrics"
+
+--------------------------------------------------------------------------------
+COMMIT 63: Step Personal UI Polish & Hover States
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-wizard/step-personal.tsx commit.txt
+git commit -m "style(agency): refine hover states and improve personal step wizard UI aesthetics"

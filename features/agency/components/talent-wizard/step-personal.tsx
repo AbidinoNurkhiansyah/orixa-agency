@@ -382,7 +382,7 @@ export const StepPersonal = () => {
               <Button
                 variant="outline"
                 onClick={() => setIsDialogOpen(false)}
-                className="rounded-xl"
+                className="rounded-xl cursor-pointer hover:bg-slate-500 hover:text-white hover:border-slate-500 transition-colors"
               >
                 Cancel
               </Button>
@@ -391,7 +391,7 @@ export const StepPersonal = () => {
                 disabled={
                   createOccupationMutation.isPending || !newJobName.trim()
                 }
-                className="rounded-xl bg-primary text-white hover:bg-primary/90"
+                className="rounded-xl bg-primary text-white hover:bg-primary/90 cursor-pointer"
               >
                 {createOccupationMutation.isPending ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -743,7 +743,7 @@ export const StepPersonal = () => {
                     <img
                       src={qrUrl}
                       alt="Payment QR Preview"
-                      className="max-h-full max-w-full object-contain rounded-lg shadow-sm"
+                      className="max-h-full max-w-full object-contain shadow-sm"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-2xl">
                       <span className="text-white text-[10px] font-bold uppercase tracking-wider">
