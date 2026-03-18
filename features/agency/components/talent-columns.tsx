@@ -113,4 +113,35 @@ export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
       );
     },
   },
+  {
+    id: "actions",
+    header: "Aksi",
+    cell: ({ row }) => {
+      const talentId = row.original.user_id;
+      return (
+        <div
+          className="flex items-center gap-2"
+          onClick={(e) => e.stopPropagation()} // Prevent row click when clicking actions
+        >
+          <a
+            href={`/agency/management-talent/${talentId}/edit`}
+            className="text-xs font-bold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center"
+          >
+            Edit
+          </a>
+          <button
+            onClick={() => {
+              if (confirm("Apakah Anda yakin ingin menghapus talent ini?")) {
+                console.log("Delete talent", talentId);
+                // TODO: Implement delete API call
+              }
+            }}
+            className="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center"
+          >
+            Delete
+          </button>
+        </div>
+      );
+    },
+  },
 ];
