@@ -188,3 +188,22 @@ COMMIT 72: Core Backend API Infrastructure
 --------------------------------------------------------------------------------
 git add orixa-api/ commit.txt
 git commit -m "feat(api): implement core backend infrastructure for recruitment module"
+
+--------------------------------------------------------------------------------
+COMMIT 73: Backend Directory Restructure
+--------------------------------------------------------------------------------
+git rm -r orixa-api
+git add orixa-backend/ commit.txt
+git commit -m "chore: migrate backend directory from orixa-api to orixa-backend"
+
+--------------------------------------------------------------------------------
+COMMIT 74: Talent Premium Detail Page & Social Accordion
+--------------------------------------------------------------------------------
+git add app/agency/management-talent/[id]/page.tsx commit.txt
+git commit -m "feat(agency): implement premium 3-column metric cards and framer-motion accordion for social media details"
+
+--------------------------------------------------------------------------------
+COMMIT 75: Talent List Actions & Form Cleanup
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-columns.tsx features/agency/components/talent-form.tsx commit.txt
+git commit -m "feat(agency): add edit and delete actions to talent list and clean up unused imports in form"
