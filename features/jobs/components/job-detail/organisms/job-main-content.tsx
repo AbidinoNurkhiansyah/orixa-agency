@@ -1,6 +1,6 @@
 import { Job } from '@/types';
 import { SectionWrapper } from '../molecules/section-wrapper';
-import { Info, ClipboardList, PenTool, MapPin, Timer, Gift, Globe } from 'lucide-react';
+import { Info, ClipboardList, PenTool, MapPin, Timer, Gift } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
@@ -98,39 +98,7 @@ export function JobMainContent({ job }: JobMainContentProps) {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper 
-        icon={Globe} 
-        title="Link Referensi" 
-        iconBg="bg-slate-500/10 text-slate-500"
-      >
-        <div className="p-8 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-col gap-3">
-          {job.related_links && job.related_links.length > 0 ? (
-            job.related_links.map((link, i) => (
-              <a 
-                key={i} 
-                href={link.url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 p-4 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5 hover:border-primary/30 hover:bg-primary/5 transition-all group"
-              >
-                <div className="w-10 h-10 rounded-lg bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 flex items-center justify-center group-hover:bg-primary/10 group-hover:border-primary/20 transition-colors">
-                   <Globe className="w-5 h-5 text-slate-400 group-hover:text-primary transition-colors" />
-                </div>
-                <div className="flex flex-col">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Link #{i + 1}</span>
-                   <span className="text-sm font-bold text-slate-600 dark:text-slate-300 truncate max-w-md">
-                     {link.url}
-                   </span>
-                </div>
-              </a>
-            ))
-          ) : (
-            <p className="text-slate-500 dark:text-slate-400 italic text-sm font-medium text-center py-4">
-              Tidak ada link referensi tambahan.
-            </p>
-          )}
-        </div>
-      </SectionWrapper>
+
 
 
     </div>
