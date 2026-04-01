@@ -15,3 +15,9 @@ COMMIT 76: Remove Duplicate Reference Links in Job Detail
 --------------------------------------------------------------------------------
 git add features/jobs/components/job-detail/organisms/job-main-content.tsx commit.txt
 git commit -m "fix(jobs): remove duplicate 'Link Referensi' section and unused import in job-main-content"
+
+--------------------------------------------------------------------------------
+COMMIT 77: Refine Job Detail UI and Jadwal Project Redesign
+--------------------------------------------------------------------------------
+git add features/jobs/components/job-detail/organisms/job-main-content.tsx features/jobs/components/job-detail/organisms/job-sidebar.tsx commit.txt
+git commit -m "style(jobs): refine job detail spacing and redesign project schedule into modern timeline cards"

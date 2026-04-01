@@ -22,10 +22,10 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
   const isVisit = job.job_type === "VISIT";
 
   return (
-    <div className="lg:col-span-4 space-y-6">
+    <div className="lg:col-span-4 space-y-5">
       {/* Visit Information (Now in Sidebar) */}
       {isVisit && (
-        <div className="p-8 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-6">
+        <div className="p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200/60 dark:border-white/10 shadow-sm space-y-5">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-rose-500/10 flex items-center justify-center">
               <MapPin className="w-5 h-5 text-rose-500" />
@@ -106,7 +106,7 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
       )}
 
       {/* Targeting Criteria */}
-      <div className="p-8 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 space-y-6">
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200/60 dark:border-white/10 shadow-sm space-y-5">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center">
             <Target className="w-5 h-5 text-primary" />
@@ -190,7 +190,7 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-100 dark:border-white/10 hover:border-primary hover:shadow-lg transition-all group overflow-hidden"
+              className="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200/60 dark:border-white/10 shadow-sm hover:border-primary/50 hover:shadow-md transition-all group overflow-hidden"
             >
               <LinkIcon className="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors shrink-0" />
               <span className="text-xs font-bold text-slate-600 dark:text-slate-400 truncate">
@@ -199,7 +199,7 @@ export function JobSidebar({ job, role }: JobSidebarProps) {
             </a>
           ))}
           {(job.related_links || []).length === 0 && (
-            <div className="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-white/5 flex items-center justify-center">
+            <div className="p-6 rounded-xl border border-dashed border-slate-200/60 dark:border-white/5 flex items-center justify-center bg-slate-50/50 dark:bg-white/[0.02]">
               <p className="text-xs font-bold text-slate-400 italic">
                 No resources attached
               </p>
