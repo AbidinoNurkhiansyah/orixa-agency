@@ -6,8 +6,15 @@ import { TalentUser } from "@/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { format } from "date-fns";
 import { id } from "date-fns/locale";
+import Link from "next/link";
 
-export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
+interface TalentColumnsOptions {
+  onDelete?: (talentId: number, talentName: string) => void;
+}
+
+export const getTalentColumns = (
+  options?: TalentColumnsOptions,
+): ColumnDef<TalentUser>[] => [
   {
     id: "no",
     header: "No",
@@ -118,25 +125,21 @@ export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
     header: "Aksi",
     cell: ({ row }) => {
       const talentId = row.original.user_id;
+      const talentName = row.original.username || "this talent";
       return (
         <div
           className="flex items-center gap-2"
-          onClick={(e) => e.stopPropagation()} // Prevent row click when clicking actions
+          onClick={(e) => e.stopPropagation()}
         >
-          <a
+          <Link
             href={`/agency/management-talent/${talentId}/edit`}
             className="text-xs font-bold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center"
           >
             Edit
-          </a>
+          </Link>
           <button
-            onClick={() => {
-              if (confirm("Apakah Anda yakin ingin menghapus talent ini?")) {
-                console.log("Delete talent", talentId);
-                // TODO: Implement delete API call
-              }
-            }}
-            className="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center"
+            onClick={() => options?.onDelete?.(talentId, talentName)}
+            className="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center cursor-pointer"
           >
             Delete
           </button>

@@ -21,3 +21,21 @@ COMMIT 77: Refine Job Detail UI and Jadwal Project Redesign
 --------------------------------------------------------------------------------
 git add features/jobs/components/job-detail/organisms/job-main-content.tsx features/jobs/components/job-detail/organisms/job-sidebar.tsx commit.txt
 git commit -m "style(jobs): refine job detail spacing and redesign project schedule into modern timeline cards"
+
+--------------------------------------------------------------------------------
+COMMIT 78: Talent Edit Page & Delete Confirmation Dialog
+--------------------------------------------------------------------------------
+git add app/agency/management-talent/[id]/edit/page.tsx features/agency/components/talent-columns.tsx features/agency/components/talent-list-table.tsx commit.txt
+git commit -m "feat(agency): create talent edit page, replace browser confirm with AlertDialog, and wire up delete API"
+
+--------------------------------------------------------------------------------
+COMMIT 79: Add Back Buttons to Talent Add & Edit Pages
+--------------------------------------------------------------------------------
+git add app/agency/management-talent/add/page.tsx commit.txt
+git commit -m "style(agency): add back-to-list navigation button on talent add and edit pages"
+
+--------------------------------------------------------------------------------
+COMMIT 80: Redesign Talent Detail Page - Minimalist Professional
+--------------------------------------------------------------------------------
+git add app/agency/management-talent/[id]/page.tsx commit.txt
+git commit -m "style(agency): redesign talent detail page with minimalist layout, remove gradients, consolidate profile header"
