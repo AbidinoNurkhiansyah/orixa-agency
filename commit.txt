@@ -39,3 +39,15 @@ COMMIT 80: Redesign Talent Detail Page - Minimalist Professional
 --------------------------------------------------------------------------------
 git add app/agency/management-talent/[id]/page.tsx commit.txt
 git commit -m "style(agency): redesign talent detail page with minimalist layout, remove gradients, consolidate profile header"
+
+--------------------------------------------------------------------------------
+COMMIT 81: Refactor Talent Detail Page into Sub-Components
+--------------------------------------------------------------------------------
+git add app/agency/management-talent/[id]/page.tsx app/agency/management-talent/[id]/edit/page.tsx features/agency/components/talent-detail/ commit.txt
+git commit -m "refactor(agency): extract InfoRow, SocialAccordion, and platform utils from talent detail page (561 to 199 lines)"
+
+--------------------------------------------------------------------------------
+COMMIT 82: Improve Talent Table Columns UX
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-columns.tsx commit.txt
+git commit -m "style(agency): show all platforms and niches as badges, remove accumulated followers column, center-align headers"

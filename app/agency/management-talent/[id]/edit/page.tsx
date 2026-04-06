@@ -65,8 +65,10 @@ export default function EditTalentPage() {
           onClick={() => router.push("/agency/management-talent")}
           className="group flex items-center gap-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors w-fit pl-0 hover:bg-transparent cursor-pointer"
         >
-          <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-          <span className="font-medium">Back to Management</span>
+          <ArrowLeft className="w-5 h-5 transition-transform group-hover:text-primary" />
+          <span className="font-medium group-hover:text-primary">
+            Back to Management
+          </span>
         </Button>
       </div>
       <TalentForm initialData={talent} isEdit />
