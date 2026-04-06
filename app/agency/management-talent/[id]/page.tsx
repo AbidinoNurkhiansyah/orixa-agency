@@ -55,7 +55,18 @@ export default function DetailTalentPage() {
 
   const profile = talent.talentProfile;
   const initials = (talent.username || "??").substring(0, 2).toUpperCase();
-  const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${talent.username}`;
+  let avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${talent.username}`;
+
+  if (profile?.profile_photo_path) {
+    if (profile.profile_photo_path.startsWith("http")) {
+      avatarUrl = profile.profile_photo_path;
+    } else {
+      const storageUrl =
+        process.env.NEXT_PUBLIC_API_URL?.replace("/api", "/storage") ||
+        "http://127.0.0.1:8000/storage";
+      avatarUrl = `${storageUrl}/${profile.profile_photo_path}`;
+    }
+  }
   const location = [profile?.domicile, profile?.regency, profile?.province].filter(Boolean).join(", ") || undefined;
 
   return (

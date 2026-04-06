@@ -51,3 +51,9 @@ COMMIT 82: Improve Talent Table Columns UX
 --------------------------------------------------------------------------------
 git add features/agency/components/talent-columns.tsx commit.txt
 git commit -m "style(agency): show all platforms and niches as badges, remove accumulated followers column, center-align headers"
+
+--------------------------------------------------------------------------------
+COMMIT 83: Feature - Add Profile Photo Upload
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-wizard/step-personal.tsx features/agency/components/talent-wizard/schema.ts features/agency/components/talent-form.tsx features/agency/components/talent-columns.tsx app/agency/management-talent/[id]/page.tsx app/agency/management-talent/[id]/edit/page.tsx types/user.ts commit.txt
+git commit -m "feat(agency): add profile photo upload with dicebear fallback on talent detail and list table, restructure form layout to 2 columns"

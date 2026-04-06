@@ -50,6 +50,7 @@ export interface TalentProfile {
     payout_account_number?: string;
     payout_name?: string;
     payout_qr_path?: string;
+    profile_photo_path?: string;
     domicile?: string;
     province?: string;
     regency?: string;
