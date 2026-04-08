@@ -28,8 +28,8 @@ export const JobFilters = ({
   setSearchQuery,
 }: JobFiltersProps) => {
   return (
-    <div className="flex flex-row items-center justify-end gap-2 sm:gap-3 w-full border-b pb-3 md:pb-0 md:border-none border-slate-100 dark:border-white/5">
-      <div className="relative flex-1 md:flex-none md:w-64 group">
+    <div className="flex flex-nowrap items-center justify-end gap-2 sm:gap-3 w-full border-b pb-3 md:pb-0 md:border-none border-slate-100 dark:border-white/5 min-w-0">
+      <div className="relative flex-1 md:flex-none md:w-64 group min-w-0">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary transition-colors" />
         <Input
           placeholder="Cari nama project..."

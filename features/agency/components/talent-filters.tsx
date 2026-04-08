@@ -27,8 +27,8 @@ export const TalentFilters = ({
   setStatusFilter,
 }: TalentFiltersProps) => {
   return (
-    <div className="flex flex-col md:flex-row items-center justify-end gap-3">
-      <div className="relative w-full md:w-64 group">
+    <div className="flex flex-nowrap items-center justify-end gap-2 sm:gap-3 w-full border-b pb-3 md:pb-0 md:border-none border-slate-100 dark:border-white/5 min-w-0">
+      <div className="relative flex-1 md:flex-none md:w-64 group min-w-0">
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-primary transition-colors" />
         <Input
           placeholder="Cari nama talent..."
@@ -62,10 +62,10 @@ export const TalentFilters = ({
 
       <Button
         asChild
-        className="cursor-pointer text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[12px] h-11 px-6 rounded-xl"
+        className="cursor-pointer flex-shrink-0 text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 shadow-lg shadow-purple-500/20 font-bold text-[11px] md:text-[12px] h-10 md:h-11 px-3 md:px-6 rounded-xl"
       >
         <Link href="/agency/management-talent/add">
-          <Plus className="w-4 h-4 mr-2" /> Tambah Talent
+          <Plus className="w-4 h-4 mr-1 md:mr-2" /> <span className="hidden sm:inline">Tambah Talent</span><span className="sm:hidden">Tambah</span>
         </Link>
       </Button>
     </div>
