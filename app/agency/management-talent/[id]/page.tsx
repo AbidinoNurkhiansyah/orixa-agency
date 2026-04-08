@@ -64,7 +64,7 @@ export default function DetailTalentPage() {
       const storageUrl =
         process.env.NEXT_PUBLIC_API_URL?.replace("/api", "/storage") ||
         "http://127.0.0.1:8000/storage";
-      avatarUrl = `${storageUrl}/${profile.profile_photo_path}`;
+      avatarUrl = `${storageUrl}/${profile.profile_photo_path}?t=${new Date(talent.updated_at).getTime()}`;
     }
   }
   const location = [profile?.domicile, profile?.regency, profile?.province].filter(Boolean).join(", ") || undefined;

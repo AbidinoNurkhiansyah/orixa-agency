@@ -39,6 +39,7 @@ import { StepSocial } from "./talent-wizard/step-social";
 import { StepIndicator } from "./talent-wizard/step-indicator";
 import { motion, AnimatePresence } from "framer-motion";
 import { talentSchema, type TalentFormValues } from "./talent-wizard/schema";
+import { useAuthStore } from "@/store/use-auth-store";
 
 interface TalentFormProps {
   initialData?: TalentUser;
@@ -57,6 +58,7 @@ export const TalentForm = ({
 }: TalentFormProps) => {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const { user: currentUser, setAuth } = useAuthStore();
   const [currentStep, setCurrentStep] = React.useState(1);
   const [loading, setLoading] = React.useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = React.useState(false);
@@ -191,7 +193,26 @@ export const TalentForm = ({
       if (isEdit && initialData) {
         if (!payload.password) delete payload.password;
         await agencyService.updateTalent(initialData.user_id, payload);
+        
+        // Update local auth store if editing self
+        if (currentUser?.user_id === initialData.user_id) {
+          // Merge current user data with updated fields
+          const updatedUser = {
+            ...currentUser,
+            ...payload,
+            // Ensure avatar updates if changed
+            talentProfile: {
+              ...((currentUser as any).talentProfile || {}),
+              profile_photo_path: payload.profile_photo_path || (currentUser as any).talentProfile?.profile_photo_path
+            }
+          };
+          setAuth(updatedUser as any, useAuthStore.getState().token);
+        }
+
         toast.success("Talent updated successfully");
+        
+        // Invalidate specific talent query to force detail page refresh
+        queryClient.invalidateQueries({ queryKey: ["agency-talent", initialData.user_id] });
       } else {
         if (!payload.password) {
           form.setError("password", {
@@ -204,6 +225,7 @@ export const TalentForm = ({
         await agencyService.createTalent(payload);
         toast.success("Talent added successfully");
       }
+
       queryClient.invalidateQueries({ queryKey: ["agency-talents"] });
       router.push("/agency/management-talent");
       router.refresh();
