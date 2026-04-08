@@ -51,23 +51,26 @@ export const StepPersonal = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newJobName, setNewJobName] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const profilePhotoInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
   const selectedProvince = watch("province");
   const selectedRegency = watch("regency");
   const selectedDistrict = watch("district");
   const payoutQrPath = watch("payout_qr_path");
+  const profilePhotoPath = watch("profile_photo_path");
 
   // Determine payout method initial state
   const [payoutMethod, setPayoutMethod] = useState<"bank" | "qr">(
     payoutQrPath ? "qr" : "bank",
   );
   const [qrUrl, setQrUrl] = useState<string | null>(null);
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
 
   // Set initial QR URL if available
   useEffect(() => {
     if (payoutQrPath && !qrUrl) {
-      // If it's already a full URL (from upload response) or a relative path (from DB)
       if (payoutQrPath.startsWith("http")) {
         setQrUrl(payoutQrPath);
       } else {
@@ -78,6 +81,50 @@ export const StepPersonal = () => {
       }
     }
   }, [payoutQrPath, qrUrl]);
+
+  // Set initial profile photo URL if available
+  useEffect(() => {
+    if (profilePhotoPath && !photoUrl) {
+      if (profilePhotoPath.startsWith("http")) {
+        setPhotoUrl(profilePhotoPath);
+      } else {
+        const storageUrl =
+          process.env.NEXT_PUBLIC_API_URL?.replace("/api", "/storage") ||
+          "http://127.0.0.1:8000/storage";
+        setPhotoUrl(`${storageUrl}/${profilePhotoPath}`);
+      }
+    }
+  }, [profilePhotoPath, photoUrl]);
+
+  const handleProfilePhotoUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("File size is too large. Maximum size is 2MB.");
+      if (profilePhotoInputRef.current) profilePhotoInputRef.current.value = "";
+      return;
+    }
+    try {
+      setIsUploadingPhoto(true);
+      const res = await uploadService.uploadFile(file, "profile-photos");
+      setValue("profile_photo_path", res.path);
+      setPhotoUrl(res.url);
+      toast.success("Profile photo uploaded!");
+    } catch (error: any) {
+      toast.error(error.message || "Upload failed");
+    } finally {
+      setIsUploadingPhoto(false);
+    }
+  };
+
+  const handleRemovePhoto = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setValue("profile_photo_path", "");
+    setPhotoUrl(null);
+    if (profilePhotoInputRef.current) profilePhotoInputRef.current.value = "";
+  };
 
   const { data: niches } = useQuery({
     queryKey: ["niches"],
@@ -198,48 +245,113 @@ export const StepPersonal = () => {
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <FormField
-          control={control}
-          name="full_name"
-          render={({ field }) => (
-            <FormItem className="md:col-span-2">
-              <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-                Full Name
-              </FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="Enter your full name"
-                  className="rounded-xl h-12 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm"
-                  {...field}
-                  value={field.value ?? ""}
-                />
-              </FormControl>
-              <FormMessage className="text-[10px]" />
-            </FormItem>
-          )}
-        />
+        {/* Photo (left) + Name & Age (right) */}
+        <div className="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/* Left: Profile Photo */}
+          <div
+            onClick={() => profilePhotoInputRef.current?.click()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            onDrop={async (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              const file = e.dataTransfer.files?.[0];
+              if (file && file.type.startsWith("image/")) {
+                const event = { target: { files: [file] } } as any;
+                handleProfilePhotoUpload(event);
+              }
+            }}
+            className={cn(
+              "relative w-full h-40 rounded-2xl border-2 border-dashed cursor-pointer transition-all overflow-hidden group flex items-center justify-center",
+              photoUrl
+                ? "border-emerald-200 dark:border-emerald-500/20 bg-emerald-50/30 dark:bg-emerald-500/5"
+                : "border-slate-200 dark:border-white/10 bg-slate-50/50 dark:bg-white/5 hover:border-primary/50 hover:bg-primary/5",
+            )}
+          >
+            <input
+              type="file"
+              ref={profilePhotoInputRef}
+              onChange={handleProfilePhotoUpload}
+              className="hidden"
+              accept="image/*"
+            />
 
-        <FormField
-          control={control}
-          name="age"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-                Age
-              </FormLabel>
-              <FormControl>
-                <Input
-                  type="number"
-                  placeholder="25"
-                  className="rounded-xl h-12 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm"
-                  {...field}
-                  value={field.value ?? ""}
+            {isUploadingPhoto ? (
+              <Loader2 className="w-6 h-6 animate-spin text-primary" />
+            ) : photoUrl ? (
+              <>
+                <img
+                  src={photoUrl}
+                  alt="Profile Photo"
+                  className="w-full h-full object-cover"
                 />
-              </FormControl>
-              <FormMessage className="text-[10px]" />
-            </FormItem>
-          )}
-        />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <Upload className="w-5 h-5 text-white" />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleRemovePhoto}
+                  className="absolute -top-1.5 -right-1.5 p-1 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg transition-colors z-10"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </>
+            ) : (
+              <div className="flex flex-col items-center gap-1 text-slate-400 group-hover:text-primary transition-colors">
+                <Upload className="w-5 h-5" />
+                <span className="text-[9px] font-bold uppercase tracking-wider">
+                  Upload Photo
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Right: Full Name & Age stacked */}
+          <div className="flex flex-col gap-4">
+            <FormField
+              control={control}
+              name="full_name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    Full Name
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="Enter your full name"
+                      className="rounded-xl h-12 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-[10px]" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={control}
+              name="age"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    Age
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      placeholder="25"
+                      className="rounded-xl h-12 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="text-[10px]" />
+                </FormItem>
+              )}
+            />
+          </div>
+        </div>
 
         <FormField
           control={control}
@@ -411,7 +523,7 @@ export const StepPersonal = () => {
               <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                 Marital Status
               </FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full rounded-xl h-12 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm cursor-pointer">
                     <SelectValue placeholder="Select Status" />
@@ -435,7 +547,7 @@ export const StepPersonal = () => {
               <FormLabel className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                 Gender
               </FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full rounded-xl h-12 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm cursor-pointer">
                     <SelectValue placeholder="Select Gender" />

@@ -6,8 +6,15 @@ import { TalentUser } from "@/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { format } from "date-fns";
 import { id } from "date-fns/locale";
+import Link from "next/link";
 
-export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
+interface TalentColumnsOptions {
+  onDelete?: (talentId: number, talentName: string) => void;
+}
+
+export const getTalentColumns = (
+  options?: TalentColumnsOptions,
+): ColumnDef<TalentUser>[] => [
   {
     id: "no",
     header: "No",
@@ -23,11 +30,22 @@ export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
   },
   {
     accessorKey: "username",
-    header: "Talent",
+    header: () => <span className="block text-center">Talent</span>,
     cell: ({ row }) => {
       const talent = row.original;
       const initials = (talent.username || "??").substring(0, 2).toUpperCase();
-      const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${talent.username}`;
+      let avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${talent.username}`;
+
+      if (talent.talentProfile?.profile_photo_path) {
+        if (talent.talentProfile.profile_photo_path.startsWith("http")) {
+          avatarUrl = talent.talentProfile.profile_photo_path;
+        } else {
+          const storageUrl =
+            process.env.NEXT_PUBLIC_API_URL?.replace("/api", "/storage") ||
+            "http://127.0.0.1:8000/storage";
+          avatarUrl = `${storageUrl}/${talent.talentProfile.profile_photo_path}`;
+        }
+      }
 
       return (
         <div className="flex items-center gap-3">
@@ -51,41 +69,60 @@ export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
     accessorKey: "talentProfile.platform",
     header: "Platform",
     cell: ({ row }) => {
-      const platform = row.original.talentProfile?.platform || "-";
+      const socialMedia = row.original.talentProfile?.social_media;
+      const platforms = socialMedia?.length
+        ? socialMedia.map((s) => s.platform)
+        : [row.original.talentProfile?.platform].filter(Boolean);
+
+      if (!platforms.length) return <span className="text-slate-400">-</span>;
+
       return (
-        <Badge
-          variant="outline"
-          className="rounded-lg font-bold text-[10px] uppercase tracking-wider py-0.5 px-2 bg-slate-50 border-slate-200 text-slate-600 dark:bg-white/5 dark:border-white/10 dark:text-slate-400"
-        >
-          {platform}
-        </Badge>
+        <div className="flex flex-wrap items-center gap-1">
+          {platforms.map((p) => (
+            <Badge
+              key={p}
+              variant="outline"
+              className="rounded-lg font-bold text-[10px] uppercase tracking-wider py-0.5 px-2 bg-slate-50 border-slate-200 text-slate-600 dark:bg-white/5 dark:border-white/10 dark:text-slate-400"
+            >
+              {p}
+            </Badge>
+          ))}
+        </div>
       );
     },
   },
   {
     accessorKey: "talentProfile.niche",
     header: "Niche",
-    cell: ({ row }) => (
-      <span className="text-sm font-medium text-slate-600 dark:text-slate-400 capitalize">
-        {row.original.talentProfile?.niche || "-"}
-      </span>
-    ),
-  },
-  {
-    accessorKey: "talentProfile.followers",
-    header: "Followers",
     cell: ({ row }) => {
-      const followers = row.original.talentProfile?.followers || 0;
+      const raw = row.original.talentProfile?.niche;
+      if (!raw) return <span className="text-slate-400">-</span>;
+
+      const niches = raw
+        .replace(/[\[\]"]/g, "")
+        .split(",")
+        .map((n) => n.trim())
+        .filter(Boolean);
+
       return (
-        <span className="text-sm font-bold text-slate-900 dark:text-white">
-          {new Intl.NumberFormat("id-ID").format(followers)}
-        </span>
+        <div className="flex flex-wrap items-center gap-1">
+          {niches.map((n) => (
+            <Badge
+              key={n}
+              variant="outline"
+              className="rounded-lg font-bold text-[10px] uppercase tracking-wider py-0.5 px-2 bg-slate-50 border-slate-200 text-slate-600 dark:bg-white/5 dark:border-white/10 dark:text-slate-400"
+            >
+              {n}
+            </Badge>
+          ))}
+        </div>
       );
     },
   },
+
   {
     accessorKey: "status",
-    header: "Status",
+    header: () => <span className="block text-center">Status</span>,
     cell: ({ row }) => {
       const status = row.getValue("status") as string;
       return (
@@ -103,7 +140,7 @@ export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
   },
   {
     accessorKey: "created_at",
-    header: "Terdaftar Pada",
+    header: () => <span className="block text-center">Assigned Date</span>,
     cell: ({ row }) => {
       const date = new Date(row.getValue("created_at"));
       return (
@@ -115,28 +152,24 @@ export const getTalentColumns = (): ColumnDef<TalentUser>[] => [
   },
   {
     id: "actions",
-    header: "Aksi",
+    header: () => <span className="block text-center">Actions</span>,
     cell: ({ row }) => {
       const talentId = row.original.user_id;
+      const talentName = row.original.username || "this talent";
       return (
         <div
-          className="flex items-center gap-2"
-          onClick={(e) => e.stopPropagation()} // Prevent row click when clicking actions
+          className="flex items-center justify-center gap-2"
+          onClick={(e) => e.stopPropagation()}
         >
-          <a
+          <Link
             href={`/agency/management-talent/${talentId}/edit`}
             className="text-xs font-bold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/20 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center"
           >
             Edit
-          </a>
+          </Link>
           <button
-            onClick={() => {
-              if (confirm("Apakah Anda yakin ingin menghapus talent ini?")) {
-                console.log("Delete talent", talentId);
-                // TODO: Implement delete API call
-              }
-            }}
-            className="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center"
+            onClick={() => options?.onDelete?.(talentId, talentName)}
+            className="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 transition-colors px-3 py-1.5 rounded-lg inline-flex items-center cursor-pointer"
           >
             Delete
           </button>

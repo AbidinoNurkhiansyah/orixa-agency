@@ -63,6 +63,7 @@ export const talentSchema = z
     payout_account_number: z.string().optional(),
     payout_name: z.string().optional(),
     payout_qr_path: z.string().optional(),
+    profile_photo_path: z.string().optional(),
     status: z.enum(["ACTIVE", "SUSPENDED"]).optional(),
     social_media: z
       .array(socialMediaSchema)

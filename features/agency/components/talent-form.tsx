@@ -93,6 +93,7 @@ export const TalentForm = ({
         initialData?.talentProfile?.payout_account_number || "",
       payout_name: initialData?.talentProfile?.payout_name || "",
       payout_qr_path: initialData?.talentProfile?.payout_qr_path || "",
+      profile_photo_path: initialData?.talentProfile?.profile_photo_path || "",
       status: initialData?.status === "ACTIVE" ? "ACTIVE" : "SUSPENDED",
       social_media:
         (initialData?.talentProfile?.social_media as any) ||
