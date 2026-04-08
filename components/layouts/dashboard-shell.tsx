@@ -47,9 +47,9 @@ export function DashboardShell({ children, role, items }: DashboardShellProps) {
       {/* Main Content */}
       <main
         className={cn(
-          "flex-1 min-h-screen transition-[margin] duration-300 ease-in-out flex flex-col p-4 gap-4 overflow-x-clip",
-          isSidebarOpen ? "md:ml-[17.3rem]" : "md:ml-[6.3rem]",
+          "flex-1 min-h-screen transition-[margin] duration-300 ease-in-out flex flex-col p-4 gap-4 overflow-x-clip min-w-0 w-full",
           "ml-0",
+          isSidebarOpen ? "md:ml-[17.3rem]" : "md:ml-[6.3rem]"
         )}
       >
         <DashboardHeader

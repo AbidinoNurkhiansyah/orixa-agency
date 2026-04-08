@@ -57,3 +57,21 @@ COMMIT 83: Feature - Add Profile Photo Upload
 --------------------------------------------------------------------------------
 git add features/agency/components/talent-wizard/step-personal.tsx features/agency/components/talent-wizard/schema.ts features/agency/components/talent-form.tsx features/agency/components/talent-columns.tsx app/agency/management-talent/[id]/page.tsx app/agency/management-talent/[id]/edit/page.tsx types/user.ts commit.txt
 git commit -m "feat(agency): add profile photo upload with dicebear fallback on talent detail and list table, restructure form layout to 2 columns"
+
+--------------------------------------------------------------------------------
+COMMIT 84: Resolve Unequal Dashboard Margins
+--------------------------------------------------------------------------------
+git add components/layouts/dashboard-shell.tsx components/layouts/navbar/dashboard-header.tsx commit.txt
+git commit -m "fix(layout): resolve unequal horizontal margins by preventing flexbox overflow in dashboard shell"
+
+--------------------------------------------------------------------------------
+COMMIT 85: Redesign Responsive Filter Rows
+--------------------------------------------------------------------------------
+git add features/jobs/components/job-filters.tsx features/agency/components/talent-filters.tsx commit.txt
+git commit -m "style(filters): redesign job and talent filter rows as single elegant flex-row on mobile"
+
+--------------------------------------------------------------------------------
+COMMIT 86: Talent State Sync & Image Cache-Busting
+--------------------------------------------------------------------------------
+git add features/agency/components/talent-form.tsx app/agency/management-talent/[id]/page.tsx commit.txt
+git commit -m "fix(agency): implement targeted React Query invalidation and profile photo cache-busting"
