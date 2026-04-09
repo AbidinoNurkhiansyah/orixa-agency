@@ -9,6 +9,7 @@ import {
   Target, Smartphone, Pencil,
 } from "lucide-react";
 import { agencyService } from "@/services/agency-service";
+import type { TalentSocialMedia } from "@/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { InfoRow } from "@/features/agency/components/talent-detail/info-row";
 import { SocialAccordion } from "@/features/agency/components/talent-detail/social-accordion";
+import { PlatformIcon } from "@/features/agency/components/talent-detail/platform-utils";
 
 export default function DetailTalentPage() {
   const { id } = useParams();
@@ -123,14 +125,33 @@ export default function DetailTalentPage() {
               {profile?.niche && (
                 <StatPill icon={Target} text={profile.niche.replace(/[\[\]"]/g, "").split(",").slice(0, 2).join(", ")} />
               )}
-              {profile?.platform && <StatPill icon={Smartphone} text={profile.platform} />}
-              <div className="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-lg">
-                <Users className="w-3.5 h-3.5 text-slate-400" />
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {new Intl.NumberFormat("id-ID", { notation: "compact", maximumFractionDigits: 1 }).format(profile?.followers || 0)}
-                </span>
-                <span className="text-slate-500 font-medium">followers</span>
-              </div>
+
+              {/* Per-platform followers from social_media */}
+              {profile?.social_media && profile.social_media.length > 0 ? (
+                profile.social_media.map((sm: TalentSocialMedia) => (
+                  <div
+                    key={sm.social_media_id}
+                    className="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-lg"
+                  >
+                    <PlatformIcon platform={sm.platform} className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {new Intl.NumberFormat("id-ID", { notation: "compact", maximumFractionDigits: 1 }).format(sm.followers_count || 0)}
+                    </span>
+                  </div>
+                ))
+              ) : (
+                /* Fallback to flat fields if no social_media */
+                <>
+                  {profile?.platform && <StatPill icon={Smartphone} text={profile.platform} />}
+                  <div className="flex items-center gap-1.5 text-xs bg-slate-50 dark:bg-white/5 px-3 py-1.5 rounded-lg">
+                    <Users className="w-3.5 h-3.5 text-slate-400" />
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {new Intl.NumberFormat("id-ID", { notation: "compact", maximumFractionDigits: 1 }).format(profile?.followers || 0)}
+                    </span>
+                    <span className="text-slate-500 font-medium">followers</span>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -155,15 +176,17 @@ export default function DetailTalentPage() {
                 <InfoRow icon={CreditCard} label="Account No." value={profile.payout_account_number} mono />
                 <InfoRow icon={User} label="Account Name" value={profile.payout_name} capitalize />
                 {profile.payout_qr_path && (
-                  <div className="pt-3">
-                    <a
-                      href={`http://localhost:8000/storage/${profile.payout_qr_path.replace("public/", "")}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 text-xs font-bold text-primary hover:underline"
-                    >
-                      <ScanLine className="w-3.5 h-3.5" /> View QRIS / Barcode
-                    </a>
+                  <div className="pt-3 border-t border-slate-100 dark:border-white/5 mt-3">
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                      <ScanLine className="w-3 h-3" /> QRIS / Barcode
+                    </div>
+                    <div className="rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden bg-white dark:bg-white/5 p-2">
+                      <img
+                        src={`http://localhost:8000/storage/${profile.payout_qr_path.replace("public/", "")}`}
+                        alt="QRIS / Barcode"
+                        className="w-full max-w-[200px] h-auto rounded-lg mx-auto"
+                      />
+                    </div>
                   </div>
                 )}
               </>
