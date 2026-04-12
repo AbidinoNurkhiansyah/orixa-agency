@@ -72,7 +72,7 @@ export default function EditJobPage() {
         </div>
       ) : (
         <div className="bg-white dark:bg-[#12121a] rounded-2xl border border-slate-200 dark:border-white/5 shadow-sm p-8 min-h-[600px]">
-          <CreateJobWizard isEdit={true} job={job} />
+          <CreateJobWizard isEdit={true} job={job} basePath="/agency/job-saya" />
         </div>
       )}
     </div>

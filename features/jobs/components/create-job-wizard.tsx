@@ -42,9 +42,14 @@ import { Job } from "@/types";
 interface CreateJobWizardProps {
   isEdit?: boolean;
   job?: Job;
+  basePath?: string;
 }
 
-export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
+export function CreateJobWizard({ 
+  isEdit = false, 
+  job, 
+  basePath = "/client/job-saya" 
+}: CreateJobWizardProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [currentStep, setCurrentStep] = useState(1);
@@ -84,7 +89,6 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
       caption_rules: job?.caption_rules || "",
       location: (job?.location as any) || [],
       visit_time: (job?.visit_time as any) || [],
-      talent_domicile: (job?.talent_domicile as any) || [],
     },
   });
 
@@ -114,7 +118,7 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
           "gender_target",
         ];
         if (form.getValues("job_type") === "VISIT") {
-          fieldsToValidate.push("location", "visit_time", "talent_domicile");
+          fieldsToValidate.push("location", "visit_time");
         }
         break;
       case 4:
@@ -178,11 +182,19 @@ export function CreateJobWizard({ isEdit = false, job }: CreateJobWizardProps) {
       }
 
       form.reset();
-      queryClient.invalidateQueries({ queryKey: ["client-jobs"] });
+      
+      // Invalidate relevant queries
+      const queryKeys = basePath.includes('admin') ? ['admin-jobs'] : 
+                       basePath.includes('agency') ? ['agency-jobs'] : ['client-jobs'];
+      
+      queryClient.invalidateQueries({ queryKey: queryKeys });
+      
       if (isEdit && job) {
         queryClient.invalidateQueries({ queryKey: ["job", job.job_id] });
+        router.push(`${basePath}/${job.job_id}`);
+      } else {
+        router.push(basePath);
       }
-      router.push("/client/job-saya");
     } catch (error: any) {
       console.error("Error submitting job:", error);
       toast.error(
