@@ -29,9 +29,10 @@ import type { Job } from '@/types';
 interface ActionCellProps {
   job: Job;
   isAdmin?: boolean;
+  basePath?: string;
 }
 
-export const ActionCell = ({ job, isAdmin = false }: ActionCellProps) => {
+export const ActionCell = ({ job, isAdmin = false, basePath }: ActionCellProps) => {
   const queryClient = useQueryClient();
   const [showDeleteDialog, setShowDeleteDialog] = React.useState(false);
   const isDraft = job.status === 'DRAFT';
@@ -48,7 +49,7 @@ export const ActionCell = ({ job, isAdmin = false }: ActionCellProps) => {
     }
   });
 
-  const baseRoute = isAdmin ? '/admin/semua-job' : '/client/job-saya';
+  const baseRoute = basePath || (isAdmin ? '/admin/semua-job' : '/client/job-saya');
 
   return (
     <div onClick={(e) => e.stopPropagation()}>

@@ -59,7 +59,7 @@ export const JobListTable = ({
   const [statusFilter, setStatusFilter] = React.useState<string>("ALL")
   const [searchQuery, setSearchQuery] = React.useState<string>("");
 
-  const columns = React.useMemo(() => getJobColumns(isAdmin), [isAdmin]);
+  const columns = React.useMemo(() => getJobColumns(isAdmin, basePath), [isAdmin, basePath]);
 
   const table = useReactTable({
     data: jobs || [],

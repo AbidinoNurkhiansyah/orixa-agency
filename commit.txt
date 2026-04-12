@@ -79,7 +79,7 @@ git commit -m "fix(agency): implement targeted React Query invalidation and prof
 --------------------------------------------------------------------------------
 COMMIT 87: Talent Detail - Per-Platform Followers & Inline QRIS
 --------------------------------------------------------------------------------
-git add app/agency/management-talent/[id]/page.tsx commit.txt
+git add app/agency/management-talent/[id]/page.
 git commit -m "fix(agency): show per-platform follower pills from social_media data and display QRIS image inline"
 
 --------------------------------------------------------------------------------
@@ -93,3 +93,21 @@ COMMIT 89: Remove talent_domicile from Job Wizard
 --------------------------------------------------------------------------------
 git add features/jobs/components/wizard/step-1-basic.tsx features/jobs/schemas/job-schema.ts commit.txt
 git commit -m "refactor(jobs): remove talent_domicile field from wizard and validation schema"
+
+--------------------------------------------------------------------------------
+COMMIT 90: Fix Job ActionCell Redirection
+--------------------------------------------------------------------------------
+git add features/jobs/components/action-cell.tsx features/jobs/components/job-columns.tsx features/jobs/components/job-list-table.tsx commit.txt
+git commit -m "fix(jobs): pass basePath to ActionCell to ensure 'Edit Project' links use correct dashboard routes"
+
+--------------------------------------------------------------------------------
+COMMIT 91: Niche Multi-Select Combobox & Badges
+--------------------------------------------------------------------------------
+git add features/jobs/components/wizard/step-3-targeting.tsx commit.txt
+git commit -m "feat(jobs): replace niche selection buttons with searchable multi-select Combobox and badges"
+
+--------------------------------------------------------------------------------
+COMMIT 92: Fix Wizard Redirection & Query Invalidation
+--------------------------------------------------------------------------------
+git add features/jobs/components/create-job-wizard.tsx app/agency/job-saya/[id]/edit/page.tsx commit.txt
+git commit -m "fix(jobs): dynamic wizard redirection and targeted query invalidation based on user role"

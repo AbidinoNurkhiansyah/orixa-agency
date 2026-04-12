@@ -12,7 +12,10 @@ import { ActionCell } from "./action-cell";
 import { cn } from "@/lib/utils";
 import type { Job } from "@/types";
 
-export const getJobColumns = (isAdmin: boolean = false): ColumnDef<Job>[] => [
+export const getJobColumns = (
+  isAdmin: boolean = false,
+  basePath?: string,
+): ColumnDef<Job>[] => [
   {
     id: "index",
     header: () => (
@@ -166,6 +169,8 @@ export const getJobColumns = (isAdmin: boolean = false): ColumnDef<Job>[] => [
   {
     id: "actions",
     enableHiding: false,
-    cell: ({ row }) => <ActionCell job={row.original} isAdmin={isAdmin} />,
+    cell: ({ row }) => (
+      <ActionCell job={row.original} isAdmin={isAdmin} basePath={basePath} />
+    ),
   },
 ];
