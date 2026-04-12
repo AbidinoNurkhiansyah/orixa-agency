@@ -40,7 +40,6 @@ export const jobSchema = z.object({
     // Visit & Hybrid specifics
     location: z.array(z.string()).optional(),
     visit_time: z.array(z.string()).optional(),
-    talent_domicile: z.array(z.string()).optional(),
 }).superRefine((data, ctx) => {
     if (data.job_type === 'VISIT') {
         if (!data.location || data.location.length === 0) {
@@ -55,13 +54,6 @@ export const jobSchema = z.object({
                 code: z.ZodIssueCode.custom,
                 message: "Pilih minimal satu waktu visit",
                 path: ["visit_time"],
-            });
-        }
-        if (!data.talent_domicile || data.talent_domicile.length === 0) {
-            ctx.addIssue({
-                code: z.ZodIssueCode.custom,
-                message: "Pilih minimal satu domisili talent",
-                path: ["talent_domicile"],
             });
         }
     }
@@ -91,6 +83,5 @@ export interface JobFormValues {
     caption_rules: string;
     location?: string[];
     visit_time?: string[];
-    talent_domicile?: string[];
 }
 
