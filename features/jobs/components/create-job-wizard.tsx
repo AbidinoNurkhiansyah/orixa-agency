@@ -191,7 +191,7 @@ export function CreateJobWizard({
       
       if (isEdit && job) {
         queryClient.invalidateQueries({ queryKey: ["job", job.job_id] });
-        router.push(`${basePath}/${job.job_id}`);
+        router.replace(`${basePath}/${job.job_id}`);
       } else {
         router.push(basePath);
       }

@@ -111,3 +111,9 @@ COMMIT 92: Fix Wizard Redirection & Query Invalidation
 --------------------------------------------------------------------------------
 git add features/jobs/components/create-job-wizard.tsx app/agency/job-saya/[id]/edit/page.tsx commit.txt
 git commit -m "fix(jobs): dynamic wizard redirection and targeted query invalidation based on user role"
+
+--------------------------------------------------------------------------------
+COMMIT 93: Fix Back Button History & UI Polish
+--------------------------------------------------------------------------------
+git add features/jobs/components/create-job-wizard.tsx features/jobs/components/wizard/step-3-targeting.tsx commit.txt
+git commit -m "fix(jobs): use router.replace on wizard success to fix back button history and add minor UI polish"

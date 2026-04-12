@@ -117,18 +117,21 @@ export function StepTargeting() {
                             aria-expanded={open}
                             className={cn(
                               "w-full justify-between h-12 bg-white dark:bg-white/5 rounded-xl border-slate-200 dark:border-white/10 px-4 text-sm font-bold transition-all duration-200",
-                              "hover:bg-slate-50 dark:hover:bg-white/10 hover:border-primary/50 hover:shadow-sm",
-                              open && "ring-2 ring-primary/20 border-primary bg-slate-50 dark:bg-white/10",
+                              "hover:bg-slate-50 dark:hover:bg-white/10 hover:border-primary/50 hover:shadow-sm cursor-pointer",
+                              open &&
+                                "ring-2 ring-primary/20 border-primary bg-slate-50 dark:bg-white/10",
                               !field.value && "text-slate-400 font-medium",
                             )}
                           >
                             {selectedNiches.length > 0
                               ? `${selectedNiches.length} Niche Terpilih`
                               : "Pilih kategori niche..."}
-                            <ChevronsUpDown className={cn(
-                              "ml-2 h-4 w-4 shrink-0 transition-transform duration-200 opacity-50",
-                              open && "rotate-180 opacity-100 text-primary"
-                            )} />
+                            <ChevronsUpDown
+                              className={cn(
+                                "ml-2 h-4 w-4 shrink-0 transition-transform duration-200 opacity-50",
+                                open && "rotate-180 opacity-100 text-primary",
+                              )}
+                            />
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
