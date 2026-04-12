@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { useFormContext } from "react-hook-form";
 import {
   FormControl,
@@ -10,9 +11,31 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Users, UserCircle2, Users2, Star } from "lucide-react";
+import {
+  Users,
+  UserCircle2,
+  Users2,
+  Star,
+  Check,
+  ChevronsUpDown,
+  X,
+} from "lucide-react";
 import { JobFormValues } from "@/features/jobs/schemas/job-schema";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 
 import { useQuery } from "@tanstack/react-query";
 import { nicheService } from "@/services/niche-service";
@@ -77,38 +100,114 @@ export function StepTargeting() {
             render={({ field }) => {
               const selectedNiches =
                 field.value?.split(", ").filter(Boolean) || [];
+              const [open, setOpen] = React.useState(false);
+
               return (
                 <FormItem className="md:col-span-2">
                   <FormLabel className="text-xs font-bold tracking-wide text-slate-500">
-                    Minat Niche (Bisa Pilih Beberapa)
+                    Minat Niche
                   </FormLabel>
-                  <div className="flex flex-wrap gap-2">
-                    {isLoadingNiches ? (
-                      <div className="flex items-center gap-2 text-slate-400 text-xs font-medium animate-pulse">
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Memuat kategori niche...
-                      </div>
-                    ) : niches && niches.length > 0 ? (
-                      niches.map((niche) => {
-                        const isSelected = selectedNiches.includes(niche.name);
-                        return (
-                          <div
-                            key={niche.niche_id}
-                            onClick={() => toggleNiche(niche.name)}
+                  <div className="space-y-3">
+                    <Popover open={open} onOpenChange={setOpen}>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant="outline"
+                            role="combobox"
+                            aria-expanded={open}
                             className={cn(
-                              "group cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 select-none text-sm font-bold",
-                              isSelected
-                                ? "bg-primary border-primary text-white shadow-md shadow-primary/20"
-                                : "bg-white dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-primary/50 hover:text-primary",
+                              "w-full justify-between h-12 bg-white dark:bg-white/5 rounded-xl border-slate-200 dark:border-white/10 px-4 text-sm font-bold transition-all duration-200",
+                              "hover:bg-slate-50 dark:hover:bg-white/10 hover:border-primary/50 hover:shadow-sm",
+                              open && "ring-2 ring-primary/20 border-primary bg-slate-50 dark:bg-white/10",
+                              !field.value && "text-slate-400 font-medium",
                             )}
                           >
-                            {niche.name}
-                          </div>
-                        );
-                      })
-                    ) : (
-                      <div className="text-slate-400 text-xs italic py-2">
-                        Tidak ada kategori niche yang tersedia.
+                            {selectedNiches.length > 0
+                              ? `${selectedNiches.length} Niche Terpilih`
+                              : "Pilih kategori niche..."}
+                            <ChevronsUpDown className={cn(
+                              "ml-2 h-4 w-4 shrink-0 transition-transform duration-200 opacity-50",
+                              open && "rotate-180 opacity-100 text-primary"
+                            )} />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-[--radix-popover-trigger-width] p-0 rounded-xl border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#12121a]/95 backdrop-blur-md shadow-2xl">
+                        <Command className="bg-transparent">
+                          <CommandInput
+                            placeholder="Cari niche..."
+                            className="h-10 text-xs font-bold"
+                          />
+                          <CommandList>
+                            <CommandEmpty className="py-4 text-center text-xs text-slate-500">
+                              Niche tidak ditemukan.
+                            </CommandEmpty>
+                            <CommandGroup>
+                              {isLoadingNiches ? (
+                                <div className="flex items-center justify-center py-6 gap-2 text-slate-400 text-xs font-medium">
+                                  <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                                  <span>Memuat...</span>
+                                </div>
+                              ) : (
+                                niches?.map((niche) => {
+                                  const isSelected = selectedNiches.includes(
+                                    niche.name,
+                                  );
+                                  return (
+                                    <CommandItem
+                                      key={niche.niche_id}
+                                      value={niche.name}
+                                      onSelect={() => {
+                                        toggleNiche(niche.name);
+                                      }}
+                                      className="flex items-center justify-between py-2.5 px-3 cursor-pointer rounded-lg text-xs font-bold data-[selected=true]:bg-primary/10 data-[selected=true]:text-primary transition-all duration-200"
+                                    >
+                                      <div className="flex items-center gap-2">
+                                        <div
+                                          className={cn(
+                                            "flex h-4 w-4 items-center justify-center rounded border border-slate-300 dark:border-white/20 transition-all duration-300",
+                                            isSelected
+                                              ? "bg-primary border-primary scale-110 shadow-sm shadow-primary/30"
+                                              : "bg-transparent",
+                                          )}
+                                        >
+                                          {isSelected && (
+                                            <Check className="h-3 w-3 text-white animate-in zoom-in-50 duration-300" />
+                                          )}
+                                        </div>
+                                        <span>{niche.name}</span>
+                                      </div>
+                                    </CommandItem>
+                                  );
+                                })
+                              )}
+                            </CommandGroup>
+                          </CommandList>
+                        </Command>
+                      </PopoverContent>
+                    </Popover>
+
+                    {selectedNiches.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 p-3 rounded-xl bg-slate-50 dark:bg-white/5 border border-dashed border-slate-200 dark:border-white/10 transition-all">
+                        {selectedNiches.map((nicheName) => (
+                          <Badge
+                            key={nicheName}
+                            variant="secondary"
+                            className="pl-2.5 pr-1 py-1 rounded-lg bg-white dark:bg-white/10 border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-200 text-[10px] font-bold shadow-sm"
+                          >
+                            {nicheName}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleNiche(nicheName);
+                              }}
+                              className="ml-1 p-0.5 rounded-md hover:bg-rose-500 hover:text-white transition-colors cursor-pointer"
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </Badge>
+                        ))}
                       </div>
                     )}
                   </div>
