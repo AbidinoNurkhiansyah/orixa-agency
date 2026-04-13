@@ -50,6 +50,7 @@ export interface Job {
     client?: {
         username: string;
         email: string;
+        role?: string;
     };
 }
 
