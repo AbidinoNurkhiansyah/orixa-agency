@@ -17,12 +17,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
+import { TimelineFormModal } from "./timeline-form-modal";
 
 interface TimelineBaseProps {
   items: JobTimeline[];
-  role: "ADMIN" | "TALENT" | "AGENCY";
+  role: "ADMIN" | "TALENT" | "AGENCY" | "PIC";
   onUpdateStatus?: (taskId: number, newStatus: JobTimeline["status"]) => void;
-  onEdit?: (task: JobTimeline) => void;
+  jobId: number;
+  isAgencyJob?: boolean;
 }
 
 function StatusNode({
@@ -77,13 +79,17 @@ export function TimelineBase({
   items,
   role,
   onUpdateStatus,
-  onEdit,
+  jobId,
+  isAgencyJob,
 }: TimelineBaseProps) {
   const firstPendingIndex = items.findIndex((t) => t.status !== "DONE");
   const [selectedIndex, setSelectedIndex] = useState(
-    firstPendingIndex >= 0 ? firstPendingIndex : items.length - 1,
+    firstPendingIndex >= 0 ? firstPendingIndex : Math.max(0, items.length - 1),
   );
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedTaskToEdit, setSelectedTaskToEdit] =
+    useState<JobTimeline | null>(null);
 
   // Smooth transition handler for switching tasks
   const handleSelect = (index: number) => {
@@ -109,6 +115,9 @@ export function TimelineBase({
     }, 150);
   };
 
+  const isAgencyOrPic = role === "AGENCY" || role === "PIC";
+  const canManageTimeline = isAgencyJob ? isAgencyOrPic : role === "ADMIN";
+
   if (!items || items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
@@ -118,15 +127,26 @@ export function TimelineBase({
         <p className="text-slate-400 font-medium text-sm">
           Belum ada timeline untuk project ini.
         </p>
-        {role === "ADMIN" && (
+        {canManageTimeline && (
           <Button
             variant="outline"
             size="sm"
-            className="mt-4 rounded-xl text-xs font-semibold"
+            className="mt-4 rounded-xl text-xs font-semibold bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:bg-transparent dark:border-slate-700 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white transition-colors cursor-pointer"
+            onClick={() => {
+              setSelectedTaskToEdit(null);
+              setModalOpen(true);
+            }}
           >
             + Buat Timeline
           </Button>
         )}
+        <TimelineFormModal
+          open={modalOpen}
+          onOpenChange={setModalOpen}
+          jobId={jobId}
+          timelineToEdit={selectedTaskToEdit}
+          role={role}
+        />
       </div>
     );
   }
@@ -191,18 +211,19 @@ export function TimelineBase({
               })
             : "Tanpa deadline"}
         </div>
-        {role !== "AGENCY" && !done && (
+        {canManageTimeline && !done && (
           <div className="flex items-center gap-2 pt-1">
-            {role === "ADMIN" && (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => onEdit?.(item)}
-                className="h-8 w-8 rounded-lg"
-              >
-                <Settings2 className="w-4 h-4 text-slate-400" />
-              </Button>
-            )}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => {
+                setSelectedTaskToEdit(item);
+                setModalOpen(true);
+              }}
+              className="h-8 w-8 rounded-lg"
+            >
+              <Settings2 className="w-4 h-4 text-slate-400" />
+            </Button>
             <Button
               size="sm"
               onClick={() => onUpdateStatus?.(item.job_timeline_id, "DONE")}
@@ -219,6 +240,28 @@ export function TimelineBase({
 
   return (
     <div>
+      {canManageTimeline && items.length > 0 && (
+        <div className="flex justify-end mb-4">
+          <Button
+            variant="outline"
+            size="sm"
+            className="rounded-xl text-xs font-semibold bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:bg-transparent dark:border-slate-700 dark:text-slate-300 dark:hover:bg-white/5 dark:hover:text-white transition-colors cursor-pointer"
+            onClick={() => {
+              setSelectedTaskToEdit(null);
+              setModalOpen(true);
+            }}
+          >
+            + Tambah Task
+          </Button>
+        </div>
+      )}
+      <TimelineFormModal
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        jobId={jobId}
+        timelineToEdit={selectedTaskToEdit}
+        role={role}
+      />
       {/* ==================== MOBILE: Accordion ==================== */}
       <div className="md:hidden">
         <div className="relative">

@@ -8,18 +8,20 @@ import { toast } from "sonner";
 
 interface JobTimelineSectionProps {
   timeline: JobTimeline[];
-  role: "ADMIN" | "TALENT" | "AGENCY";
-  jobId?: number;
+  role: "ADMIN" | "TALENT" | "AGENCY" | "PIC";
+  jobId: number;
+  isAgencyJob?: boolean;
 }
 
 export function JobTimelineSection({
   timeline,
   role,
   jobId,
+  isAgencyJob,
 }: JobTimelineSectionProps) {
   const doneCount = timeline.filter((t) => t.status === "DONE").length;
   const revisionCount = timeline.filter((t) => t.status === "REVISION").length;
-  const progress = Math.round((doneCount / (timeline.length || 1)) * 100);
+  const progress = timeline.length > 0 ? Math.round((doneCount / timeline.length) * 100) : 0;
   const queryClient = useQueryClient();
 
   const updateStatusMutation = useMutation({
@@ -34,6 +36,8 @@ export function JobTimelineSection({
       toast.success("Status timeline berhasil diupdate!");
       queryClient.invalidateQueries({ queryKey: ["client-job"] });
       queryClient.invalidateQueries({ queryKey: ["admin-job"] });
+      queryClient.invalidateQueries({ queryKey: ["agency-job"] });
+      queryClient.invalidateQueries({ queryKey: ["talent-job"] });
     },
     onError: () => {
       toast.error("Gagal mengupdate status timeline.");
@@ -96,6 +100,8 @@ export function JobTimelineSection({
         items={timeline}
         role={role}
         onUpdateStatus={handleUpdateStatus}
+        jobId={jobId}
+        isAgencyJob={isAgencyJob}
       />
     </div>
   );

@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 interface JobDetailViewProps {
   job: Job;
   timeline: JobTimeline[];
-  role: "ADMIN" | "TALENT" | "AGENCY";
+  role: "ADMIN" | "TALENT" | "AGENCY" | "PIC";
 }
 
 export function JobDetailView({ job, timeline, role }: JobDetailViewProps) {
@@ -60,15 +60,16 @@ export function JobDetailView({ job, timeline, role }: JobDetailViewProps) {
             {/* Main Content (Left) */}
             <JobMainContent job={job} />
             {/* Sidebar (Right) */}
-            <JobSidebar job={job} role={role} />
+            <JobSidebar job={job} role={role as any} />
           </div>
         </TabsContent>
 
         <TabsContent value="timeline" className="mt-8">
           <JobTimelineSection
             timeline={timeline}
-            role={role}
+            role={role as any}
             jobId={job.job_id}
+            isAgencyJob={job.client?.role === 'AGENCY'}
           />
         </TabsContent>
       </Tabs>
