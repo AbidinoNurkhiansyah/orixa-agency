@@ -14,6 +14,7 @@ import {
   Settings2,
   Loader2,
   Sparkles,
+  Info,
   GripVertical,
   Pencil,
   X,
@@ -322,8 +323,22 @@ export function TimelineBase({
   }) => {
     const done = item.status === "DONE";
     const revision = item.status === "REVISION";
+    
+    // Check if any previous task is not DONE
+    const hasIncompletePredecessors = items
+      .slice(0, index)
+      .some((t) => t.status !== "DONE");
+
     return (
       <div className="space-y-3">
+        {hasIncompletePredecessors && !done && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-500/5 border border-amber-200 dark:border-amber-500/20 mb-1">
+            <Info className="w-4 h-4 text-amber-500 shrink-0" />
+            <p className="text-[11px] font-medium text-amber-700 dark:text-amber-400 leading-tight">
+              Task ini belum dapat diselesaikan karena ada task sebelumnya yang masih pending.
+            </p>
+          </div>
+        )}
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-bold text-slate-400 tabular-nums">
             {index + 1}/{items.length}
@@ -391,7 +406,13 @@ export function TimelineBase({
               <AlertDialogTrigger asChild>
                 <Button
                   size="sm"
-                  className="h-8 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-semibold px-3 cursor-pointer"
+                  disabled={hasIncompletePredecessors}
+                  className={cn(
+                    "h-8 rounded-lg text-white text-[11px] font-semibold px-3 cursor-pointer",
+                    hasIncompletePredecessors
+                      ? "bg-slate-300 dark:bg-white/10 text-slate-500 dark:text-slate-400"
+                      : "bg-emerald-500 hover:bg-emerald-600"
+                  )}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
                   Tandai Selesai
