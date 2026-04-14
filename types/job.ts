@@ -63,6 +63,7 @@ export interface JobTimeline {
     assigned_user_id?: number;
     due_date?: string;
     status: 'PENDING' | 'DONE' | 'REVISION';
+    sort_order: number;
     created_at: string;
     updated_at: string;
 }
