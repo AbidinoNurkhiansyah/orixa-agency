@@ -32,4 +32,17 @@ export const timelineService = {
         apiClient<{ message: string }>(`/${asAgency ? 'agency' : 'admin'}/timelines/${id}`, {
             method: 'DELETE',
         }),
+
+    // Generate default timeline template (admin/agency)
+    generateTemplate: (jobId: number, asAgency: boolean = false) =>
+        apiClient<JobTimeline[]>(`/${asAgency ? 'agency' : 'admin'}/jobs/${jobId}/timelines/generate-template`, {
+            method: 'POST',
+        }),
+
+    // Reorder timeline tasks (admin/agency)
+    reorder: (jobId: number, orders: { job_timeline_id: number; sort_order: number }[], asAgency: boolean = false) =>
+        apiClient<{ message: string }>(`/${asAgency ? 'agency' : 'admin'}/jobs/${jobId}/timelines/reorder`, {
+            method: 'PUT',
+            body: JSON.stringify({ orders }),
+        }),
 };
