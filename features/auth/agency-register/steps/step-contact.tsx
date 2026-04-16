@@ -9,7 +9,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { User, Phone, Briefcase } from "lucide-react";
+import { User, Phone, Briefcase, Instagram } from "lucide-react";
 import { StepProps } from "./types";
 import { authService } from "@/services/auth-service";
 
@@ -68,21 +68,31 @@ export function StepContact({ form }: StepProps) {
               <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
               <FormControl>
                 <Input
-                  type="number"
-                  placeholder="08xxxxxxxxxx"
+                  placeholder="0812-3456-7890"
                   {...field}
                   onChange={(e) => {
-                    field.onChange(e);
-                    const val = e.target.value;
+                    const rawValue = e.target.value;
+                    // Strip all non-digits
+                    const digits = rawValue.replace(/\D/g, "");
+                    // Limit to 12 digits
+                    const limited = digits.slice(0, 12);
+                    // Add dashes every 4
+                    const parts = limited.match(/.{1,4}/g);
+                    const formatted = parts ? parts.join("-") : limited;
+
+                    // Update form value
+                    field.onChange(formatted);
+
                     if (debounceTimers.current.phone_api) {
                       clearTimeout(debounceTimers.current.phone_api);
                     }
                     form.clearErrors("phone");
                     debounceTimers.current.phone_api = setTimeout(async () => {
                       const isValid = await form.trigger("phone");
-                      if (isValid && val.length >= 10) {
+                      // 12 chars = 10 digits + 2 dashes
+                      if (isValid && formatted.length >= 12) {
                         try {
-                          const res = await authService.checkPhoneUnique(val);
+                          const res = await authService.checkPhoneUnique(formatted);
                           if (!res.isUnique) {
                             form.setError("phone", {
                               type: "manual",
@@ -93,7 +103,7 @@ export function StepContact({ form }: StepProps) {
                       }
                     }, 800);
                   }}
-                  className="pl-10 h-10 rounded-xl text-xs [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none min-w-0"
+                  className="pl-10 h-10 rounded-xl text-xs"
                 />
               </FormControl>
             </div>
@@ -114,6 +124,30 @@ export function StepContact({ form }: StepProps) {
               <FormControl>
                 <Input
                   placeholder="Manager, Director, etc."
+                  {...field}
+                  value={field.value || ""}
+                  onChange={handleChange(field.name, field.onChange)}
+                  className="pl-10 h-10 rounded-xl text-xs"
+                />
+              </FormControl>
+            </div>
+            <FormMessage className="text-[9px]" />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name="instagramLink"
+        render={({ field }) => (
+          <FormItem className="space-y-1">
+            <FormLabel className="text-[10px] font-black uppercase tracking-wider ml-1">
+              Instagram Link
+            </FormLabel>
+            <div className="relative group">
+              <Instagram className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+              <FormControl>
+                <Input
+                  placeholder="https://instagram.com/youragency"
                   {...field}
                   value={field.value || ""}
                   onChange={handleChange(field.name, field.onChange)}

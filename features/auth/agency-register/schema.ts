@@ -17,15 +17,18 @@ export const baseSchema = z.object({
   brandName: z.string().optional(),
   instagramLink: z.string()
     .url({ message: 'Must be a valid URL (e.g., https://instagram.com/...)' }),
+  province: z.string().optional(),
+  regency: z.string().optional(),
+  district: z.string().optional(),
+  village: z.string().optional(),
   address: z.string().min(5, { message: 'Alamat minimal 5 karakter' }),
-  description: z.string().optional(),
   
   // Step 3: Contact
   picName: z.string().min(2, { message: 'Nama PIC minimal 2 karakter' }),
   phone: z.string()
-    .min(10, { message: 'Nomor telepon minimal 10 digit' })
-    .max(15, { message: 'Nomor telepon maksimal 15 digit' })
-    .regex(/^[0-9]+$/, { message: 'Nomor telepon hanya boleh berisi angka' }),
+    .min(12, { message: 'Nomor telepon minimal 10 digit' })
+    .max(14, { message: 'Nomor telepon maksimal 12 digit' })
+    .regex(/^[0-9-]+$/, { message: 'Nomor telepon hanya boleh berisi angka dan tanda hubung' }),
   picRole: z.string().optional(),
 });
 
@@ -38,10 +41,18 @@ export const step1Schema = baseSchema
   });
 
 export const step2Schema = baseSchema
-  .pick({ companyName: true, brandName: true, instagramLink: true, address: true, description: true });
+  .pick({ 
+    companyName: true, 
+    brandName: true, 
+    province: true,
+    regency: true,
+    district: true,
+    village: true,
+    address: true, 
+  });
 
 export const step3Schema = baseSchema
-  .pick({ picName: true, phone: true, picRole: true });
+  .pick({ picName: true, phone: true, picRole: true, instagramLink: true });
 
 // Full schema with refine - used by the form resolver
 export const registerSchema = baseSchema.refine((data) => data.password === data.confirmPassword, {

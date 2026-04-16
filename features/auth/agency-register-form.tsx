@@ -48,7 +48,7 @@ export function AgencyRegisterForm() {
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(baseSchema),
     mode: "onSubmit",
-    reValidateMode: "onSubmit",
+    reValidateMode: "onChange",
     defaultValues: {
       username: "",
       email: "",
@@ -57,8 +57,11 @@ export function AgencyRegisterForm() {
       companyName: "",
       brandName: "",
       instagramLink: "",
+      province: "",
+      regency: "",
+      district: "",
+      village: "",
       address: "",
-      description: "",
       picName: "",
       phone: "",
       picRole: "",
@@ -80,10 +83,13 @@ export function AgencyRegisterForm() {
       2: [
         "companyName",
         "brandName",
-        "instagramLink",
+        "province",
+        "regency",
+        "district",
+        "village",
         "address",
-        "description",
       ],
+      3: ["picName", "phone", "picRole", "instagramLink"],
     };
 
     const fields = stepFields[step];
