@@ -146,31 +146,22 @@ export const getJobColumns = (
     },
   },
   {
-    accessorKey: "end_date",
+    id: "actions",
+    enableHiding: false,
     header: ({ column }) => (
       <Button
         variant="ghost"
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="p-0 h-auto font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 rounded-none !bg-transparent !hover:bg-transparent !hover:text-current !shadow-none mx-auto"
+        className="p-0 h-auto font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 rounded-none !bg-transparent !hover:bg-transparent !hover:text-current !shadow-none ml-auto"
       >
-        Deadline
+        Actions
         <ArrowUpDown className="ml-2 h-3 w-3" />
       </Button>
     ),
-    cell: ({ row }) => {
-      const date = row.original.end_date as string | undefined;
-      return (
-        <div className="text-xs font-bold text-slate-600 dark:text-slate-400 text-center">
-          {date ? format(new Date(date), "dd MMM yyyy", { locale: id }) : "TBA"}
-        </div>
-      );
-    },
-  },
-  {
-    id: "actions",
-    enableHiding: false,
     cell: ({ row }) => (
-      <ActionCell job={row.original} isAdmin={isAdmin} basePath={basePath} />
+      <div className="flex justify-center">
+        <ActionCell job={row.original} isAdmin={isAdmin} basePath={basePath} />
+      </div>
     ),
   },
 ];
