@@ -1,119 +1,59 @@
 --------------------------------------------------------------------------------
-COMMIT 74: Talent Premium Detail Page & Social Accordion
+COMMIT 107: Frontend - Task Dependency UI & Locks
 --------------------------------------------------------------------------------
-git add app/agency/management-talent/[id]/page.tsx commit.txt
-git commit -m "feat(agency): implement premium 3-column metric cards and framer-motion accordion for social media details"
+git add features/jobs/components/timeline/timeline-base.tsx commit.txt
+git commit -m "feat(frontend): disable completion button for locked tasks and add info tooltips"
 
 --------------------------------------------------------------------------------
-COMMIT 75: Talent List Actions & Form Cleanup
+COMMIT 108: Registration UX - WhatsApp Formatting & Reactive Validation
 --------------------------------------------------------------------------------
-git add features/agency/components/talent-columns.tsx features/agency/components/talent-form.tsx commit.txt
-git commit -m "feat(agency): add edit and delete actions to talent list and clean up unused imports in form"
+git add features/auth/agency-register/steps/step-contact.tsx features/auth/agency-register/schema.ts features/auth/agency-register-form.tsx commit.txt
+git commit -m "feat(auth): add auto-formatting for whatsapp numbers and reactive validation to registration wizard"
 
 --------------------------------------------------------------------------------
-COMMIT 76: Remove Duplicate Reference Links in Job Detail
+COMMIT 109: Registration - Location Combobox & Field Relocation
 --------------------------------------------------------------------------------
-git add features/jobs/components/job-detail/organisms/job-main-content.tsx commit.txt
-git commit -m "fix(jobs): remove duplicate 'Link Referensi' section and unused import in job-main-content"
+git add components/ui/location-combobox.tsx features/auth/agency-register/steps/step-agency.tsx features/auth/agency-register-form.tsx commit.txt
+git commit -m "feat(auth): implement cascading location selector and relocate social link in agency wizard"
 
 --------------------------------------------------------------------------------
-COMMIT 77: Refine Job Detail UI and Jadwal Project Redesign
+COMMIT 110: Backend - Fixed Username Mapping & Registration Data Loss
 --------------------------------------------------------------------------------
-git add features/jobs/components/job-detail/organisms/job-main-content.tsx features/jobs/components/job-detail/organisms/job-sidebar.tsx commit.txt
-git commit -m "style(jobs): refine job detail spacing and redesign project schedule into modern timeline cards"
+git add orixa-backend/app/Services/AuthService.php orixa-backend/app/Http/Requests/Auth/RegisterAgencyRequest.php orixa-backend/app/Http/Requests/Auth/RegisterClientRequest.php commit.txt
+git commit -m "fix(backend): correct username mapping and allow regional address fields in registration"
 
 --------------------------------------------------------------------------------
-COMMIT 78: Talent Edit Page & Delete Confirmation Dialog
+COMMIT 111: Profile - Modernized 2-Column Layout & Location Sync
 --------------------------------------------------------------------------------
-git add app/agency/management-talent/[id]/edit/page.tsx features/agency/components/talent-columns.tsx features/agency/components/talent-list-table.tsx commit.txt
-git commit -m "feat(agency): create talent edit page, replace browser confirm with AlertDialog, and wire up delete API"
+git add features/profile/ app/agency/profile/page.tsx app/client/profile/page.tsx commit.txt
+git commit -m "refactor(profile): modernize layout to 2-column sidebar and integrate location combobox"
 
 --------------------------------------------------------------------------------
-COMMIT 79: Add Back Buttons to Talent Add & Edit Pages
+COMMIT 112: Cleanup - Removed Obsolete Description Field
 --------------------------------------------------------------------------------
-git add app/agency/management-talent/add/page.tsx commit.txt
-git commit -m "style(agency): add back-to-list navigation button on talent add and edit pages"
+git add orixa-backend/database/migrations/ prd.md commit.txt
+git commit -m "cleanup: remove obsolete description field from database, backend, and profile UI"
 
 --------------------------------------------------------------------------------
-COMMIT 80: Redesign Talent Detail Page - Minimalist Professional
+COMMIT 113: Jobs - Modular LocationCombobox & Column Refactor
 --------------------------------------------------------------------------------
-git add app/agency/management-talent/[id]/page.tsx commit.txt
-git commit -m "style(agency): redesign talent detail page with minimalist layout, remove gradients, consolidate profile header"
+git add features/jobs/components/job-columns.tsx features/jobs/components/wizard/step-1-basic.tsx commit.txt
+git commit -m "refactor(jobs): use modular LocationCombobox and simplify job table columns"
 
 --------------------------------------------------------------------------------
-COMMIT 81: Refactor Talent Detail Page into Sub-Components
+COMMIT 114: Documentation - Updated Timeline Access Rules
 --------------------------------------------------------------------------------
-git add app/agency/management-talent/[id]/page.tsx app/agency/management-talent/[id]/edit/page.tsx features/agency/components/talent-detail/ commit.txt
-git commit -m "refactor(agency): extract InfoRow, SocialAccordion, and platform utils from talent detail page (561 to 199 lines)"
+git add prd.md commit.txt
+git commit -m "docs: define timeline task completion access rules based on job source"
 
 --------------------------------------------------------------------------------
-COMMIT 82: Improve Talent Table Columns UX
+COMMIT 115: Documentation - PRD Updates for PIC & Timeline
 --------------------------------------------------------------------------------
-git add features/agency/components/talent-columns.tsx commit.txt
-git commit -m "style(agency): show all platforms and niches as badges, remove accumulated followers column, center-align headers"
+git add prd.md commit.txt
+git commit -m "docs: update PRD with PIC management and timeline access rules"
 
 --------------------------------------------------------------------------------
-COMMIT 83: Feature - Add Profile Photo Upload
+COMMIT 116: Agency - Admin Management Feature
 --------------------------------------------------------------------------------
-git add features/agency/components/talent-wizard/step-personal.tsx features/agency/components/talent-wizard/schema.ts features/agency/components/talent-form.tsx features/agency/components/talent-columns.tsx app/agency/management-talent/[id]/page.tsx app/agency/management-talent/[id]/edit/page.tsx types/user.ts commit.txt
-git commit -m "feat(agency): add profile photo upload with dicebear fallback on talent detail and list table, restructure form layout to 2 columns"
-
---------------------------------------------------------------------------------
-COMMIT 84: Resolve Unequal Dashboard Margins
---------------------------------------------------------------------------------
-git add components/layouts/dashboard-shell.tsx components/layouts/navbar/dashboard-header.tsx commit.txt
-git commit -m "fix(layout): resolve unequal horizontal margins by preventing flexbox overflow in dashboard shell"
-
---------------------------------------------------------------------------------
-COMMIT 85: Redesign Responsive Filter Rows
---------------------------------------------------------------------------------
-git add features/jobs/components/job-filters.tsx features/agency/components/talent-filters.tsx commit.txt
-git commit -m "style(filters): redesign job and talent filter rows as single elegant flex-row on mobile"
-
---------------------------------------------------------------------------------
-COMMIT 86: Talent State Sync & Image Cache-Busting
---------------------------------------------------------------------------------
-git add features/agency/components/talent-form.tsx app/agency/management-talent/[id]/page.tsx commit.txt
-git commit -m "fix(agency): implement targeted React Query invalidation and profile photo cache-busting"
-
---------------------------------------------------------------------------------
-COMMIT 87: Talent Detail - Per-Platform Followers & Inline QRIS
---------------------------------------------------------------------------------
-git add app/agency/management-talent/[id]/page.
-git commit -m "fix(agency): show per-platform follower pills from social_media data and display QRIS image inline"
-
---------------------------------------------------------------------------------
-COMMIT 88: Searchable Location Combobox Implementation
---------------------------------------------------------------------------------
-git add components/ui/command.tsx components/ui/popover.tsx components/ui/dialog.tsx package.json package-lock.json features/jobs/components/wizard/step-1-basic.tsx commit.txt
-git commit -m "feat(jobs): implement searchable LocationCombobox using shadcn Popover and Command"
-
---------------------------------------------------------------------------------
-COMMIT 89: Remove talent_domicile from Job Wizard
---------------------------------------------------------------------------------
-git add features/jobs/components/wizard/step-1-basic.tsx features/jobs/schemas/job-schema.ts commit.txt
-git commit -m "refactor(jobs): remove talent_domicile field from wizard and validation schema"
-
---------------------------------------------------------------------------------
-COMMIT 90: Fix Job ActionCell Redirection
---------------------------------------------------------------------------------
-git add features/jobs/components/action-cell.tsx features/jobs/components/job-columns.tsx features/jobs/components/job-list-table.tsx commit.txt
-git commit -m "fix(jobs): pass basePath to ActionCell to ensure 'Edit Project' links use correct dashboard routes"
-
---------------------------------------------------------------------------------
-COMMIT 91: Niche Multi-Select Combobox & Badges
---------------------------------------------------------------------------------
-git add features/jobs/components/wizard/step-3-targeting.tsx commit.txt
-git commit -m "feat(jobs): replace niche selection buttons with searchable multi-select Combobox and badges"
-
---------------------------------------------------------------------------------
-COMMIT 92: Fix Wizard Redirection & Query Invalidation
---------------------------------------------------------------------------------
-git add features/jobs/components/create-job-wizard.tsx app/agency/job-saya/[id]/edit/page.tsx commit.txt
-git commit -m "fix(jobs): dynamic wizard redirection and targeted query invalidation based on user role"
-
---------------------------------------------------------------------------------
-COMMIT 93: Fix Back Button History & UI Polish
---------------------------------------------------------------------------------
-git add features/jobs/components/create-job-wizard.tsx features/jobs/components/wizard/step-3-targeting.tsx commit.txt
-git commit -m "fix(jobs): use router.replace on wizard success to fix back button history and add minor UI polish"
+git add app/agency/management-admin/ features/agency/components/admin-columns.tsx features/agency/components/admin-form-dialog.tsx features/agency/components/admin-list-table.tsx app/agency/layout.tsx commit.txt
+git commit -m "feat(agency): add admin management dashboard and CRUD components"

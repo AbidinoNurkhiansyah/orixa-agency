@@ -10,9 +10,16 @@ import {
 } from "lucide-react";
 
 import { useSession } from "next-auth/react";
+import { ShieldCheck } from "lucide-react";
 
 const agencyItems = [
   { title: "Dashboard", href: "/agency/dashboard", icon: LayoutDashboard },
+  {
+    title: "Management Admin",
+    href: "/agency/management-admin",
+    icon: ShieldCheck,
+    role: "AGENCY",
+  },
   {
     title: "Management Talent",
     href: "/agency/management-talent",
@@ -33,10 +40,15 @@ export default function AgencyLayout({
   children: React.ReactNode;
 }) {
   const { data: session } = useSession();
-  const role = (session?.user as any)?.role?.toLowerCase() || "agency";
+  const role = (session?.user as any)?.role || "AGENCY";
+
+  const filteredItems = agencyItems.filter(item => {
+    if ((item as any).role && (item as any).role !== role) return false;
+    return true;
+  });
 
   return (
-    <DashboardShell role={role as any} items={agencyItems}>
+    <DashboardShell role={role.toLowerCase() as any} items={filteredItems}>
       {children}
     </DashboardShell>
   );
