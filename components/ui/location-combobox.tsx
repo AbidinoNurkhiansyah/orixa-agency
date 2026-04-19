@@ -49,7 +49,7 @@ export function LocationCombobox({
           aria-expanded={open}
           disabled={disabled}
           className={cn(
-            "w-full justify-between rounded-xl h-11 bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm font-normal hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-all",
+            "w-full justify-between rounded-xl h-10 text-xs bg-slate-50/50 dark:bg-white/5 border-slate-200 dark:border-white/10 shadow-sm font-normal hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-all",
             !value && "text-muted-foreground",
           )}
         >
@@ -64,7 +64,7 @@ export function LocationCombobox({
         align="start"
       >
         <Command className="bg-transparent">
-          <CommandInput placeholder={searchPlaceholder} className="h-11 border-none focus:ring-0" />
+          <CommandInput placeholder={searchPlaceholder} className="h-10 text-xs border-none focus:ring-0" />
           <CommandList className="max-h-[280px] scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
             <CommandEmpty className="py-6 text-center text-sm text-slate-500">Tidak ditemukan.</CommandEmpty>
             <CommandGroup className="p-1.5">
