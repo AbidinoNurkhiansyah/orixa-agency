@@ -75,14 +75,18 @@ export const getAdminColumns = (
     },
   },
   {
-    accessorKey: "created_at",
-    header: () => <span className="block text-center">Date Joined</span>,
+    accessorKey: "whatsapp",
+    header: () => <span className="block text-center">WhatsApp</span>,
     cell: ({ row }) => {
-      const date = new Date(row.getValue("created_at"));
+      const whatsapp = row.getValue("whatsapp") as string;
+      if (!whatsapp) return <div className="text-center font-bold text-slate-300 text-[11px]">-</div>;
+      
+      const formatted = whatsapp.replace(/(\d{4})(?=\d)/g, "$1-");
+      
       return (
         <div className="text-center">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-tighter">
-            {format(date, "dd MMM yyyy", { locale: id })}
+          <span className="text-[11px] font-bold text-slate-500 tracking-wider">
+            {formatted}
           </span>
         </div>
       );
