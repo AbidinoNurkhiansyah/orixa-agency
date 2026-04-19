@@ -72,3 +72,9 @@ Sistem pembuatan job di sisi Admin Orixa maupun Agency tidak ada perubahan data 
 
 - `features/jobs`
 - `app/client/job-saya`
+
+ketentuan fitur time line
+
+1. jika jobnya dari client/brand lalu pastinya bakal di kirim ke admin, admin bakal share ke agency. maka access time line untuk tandai selesai ada di admin.
+2. jika jobnya datang dari agency langsung maka agency yg tandai selesai. admin tidak ada access apa-apa.
+3. jika job dari client/brand dan disalurkan oleh admin ke agency. maka pic agency hanya bisa lihat progress nya saja tidak ada access lain
