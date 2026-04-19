@@ -45,7 +45,7 @@ import { agencyService } from "@/services/agency-service";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import type { User } from "@/types";
-import { AdminFormDialog } from "./admin-form-dialog";
+import { AdminFormContent } from "./admin-form-dialog";
 
 interface AdminListTableProps {
   admins: User[] | undefined;
@@ -62,7 +62,7 @@ export const AdminListTable = ({
 }: AdminListTableProps) => {
   const queryClient = useQueryClient();
   const [sorting, setSorting] = React.useState<SortingState>([
-    { id: "created_at", desc: true },
+    { id: "username", desc: false },
   ]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     [],
@@ -179,6 +179,19 @@ export const AdminListTable = ({
           Try Again
         </Button>
       </div>
+    );
+  }
+
+  // If form is open, show inline form instead of the table
+  if (isFormOpen) {
+    return (
+      <AdminFormContent
+        onClose={() => {
+          setIsFormOpen(false);
+          setEditingAdmin(null);
+        }}
+        initialData={editingAdmin}
+      />
     );
   }
 
@@ -326,7 +339,7 @@ export const AdminListTable = ({
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
             <div className="text-[10px] font-bold dark:text-slate-500 mr-2 uppercase tracking-widest">
-              Page {table.getState().pagination.pageIndex + 1} /{" "}
+              Page {table.getState().pagination.pageIndex + 1}{" "}
               {table.getPageCount() || 1}
             </div>
             <div className="flex items-center gap-2">
@@ -352,16 +365,6 @@ export const AdminListTable = ({
           </div>
         </div>
       </div>
-
-      {/* Admin Form Dialog */}
-      <AdminFormDialog
-        isOpen={isFormOpen}
-        onClose={() => {
-          setIsFormOpen(false);
-          setEditingAdmin(null);
-        }}
-        initialData={editingAdmin}
-      />
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
