@@ -45,19 +45,20 @@ export function PaymentStats({ totalPending, totalPaid, totalVolume, role }: Pay
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {stats.map((stat) => (
-        <Card key={stat.title} className="bg-background/40 backdrop-blur-xl border-primary/10 overflow-hidden rounded-[32px] hover:border-primary/20 transition-all">
-          <CardContent className="p-8">
-            <div className="flex items-center justify-between mb-4">
-               <div className={cn("p-4 rounded-2xl", stat.bg)}>
-                  <stat.icon className={cn("w-6 h-6", stat.color)} />
+        <Card key={stat.title} className="bg-card border-border overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-all duration-200">
+          <CardContent className="p-6 flex flex-col justify-between h-full">
+            <div className="flex items-center justify-between mb-6">
+               <div className={cn("p-3 rounded-full", stat.bg, "ring-1 ring-inset ring-foreground/5")}>
+                  <stat.icon className={cn("w-5 h-5", stat.color)} />
                </div>
-               <div className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/50">
-                  Live Sync
+               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Sync
                </div>
             </div>
-            <div className="space-y-1">
-               <h3 className="text-3xl font-black tracking-tighter text-foreground">{stat.value}</h3>
-               <p className="text-sm font-semibold text-muted-foreground">{stat.title}</p>
+            <div className="space-y-1.5">
+               <h3 className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</h3>
+               <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
             </div>
           </CardContent>
         </Card>
