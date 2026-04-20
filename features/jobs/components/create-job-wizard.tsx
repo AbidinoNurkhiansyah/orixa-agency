@@ -45,10 +45,10 @@ interface CreateJobWizardProps {
   basePath?: string;
 }
 
-export function CreateJobWizard({ 
-  isEdit = false, 
-  job, 
-  basePath = "/client/job-saya" 
+export function CreateJobWizard({
+  isEdit = false,
+  job,
+  basePath = "/client/job-saya",
 }: CreateJobWizardProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -80,7 +80,8 @@ export function CreateJobWizard({
       age_max: job?.age_max ? Number(job.age_max) : 35,
       niche: job?.niche || "",
       gender_target:
-        (job?.gender_target?.toLowerCase() as JobFormValues["gender_target"]) || "all",
+        (job?.gender_target?.toLowerCase() as JobFormValues["gender_target"]) ||
+        "all",
       influencer_categories: job?.influencer_categories || [],
       campaign_about: job?.campaign_about || job?.description || "",
       sow: job?.sow || "",
@@ -169,29 +170,37 @@ export function CreateJobWizard({
 
     setIsLoading(true);
     try {
+      let createdJobId: number | undefined;
+
       if (isEdit && job) {
         await jobService.update(job.job_id, tempValues);
         toast.success("Project Berhasil Diperbarui!", {
           description: "Perubahan Anda telah disimpan.",
         });
       } else {
-        await jobService.create(tempValues);
+        const newJob = await jobService.create(tempValues);
+        createdJobId = newJob.job_id;
         toast.success("Project Berhasil Diajukan!", {
           description: "Kami akan segera meninjau detail project Anda.",
         });
       }
 
       form.reset();
-      
+
       // Invalidate relevant queries
-      const queryKeys = basePath.includes('admin') ? ['admin-jobs'] : 
-                       basePath.includes('agency') ? ['agency-jobs'] : ['client-jobs'];
-      
+      const queryKeys = basePath.includes("admin")
+        ? ["admin-jobs"]
+        : basePath.includes("agency")
+          ? ["agency-jobs"]
+          : ["client-jobs"];
+
       queryClient.invalidateQueries({ queryKey: queryKeys });
-      
+
       if (isEdit && job) {
         queryClient.invalidateQueries({ queryKey: ["job", job.job_id] });
         router.replace(`${basePath}/${job.job_id}`);
+      } else if (createdJobId) {
+        router.push(`${basePath}/${createdJobId}`);
       } else {
         router.push(basePath);
       }
@@ -272,7 +281,7 @@ export function CreateJobWizard({
                 key="btn-submit"
                 type="submit"
                 disabled={isLoading}
-                className="rounded-xl h-12 px-8 font-bold bg-gradient-to-r from-primary to-blue-600 text-white shadow-lg shadow-primary/25 hover:brightness-110 cursor-pointer"
+                className="rounded-xl h-12 px-8 font-bold bg-primary text-white shadow-lg shadow-primary/25 hover:brightness-110 cursor-pointer"
               >
                 {isLoading ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />

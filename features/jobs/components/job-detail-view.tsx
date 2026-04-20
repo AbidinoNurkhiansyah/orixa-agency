@@ -6,8 +6,9 @@ import { JobMetricsBar } from "./job-detail/organisms/job-metrics-bar";
 import { JobMainContent } from "./job-detail/organisms/job-main-content";
 import { JobSidebar } from "./job-detail/organisms/job-sidebar";
 import { JobTimelineSection } from "./job-detail/organisms/job-timeline-section";
+import { ContractViewer } from "@/features/contracts/components/contract-viewer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ClipboardList, Timer } from "lucide-react";
+import { ClipboardList, Timer, FileSignature } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 interface JobDetailViewProps {
@@ -53,6 +54,15 @@ export function JobDetailView({ job, timeline, role }: JobDetailViewProps) {
               </Badge>
             )}
           </TabsTrigger>
+          {(role === "ADMIN" || role === "AGENCY" || role === "PIC") && (
+            <TabsTrigger
+              value="contract"
+              className="rounded-xl px-6 py-3 font-bold text-sm data-[state=active]:bg-white dark:data-[state=active]:bg-white/10 data-[state=active]:shadow-sm transition-all cursor-pointer gap-2"
+            >
+              <FileSignature className="w-4 h-4" />
+              Kontrak & Legal
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="detail" className="mt-8">
@@ -72,6 +82,15 @@ export function JobDetailView({ job, timeline, role }: JobDetailViewProps) {
             isAgencyJob={job.client?.role === 'AGENCY'}
           />
         </TabsContent>
+
+        {(role === "ADMIN" || role === "AGENCY" || role === "PIC") && (
+          <TabsContent value="contract" className="mt-8">
+            <ContractViewer 
+              jobId={job.job_id} 
+              userRole={role}
+            />
+          </TabsContent>
+        )}
       </Tabs>
     </div>
   );
