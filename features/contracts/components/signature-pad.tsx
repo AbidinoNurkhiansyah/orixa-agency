@@ -76,13 +76,13 @@ export function SignaturePad({ onSign, title = "Tanda Tangan Digital" }: Signatu
         )}
       </div>
 
-      <div className="flex items-center justify-end gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 pt-2">
         <Button 
           type="button" 
           variant="outline" 
           onClick={handleClear}
           disabled={isSubmitting || isEmpty}
-          className="text-muted-foreground hover:text-destructive"
+          className="text-muted-foreground hover:text-destructive w-full sm:w-auto"
         >
           <Trash2 className="w-4 h-4 mr-2" /> Hapus Coretan
         </Button>
@@ -90,7 +90,7 @@ export function SignaturePad({ onSign, title = "Tanda Tangan Digital" }: Signatu
           type="button" 
           onClick={handleSubmit} 
           disabled={isSubmitting || isEmpty}
-          className="bg-primary shadow-md shadow-primary/20"
+          className="bg-primary shadow-md shadow-primary/20 w-full sm:w-auto"
         >
           {isSubmitting ? (
             <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Memproses...</>
